@@ -59,7 +59,17 @@ Run these from `videos/spark-network-launch`.
 
 The render took 14 minutes on a 4-core cloud machine. A laptop may take longer. For a quick test, add `-q draft`.
 
-`npm run check` will report "content_overlap" errors in the Pakistan section. These are false alarms: it counts words that are hidden inside their masks before they rise in. Snapshots confirm nothing overlaps on screen. Treat any other error as real.
+`npm run check` reports about 80 "content_overlap" errors in the opening (A), the global section (C) and the Pakistan section (D). These are false alarms. In those scenes several lines share one spot on screen and take turns: each waits hidden inside its mask until the one before has gone. The checker counts the hidden words as overlapping. Snapshots confirm nothing overlaps on screen.
+
+It also gives three kinds of warning that can be ignored:
+
+| Warning | Why it is safe |
+|---|---|
+| Contrast 2.34:1 at about 83 s | Measured while "Same spark." is still rising in. Once settled it is orange on plum and reads clearly. |
+| `container_overflow` on the polaroids, 50–83 s | The photo is slightly larger than its frame on purpose, so it can drift inside it. The frame crops it. |
+| File too large / nested structure / duplicate media | Advice about how the file is organised, not faults in the picture. |
+
+Treat any other error as real.
 
 ---
 
