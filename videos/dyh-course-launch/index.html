@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=3840, height=960">
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: block; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: block; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: block; }
+      :root {
+        --s1: #f5e4f2; --s2: #e8c4e2; --s3: #d69fcc; --s4: #c071b2;
+        --s5: #a32191; --s6: #7e1a70; --s7: #591350;
+        --purple: #a32191; --orange: #f58321; --green: #139b57;
+        --grey: #aeaeae; --ink: #111;
+        --stripH: 170px; --contentH: 790px;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 3840px; height: 960px; overflow: hidden; background: #000; }
+      #stage { position: relative; width: 3840px; height: 960px; overflow: hidden; background: #000; font-family: "Montserrat", sans-serif; color: var(--ink); }
+      .clip { position: absolute; inset: 0; }
+
+      /* textured grey, like the poster */
+      .paper {
+        background-color: var(--grey);
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      }
+
+      /* ---------- persistent partner strip ---------- */
+      #strip { position: absolute; left: 0; right: 0; bottom: 0; height: var(--stripH); background: #fff; display: flex; align-items: center; justify-content: center; gap: 130px; z-index: 5; }
+      #strip img { display: block; }
+      #strip .div { width: 3px; height: 104px; background: #d9d9d9; }
+      #logo-pmyp { height: 136px; }
+      #logo-vso { height: 112px; }
+      #logo-bargad { height: 118px; }
+
+      /* ---------- content area ---------- */
+      #content { position: absolute; left: 0; top: 0; width: 3840px; height: var(--contentH); overflow: hidden; }
+
+      /* title scene */
+      #title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+      #title .row { display: flex; align-items: center; gap: 40px; }
+      #title .word { font-weight: 900; font-size: 250px; line-height: 1; letter-spacing: -0.01em; }
+      #title .seven { font-weight: 900; font-size: 470px; line-height: 0.8; color: var(--purple); transform: skewX(-8deg); margin: 0 10px; }
+      #title .sub { font-weight: 700; font-size: 64px; letter-spacing: 0.01em; }
+      #title .sub b { font-weight: 900; color: var(--purple); }
+
+      /* hero cards, one per course */
+      .hero { position: absolute; inset: 0; display: flex; align-items: center; visibility: hidden; }
+      .hero .num { width: 1000px; text-align: center; font-weight: 900; font-size: 640px; line-height: 1; }
+      .hero .txt { width: 2620px; }
+      .hero .lbl { font-weight: 800; font-size: 54px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 26px; }
+      .hero .name { font-weight: 800; font-size: 180px; line-height: 1.04; letter-spacing: -0.015em; }
+
+      /* final grid */
+      #grid { position: absolute; inset: 0; visibility: hidden; }
+      #head { position: absolute; left: 0; top: 0; width: 3840px; height: 200px; display: flex; align-items: center; justify-content: center; }
+      #head .t { font-weight: 900; font-size: 112px; letter-spacing: -0.005em; white-space: nowrap; }
+      #head .t span { color: var(--purple); }
+      #cols { position: absolute; left: 0; top: 200px; width: 3840px; height: 590px; display: flex; }
+      .col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 48px; }
+      .col .n { font-weight: 900; font-size: 150px; line-height: 1; margin-bottom: 18px; }
+      .col .c { font-weight: 800; font-size: 50px; line-height: 1.12; }
+
+      .dark { color: #fff; }
+
+      /* ---------- launch fx ---------- */
+      #curtain { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+      .half { position: absolute; top: 0; width: 1921px; height: 960px; background: #000; }
+      #half-l { left: 0; }
+      #half-r { right: 0; }
+      #seam { position: absolute; left: 1914px; top: 0; width: 12px; height: 960px; background: #fff; box-shadow: 0 0 60px 20px rgba(245,131,33,0.85); transform: scaleY(0); }
+      #spark { position: absolute; left: 1920px; top: 1060px; width: 0; height: 0; z-index: 30; }
+      #spark svg { position: absolute; left: -80px; top: -80px; width: 160px; height: 160px; filter: drop-shadow(0 0 30px rgba(245,131,33,0.95)) drop-shadow(0 0 70px rgba(255,200,120,0.7)); }
+      #trail { position: absolute; left: 1914px; width: 12px; top: 395px; height: 600px; z-index: 29; background: linear-gradient(to bottom, rgba(255,220,160,0.95), rgba(245,131,33,0)); transform-origin: top center; transform: scaleY(0); border-radius: 6px; }
+      #ring { position: absolute; left: 1920px; top: 395px; width: 0; height: 0; z-index: 28; }
+      #ring div { position: absolute; left: -200px; top: -200px; width: 400px; height: 400px; border-radius: 50%; border: 14px solid #ffd7a8; box-shadow: 0 0 80px 20px rgba(245,131,33,0.6); opacity: 0; }
+      #flash { position: absolute; inset: 0; z-index: 27; background: radial-gradient(circle at 50% 41%, rgba(255,240,220,1) 0%, rgba(255,170,90,0.7) 25%, rgba(0,0,0,0) 60%); opacity: 0; }
+
+      #confetti { position: absolute; inset: 0; z-index: 15; pointer-events: none; }
+      #confetti i { position: absolute; top: -60px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="main" data-start="0" data-duration="48" data-fps="30" data-width="3840" data-height="960">
+      <div id="scene" class="clip" data-start="0" data-duration="48" data-track-index="0">
+
+        <div id="content" class="paper">
+          <!-- 1. title -->
+          <div id="title">
+            <div class="row">
+              <span class="word" id="w-the">THE</span>
+              <span class="seven" id="w-7">7</span>
+              <span class="word" id="w-courses">COURSES</span>
+            </div>
+            <div class="sub" id="w-sub">Launched today by the <b>Prime Minister’s Youth Programme</b>, <b>VSO</b> and <b>BARGAD</b></div>
+          </div>
+
+          <!-- 2. one card per course -->
+          <div class="hero" id="h1" style="background:var(--s1)"><div class="num" style="color:var(--purple)">1</div><div class="txt"><div class="lbl">Course 1 of 7</div><div class="name">Entrepreneurship</div></div></div>
+          <div class="hero" id="h2" style="background:var(--s2)"><div class="num" style="color:var(--purple)">2</div><div class="txt"><div class="lbl">Course 2 of 7</div><div class="name">Job Attainment</div></div></div>
+          <div class="hero" id="h3" style="background:var(--s3)"><div class="num" style="color:var(--s7)">3</div><div class="txt"><div class="lbl">Course 3 of 7</div><div class="name">Green Business</div></div></div>
+          <div class="hero" id="h4" style="background:var(--s4)"><div class="num" style="color:var(--s7)">4</div><div class="txt"><div class="lbl">Course 4 of 7</div><div class="name">Life Skills Training</div></div></div>
+          <div class="hero dark" id="h5" style="background:var(--s5)"><div class="num" style="color:var(--s1)">5</div><div class="txt"><div class="lbl">Course 5 of 7</div><div class="name">Active Citizenship</div></div></div>
+          <div class="hero dark" id="h6" style="background:var(--s6)"><div class="num" style="color:var(--s3)">6</div><div class="txt"><div class="lbl">Course 6 of 7</div><div class="name">Inclusive Education</div></div></div>
+          <div class="hero dark" id="h7" style="background:var(--s7)"><div class="num" style="color:var(--s4)">7</div><div class="txt"><div class="lbl">Course 7 of 7</div><div class="name">Climate Change and<br>Disaster Risk Reduction</div></div></div>
+
+          <!-- 3. all seven + where -->
+          <div id="grid" class="paper">
+            <div id="head"><div class="t" id="head-t">Available now on <span>Digital Youth Hub</span></div></div>
+            <div id="cols">
+              <div class="col" style="background:var(--s1)"><div class="n">1</div><div class="c">Entrepreneurship</div></div>
+              <div class="col" style="background:var(--s2)"><div class="n">2</div><div class="c">Job Attainment</div></div>
+              <div class="col" style="background:var(--s3)"><div class="n">3</div><div class="c">Green Business</div></div>
+              <div class="col" style="background:var(--s4)"><div class="n">4</div><div class="c">Life Skills Training</div></div>
+              <div class="col dark" style="background:var(--s5)"><div class="n">5</div><div class="c">Active Citizenship</div></div>
+              <div class="col dark" style="background:var(--s6)"><div class="n">6</div><div class="c">Inclusive Education</div></div>
+              <div class="col dark" style="background:var(--s7)"><div class="n">7</div><div class="c">Climate Change and Disaster Risk Reduction</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="strip">
+          <img id="logo-pmyp" src="assets/logos/pmyp.png" alt="Prime Minister's Youth Programme">
+          <div class="div"></div>
+          <img id="logo-vso" src="assets/logos/vso.png" alt="VSO">
+          <div class="div"></div>
+          <img id="logo-bargad" src="assets/logos/bargad.png" alt="BARGAD">
+        </div>
+
+        <div id="confetti"></div>
+
+        <div id="flash"></div>
+        <div id="curtain"><div class="half" id="half-l"></div><div class="half" id="half-r"></div><div id="seam"></div></div>
+        <div id="trail"></div>
+        <div id="ring"><div></div></div>
+        <div id="spark"><svg viewBox="-50 -50 100 100"><path d="M0,-50 C4,-12 12,-4 50,0 C12,4 4,12 0,50 C-4,12 -12,4 -50,0 C-12,-4 -4,-12 0,-50 Z" fill="#f58321"/><path d="M0,-30 C2,-7 7,-2 30,0 C7,2 2,7 0,30 C-2,7 -7,2 -30,0 C-7,-2 -2,-7 0,-30 Z" fill="#fff3e0"/></svg></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Music grid: hit at H, beat B (141 bpm). Everything below lands on it.
+      const H = 1.1, B = 0.425, at = (beats) => H + beats * B;
+
+      // ---- 1. the press: spark rises from the stage edge ----
+      tl.fromTo("#spark", { y: 0, scale: 0.6, rotation: 0 }, { y: -665, scale: 1, rotation: 180, duration: H, ease: "power2.in" }, 0);
+      tl.fromTo("#trail", { scaleY: 0, y: 600 }, { scaleY: 1, y: 0, duration: H, ease: "power2.in" }, 0);
+      // flare
+      tl.to("#spark", { scale: 7, rotation: 270, autoAlpha: 0, duration: 0.55, ease: "expo.out" }, H);
+      tl.to("#trail", { autoAlpha: 0, duration: 0.25 }, H);
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: 0.06 }, H);
+      tl.to("#flash", { opacity: 0, duration: 0.9, ease: "power2.out" }, H + 0.08);
+      tl.fromTo("#ring div", { scale: 0.2, opacity: 1 }, { scale: 6, opacity: 0, duration: 1.0, ease: "expo.out", immediateRender: false }, H);
+      // curtain tears open from the centre
+      tl.fromTo("#seam", { scaleY: 0 }, { scaleY: 1, duration: 0.18, ease: "power3.out" }, H);
+      tl.fromTo("#half-l", { x: 0 }, { x: -1960, duration: 1.3, ease: "power3.inOut" }, H + 0.12);
+      tl.fromTo("#half-r", { x: 0 }, { x: 1960, duration: 1.3, ease: "power3.inOut" }, H + 0.12);
+      tl.to("#seam", { scaleX: 12, autoAlpha: 0, duration: 0.6, ease: "power2.out" }, H + 0.2);
+
+      // ---- 2. title ----
+      tl.fromTo("#w-the", { x: -500, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, at(2));
+      tl.fromTo("#w-courses", { x: 500, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, at(3));
+      tl.fromTo("#w-7", { y: -900, autoAlpha: 1 }, { y: 0, duration: 0.55, ease: "bounce.out" }, at(4) - 0.2);
+      tl.fromTo("#w-sub", { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "power3.out" }, at(8));
+
+      // ---- 3. course cards: each wipes in from the right like a panel ----
+      for (let i = 1; i <= 7; i++) {
+        const t = at(20 + (i - 1) * 8);
+        const h = "#h" + i;
+        tl.fromTo(h, { xPercent: 100, autoAlpha: 1 }, { xPercent: 0, duration: 0.7, ease: "power4.inOut" }, t - 0.35);
+        tl.fromTo(h + " .num", { y: 300, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "back.out(1.6)" }, t - 0.05);
+        tl.fromTo(h + " .lbl", { x: 120, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" }, t + 0.05);
+        tl.fromTo(h + " .name", { x: 160, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, t + 0.15);
+        if (i > 1) tl.set("#h" + (i - 1), { autoAlpha: 0 }, t + 0.4);
+      }
+      tl.set("#title", { autoAlpha: 0 }, at(20) + 0.4);
+
+      // ---- 4. everything together ----
+      const G = at(76);
+      tl.fromTo("#grid", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, G - 0.2);
+      tl.fromTo(".col", { yPercent: 105 }, { yPercent: 0, duration: 0.6, ease: "power3.out", stagger: B / 2 }, G - 0.2);
+      tl.set("#h7", { autoAlpha: 0 }, G + 0.6);
+      tl.fromTo("#head-t", { y: -200, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "back.out(1.4)", immediateRender: false }, at(80));
+      tl.fromTo("#head-t span", { color: "#111" }, { color: "#a32191", duration: 0.5 }, at(81));
+
+      // confetti on the "available now" hit (seeded, deterministic)
+      let seed = 20261208;
+      const rnd = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
+      const cols = ["#a32191", "#f58321", "#139b57", "#ffffff", "#d69fcc", "#591350", "#f5e4f2"];
+      const box = document.getElementById("confetti");
+      for (let k = 0; k < 220; k++) {
+        const el = document.createElement("i");
+        const w = 14 + rnd() * 22, hgt = w * (0.4 + rnd() * 0.5);
+        el.style.cssText = `left:${(rnd() * 3840).toFixed(0)}px;width:${w.toFixed(0)}px;height:${hgt.toFixed(0)}px;background:${cols[k % cols.length]};opacity:0`;
+        box.appendChild(el);
+        const t0 = at(80) + rnd() * 0.5;
+        const fall = 1100 + rnd() * 300, dur = 2.6 + rnd() * 1.6;
+        tl.fromTo(el, { y: -40 - rnd() * 300, x: 0, rotation: rnd() * 360, opacity: 1 },
+          { y: fall, x: (rnd() - 0.5) * 300, rotation: (rnd() - 0.5) * 1080, duration: dur, ease: "power1.in" }, t0);
+      }
+
+      tl.to({}, { duration: 0.01 }, 47.99);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

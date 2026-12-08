@@ -1,0 +1,9 @@
+{
+  "name": "dyh-course-launch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.10.23 check",
+    "render": "npx --yes hyperframes@0.10.23 render"
+  }
+}
