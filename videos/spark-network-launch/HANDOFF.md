@@ -102,8 +102,8 @@ In `index.html` the scenes are still written in their old order (A, B, C, D, E, 
 | 0:46–1:57 | E On the ground | "District groups are running Waste to Wealth"; booklet pages fan out; count to 19 districts | 176 | 520 | −122.2 |
 | 1:57–3:02 | D Pakistan | 1 District groups, 2 Provincial groups, 3 National group, each with photos | 154 | 489 | +14 |
 | 3:02–3:59 | C Global | Polaroids drifting; "Volunteers are already connecting." / "Across 19 countries." / "Different places. Same spark." | 142 | 418 | +136.2 |
-| 3:59–4:32 | F District to global | Four photo circles growing left to right, a spark travelling between them; then "One network. Every contribution matters." | 191 | 584 | 0 |
-| 4:32–5:00 | G Close | "The world needs your spark." / "Find your local group. Join in." then logo and #PassTheSpark | 204 | 642 | 0 |
+| 3:59–4:32 | F District to global | Four photo circles growing left to right, a spark travelling between them; the last label reads "Global: 19 countries"; then "One network. Every contribution matters." | 191 | 584 | 0 |
+| 4:32–5:00 | G Close | "The world needs your spark." / "Be part of SPARK. Join in." then logo and #PassTheSpark | 204 | 642 | 0 |
 
 ---
 
@@ -143,10 +143,10 @@ Every movement is placed at a second in its scene's own frame (the last number i
 ## 6. Still open
 
 1. **Exact LED pixel size.** Ask the screen supplier. Built at 3840 × 954 as a stand-in.
-2. **Which photo belongs to which tier.** The district and provincial tiers use Pakistan volunteer photos from the second batch, but nothing says which tier each group is. Current choice: district = tree planting and wheelchair walk; provincial = food distribution and the woman with the crutch. Swap them if they belong elsewhere.
-3. **Two 19s.** 19 Waste to Wealth districts and 19 countries. Both need confirming, and a viewer may think they are the same number.
-4. **Invite line.** "Find your local group. Join in." has no link or QR code yet. Add one if there is a sign-up route.
+2. **Photos per tier.** District = tree planting and wheelchair walk; provincial = food distribution and the woman with the crutch. Confirmed.
+3. **Two 19s.** 19 Waste to Wealth districts and 19 countries, both confirmed. Neither number appears without its noun, so viewers don't merge them. Keep it that way if you edit.
+4. **Invite line.** "Be part of SPARK. Join in." No link or QR code, by choice.
 5. **Booklet photos.** The pages appear as objects only, but the cover photo and small inside photos are printed on them, so they show. If that is too much, shrink the pages or blur them.
-6. **My wording.** "Each tier connects to the next" and "Find your local group. Join in." are mine, not from a source. Check they sit right with the team.
+6. **My wording.** "Each tier connects to the next" is mine, not from a source.
 7. **Unused photos.** The classroom and children's photos in the second batch are not used: this video is about volunteers.
 8. **Music.** None. The pace is even, so any calm track of 5 minutes or more fits.
