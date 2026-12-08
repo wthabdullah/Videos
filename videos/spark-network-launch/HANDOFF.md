@@ -59,6 +59,8 @@ Run these from `videos/spark-network-launch`.
 
 The render took 14 minutes on a 4-core cloud machine. A laptop may take longer. For a quick test, add `-q draft`.
 
+**Highest quality (what the delivered master used).** The standard render passes every frame through a JPEG at quality 80, which softens text and bands gradients on a big wall. For the master, the local copy of HyperFrames 0.8.82 was patched so that the environment variable `HF_PNG_CAPTURE=1` makes it capture lossless PNG frames, and it was run with `-q high --crf 10`. Result: 632 MB, rendered in 37 minutes on 4 cores. The patch lives in `dist/cli.js` of the cached package (two places: `resolveCaptureImageFormat`, and the `format: plan2.dimensions.format === "mp4" ? "jpeg" : "png"` line), so it has to be redone on any new machine. Without it, `HF_PNG_CAPTURE=1` does nothing.
+
 `npm run check` reports about 80 "content_overlap" errors in the opening (A), the global section (C), the Pakistan section (D) and the close (G). These are false alarms. In those scenes several lines share one spot on screen and take turns: each waits hidden inside its mask until the one before has gone. The checker counts the hidden words as overlapping. Snapshots confirm nothing overlaps on screen.
 
 It also gives three kinds of warning that can be ignored:
