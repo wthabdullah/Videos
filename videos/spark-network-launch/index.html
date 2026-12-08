@@ -52,10 +52,10 @@
       .a-line { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font-size: 200px; color: var(--cream); white-space: nowrap; }
       #a-arcs { position: absolute; inset: 0; }
       /* Scene B */
-      #b-title { position: absolute; left: 260px; top: 250px; font-size: 330px; color: var(--plum); white-space: nowrap; }
+      #b-title { position: absolute; left: 260px; top: 215px; font-size: 300px; color: var(--plum); white-space: nowrap; }
       #b-title .o { color: var(--ink-orange); }
-      #b-sub { position: absolute; left: 272px; top: 640px; font-size: 96px; font-weight: 600; color: var(--plum); letter-spacing: -0.02em; white-space: nowrap; }
-      #b-hand { position: absolute; left: 2050px; top: 640px; font-family: "Hand"; font-size: 104px; color: var(--ink-orange); transform: rotate(-3deg); white-space: nowrap; }
+      #b-sub { position: absolute; left: 272px; top: 590px; font-size: 96px; font-weight: 600; color: var(--plum); letter-spacing: -0.02em; white-space: nowrap; }
+      #b-hand { position: absolute; left: 2050px; top: 590px; font-family: "Hand"; font-size: 104px; color: var(--ink-orange); transform: rotate(-3deg); white-space: nowrap; }
       #b-badge { position: absolute; left: 3020px; top: 137px; width: 680px; height: 680px; }
       #b-badge .ring { position: absolute; inset: 0; }
       #b-badge .core { position: absolute; left: 110px; top: 110px; width: 460px; height: 460px; border-radius: 50%; background: var(--plum);
@@ -77,6 +77,7 @@
       .tier .lab { position: absolute; left: 230px; top: 50px; font-size: 104px; color: var(--plum); line-height: 0.95; }
       .tier .vis { position: absolute; left: 0; top: 300px; width: 1110px; height: 420px; }
       .connector { position: absolute; top: 560px; width: 110px; height: 40px; }
+      .tier .polaroid { padding: 16px; }
       /* Scene E */
       #e-left { position: absolute; left: 180px; top: 0; width: 1500px; height: 954px; }
       .e-pre { position: absolute; left: 0; top: 220px; font-size: 92px; color: var(--cream); white-space: nowrap; }
@@ -90,16 +91,21 @@
       #e-dots { position: absolute; left: 0; top: 600px; width: 1500px; height: 60px; }
       #e-book { position: absolute; left: 0; top: 0; width: 3840px; height: 954px; }
       /* Scene F */
-      #f-strip { position: absolute; left: 0; top: 330px; height: 560px; }
-      .frame { position: absolute; top: 0; height: 520px; overflow: hidden; border-radius: 6px; box-shadow: 0 24px 50px rgba(42, 12, 36, 0.28); }
-      .f-word { position: absolute; top: 70px; font-size: 170px; color: var(--plum); white-space: nowrap; }
-      .f-word.o { color: var(--ink-orange); }
+      #f-graph { position: absolute; inset: 0; }
+      #f-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .f-node { position: absolute; border-radius: 50%; overflow: hidden; background: var(--paper); border: 12px solid var(--paper);
+        box-shadow: 0 0 0 7px var(--orange), 0 30px 60px rgba(42, 12, 36, 0.3); }
+      .f-node img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .f-lab { position: absolute; top: 790px; width: 900px; text-align: center; font-size: 100px; color: var(--plum); white-space: nowrap; }
+      .f-lab.o { color: var(--ink-orange); }
       #f-one { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 190px; color: var(--plum); white-space: nowrap; }
       #f-one .o { color: var(--ink-orange); }
       /* Scene G */
       #g-line { position: absolute; left: 0; right: 0; top: 340px; text-align: center; font-size: 240px; color: #fff; white-space: nowrap; }
       #g-line .o { color: var(--peach); }
       #g-logo { position: absolute; left: 50%; top: 150px; width: 1180px; margin-left: -590px; }
+      #g-invite { position: absolute; left: 0; right: 0; top: 360px; text-align: center; font-size: 190px; color: #fff; white-space: nowrap; }
+      #g-invite .o { color: var(--peach); }
       #g-tag { position: absolute; left: 0; right: 0; top: 650px; text-align: center; font-size: 150px; color: #fff; white-space: nowrap; }
       #g-tag .o { color: var(--peach); }
     </style>
@@ -118,19 +124,18 @@
         <div id="sA" class="scene">
           <svg id="a-arcs" viewBox="0 0 3840 954"></svg>
           <div id="a-field" class="layer"></div>
-          <div id="a-l1" class="a-line disp split">It starts with one person.</div>
-          <div id="a-l2" class="a-line disp split">Then someone joins in.</div>
-          <div id="a-l3" class="a-line disp split">That is how a network grows.</div>
+          <div id="a-l1" class="a-line disp split" data-layout-allow-overlap>It starts with one person.</div>
+          <div id="a-l2" class="a-line disp split" data-layout-allow-overlap>Then someone joins in.</div>
+          <div id="a-l3" class="a-line disp split" data-layout-allow-overlap>That is how a network grows.</div>
         </div>
 
         <!-- B: title -->
         <div id="sB" class="scene">
           <div id="b-field" class="layer"></div>
-          <div id="b-tape" class="tape" style="left:268px; top:150px; transform:rotate(-2deg)">NOW LAUNCHING</div>
-          <div id="b-title" class="disp split"><span class="o">SPARK</span> Network</div>
+          <div id="b-title" class="disp split">Launching <span class="o">SPARK</span></div>
           <div id="b-sub" class="split">A global network of volunteers.</div>
           <div id="b-hand">pass it on!</div>
-          <div id="b-dashes" class="dashes" style="left:272px; top:820px"><i></i><i></i><i></i></div>
+          <div id="b-dashes" class="dashes" style="left:272px; top:770px"><i></i><i></i><i></i></div>
           <div id="b-badge"><svg class="ring" viewBox="0 0 680 680"></svg><div class="core"><img src="assets/brand/logo-light.png" alt=""></div></div>
         </div>
 
@@ -140,29 +145,29 @@
           <div id="c-panel">
             <svg class="torn" id="c-tear" style="left:1388px" width="70" height="954" viewBox="0 0 70 954" preserveAspectRatio="none"></svg>
             <div id="c-tape" class="tape" style="left:184px; top:150px; transform:rotate(-2deg)">AROUND THE WORLD</div>
-            <div id="c-l1" class="c-line disp split">Volunteers are already meeting.</div>
-            <div id="c-l2" class="c-line disp split">In halls, meeting rooms and streets.</div>
-            <div id="c-l3" class="c-line disp split">Different places. <span class="o">Same spark.</span></div>
+            <div id="c-l1" class="c-line disp split" data-layout-allow-overlap>Volunteers are already connecting.</div>
+            <div id="c-l2" class="c-line disp split" data-layout-allow-overlap>Across <span class="o">19 countries.</span></div>
+            <div id="c-l3" class="c-line disp split" data-layout-allow-overlap>Different places. <span class="o">Same spark.</span></div>
           </div>
         </div>
 
         <!-- D: Pakistan tiers -->
         <div id="sD" class="scene">
-          <div id="d-intro" class="disp split">In Pakistan, the network has <span class="o">three tiers.</span></div>
-          <div id="d-h1" class="d-head disp split">In Pakistan, <span class="o">three tiers.</span></div>
-          <div id="d-h2" class="d-head disp split">From the national group to the districts.</div>
-          <div id="d-h3" class="d-head disp split">Closer to home <span class="o">at every tier.</span></div>
+          <div id="d-intro" class="disp split" data-layout-allow-overlap>In Pakistan, the network has <span class="o">three tiers.</span></div>
+          <div id="d-h1" class="d-head disp split" data-layout-allow-overlap>In Pakistan, <span class="o">three tiers.</span></div>
+          <div id="d-h2" class="d-head disp split" data-layout-allow-overlap>From the districts up to the national group.</div>
+          <div id="d-h3" class="d-head disp split" data-layout-allow-overlap>Each tier <span class="o">connects to the next.</span></div>
           <div id="t1" class="tier" style="left:160px">
-            <div class="num disp">1</div><div class="lab disp split">National<br>group</div>
-            <div class="vis"><div id="t1-photo" class="polaroid" style="left:150px; top:-10px; padding:16px 16px 16px"><div class="ph" style="width:700px;height:394px"><img src="assets/photos/p14.jpg" alt=""></div></div></div>
+            <div class="num disp">1</div><div class="lab disp split">District<br>groups</div>
+            <div class="vis"><div id="t1-pa" class="polaroid" style="left:40px; top:-20px; transform:rotate(-4deg)"><div class="ph" style="width:640px;height:360px"><img src="assets/photos/pk-tree.jpg" alt=""></div></div><div id="t1-pb" class="polaroid" style="left:380px; top:30px; transform:rotate(3deg)"><div class="ph" style="width:640px;height:360px"><img src="assets/photos/pk-wheelchair.jpg" alt=""></div></div></div>
           </div>
           <div id="t2" class="tier" style="left:1365px">
             <div class="num disp">2</div><div class="lab disp split">Provincial<br>groups</div>
-            <div class="vis"><svg id="t2-rings" viewBox="0 0 1110 420" width="1110" height="420" style="overflow:visible"></svg></div>
+            <div class="vis"><div id="t2-pa" class="polaroid" style="left:40px; top:-20px; transform:rotate(-3deg)"><div class="ph" style="width:640px;height:360px"><img src="assets/photos/pk-food.jpg" alt=""></div></div><div id="t2-pb" class="polaroid" style="left:380px; top:30px; transform:rotate(4deg)"><div class="ph" style="width:640px;height:360px"><img src="assets/photos/pk-helping.jpg" alt=""></div></div></div>
           </div>
           <div id="t3" class="tier" style="left:2570px">
-            <div class="num disp">3</div><div class="lab disp split">District<br>groups</div>
-            <div class="vis"><svg id="t3-net" viewBox="0 0 1110 420" width="1110" height="420" style="overflow:visible"></svg></div>
+            <div class="num disp">3</div><div class="lab disp split">National<br>group</div>
+            <div class="vis"><div id="t3-pa" class="polaroid" style="left:180px; top:0px; transform:rotate(-2deg)"><div class="ph" style="width:640px;height:360px"><img src="assets/photos/p14.jpg" alt=""></div></div></div>
           </div>
           <svg id="con1" class="connector" style="left:1262px" viewBox="0 0 110 40"><path d="M6 20 H92 M76 6 L96 20 L76 34" fill="none" stroke="#ee842a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <svg id="con2" class="connector" style="left:2467px" viewBox="0 0 110 40"><path d="M6 20 H92 M76 6 L96 20 L76 34" fill="none" stroke="#ee842a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -185,18 +190,22 @@
 
         <!-- F: one network -->
         <div id="sF" class="scene">
-          <div id="f-strip"></div>
-          <div id="f-w1" class="f-word disp split" style="left:300px">Global.</div>
-          <div id="f-w2" class="f-word disp split" style="left:1110px">National.</div>
-          <div id="f-w3" class="f-word disp split" style="left:2000px">Provincial.</div>
-          <div id="f-w4" class="f-word disp split" style="left:2980px">District.</div>
+          <div id="f-graph">
+            <svg id="f-svg" viewBox="0 0 3840 954" width="3840" height="954"></svg>
+            <div id="f-nodes" class="layer"></div>
+            <div id="f-w1" class="f-lab disp split" style="left:110px">District</div>
+            <div id="f-w2" class="f-lab disp split" style="left:910px">Provincial</div>
+            <div id="f-w3" class="f-lab disp split" style="left:1840px">National</div>
+            <div id="f-w4" class="f-lab o disp split" style="left:2850px">Global</div>
+          </div>
           <div id="f-one" class="disp split">One network. <span class="o">Every contribution matters.</span></div>
         </div>
 
         <!-- G: close -->
         <div id="sG" class="scene">
           <div id="g-field" class="layer"></div>
-          <div id="g-line" class="disp split">The world needs <span class="o">your spark.</span></div>
+          <div id="g-line" class="disp split" data-layout-allow-overlap>The world needs <span class="o">your spark.</span></div>
+          <div id="g-invite" class="disp split" data-layout-allow-overlap>Find your local group. <span class="o">Join in.</span></div>
           <img id="g-logo" src="assets/brand/logo-light.png" alt="VSO, Volunteers spark others">
           <div id="g-tag" class="disp"><span class="o">#</span>PassTheSpark</div>
         </div>
@@ -263,7 +272,14 @@
           walk(el);
         });
 
-        const tl = gsap.timeline({ paused: true });
+        // Scenes are written in their own time frame; OFF moves a whole scene.
+        // Running order (local to global): A, B, E, D, C, F, G.
+        const TL = gsap.timeline({ paused: true });
+        let OFF = 0;
+        const tl = {
+          fromTo: (a, b, c, p) => TL.fromTo(a, b, c, p + OFF),
+          to: (a, b, p) => TL.to(a, b, p + OFF),
+        };
         const ON = { immediateRender: false };
         const show = (sel, t) => tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, t);
         const hide = (sel, t) => tl.fromTo(sel, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.01, ...ON }, t);
@@ -377,7 +393,6 @@
           tl.fromTo(sp, { scale: 0 }, { scale: 1, duration: 0.9, ease: "back.out(2)" }, 26 + i * 0.35);
           ambient(sp, 27 + i * 0.35, 46, i);
         });
-        tl.fromTo("#b-tape", { scaleX: 0, autoAlpha: 0 }, { scaleX: 1, autoAlpha: 1, duration: 0.9, ease: "power3.out" }, 24.2);
         rise("#b-title", 24.8, 0.25, 1.4);
         rise("#b-sub", 27.0, 0.08, 1.0);
         tl.fromTo("#b-dashes i", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.15 }, 28.0);
@@ -388,19 +403,20 @@
         svgEl("circle", { cx: 340, cy: 340, r: 300, fill: "none", stroke: "#5d164d", "stroke-width": 3, "stroke-dasharray": "2 12", "stroke-linecap": "round" }, ring);
         const defs = svgEl("defs", {}, ring);
         svgEl("path", { id: "ringpath", d: "M340,340 m-268,0 a268,268 0 1,1 536,0 a268,268 0 1,1 -536,0" }, defs);
-        const txt = svgEl("text", { "font-family": "Bric", "font-weight": 800, "font-size": 44, fill: "#5d164d", "letter-spacing": 7 }, ring);
+        const txt = svgEl("text", { "font-family": "Bric", "font-weight": 800, "font-size": 44, fill: "#5d164d", textLength: 1660, lengthAdjust: "spacing" }, ring);
         const tp = svgEl("textPath", { href: "#ringpath", startOffset: "0" }, txt);
-        tp.textContent = "SPARK NETWORK ★ VOLUNTEERS SPARK OTHERS ★ PASS IT ON ★";
+        tp.textContent = "LAUNCHING SPARK ★ VOLUNTEERS SPARK OTHERS ★ PASS IT ON ★ ";
         tl.fromTo("#b-badge", { scale: 0, rotation: -160 }, { scale: 1, rotation: 0, duration: 2.0, ease: "expo.out" }, 28.6);
         tl.fromTo("#b-badge .ring", { rotation: 0 }, { rotation: 120, duration: 18, ease: "none", transformOrigin: "50% 50%" }, 28.6);
-        tl.fromTo(["#b-title", "#b-sub", "#b-tape", "#b-dashes", "#b-hand"], { x: 0 }, { x: 60, duration: 18, ease: "none" }, 28);
+        tl.fromTo(["#b-title", "#b-sub", "#b-dashes", "#b-hand"], { x: 0 }, { x: 60, duration: 18, ease: "none" }, 28);
         // exit B
         sink("#b-sub", 43.0); sink("#b-title", 43.3, 0.12, 0.8);
-        tl.to(["#b-tape", "#b-dashes", "#b-hand"], { autoAlpha: 0, y: -30, duration: 0.6, ease: "power2.in" }, 43.2);
+        tl.to(["#b-dashes", "#b-hand"], { autoAlpha: 0, y: -30, duration: 0.6, ease: "power2.in" }, 43.2);
         tl.to("#b-badge", { scale: 0.6, autoAlpha: 0, duration: 0.9, ease: "power3.in" }, 43.6);
-        wipe("#w2", 44.4, (t) => { hide("#sB", t); bg("#bg-plum", t); show("#sC", t); });
+        wipe("#w2", 44.4, (t) => { hide("#sB", t); bg("#bg-plum", t); show("#sE", t); });
 
-        /* =================== SCENE C  45.9 - 104 =================== */
+        /* =================== SCENE C  written 45.9 - 102.9, plays 182.1 - 239.1 =================== */
+        OFF = 136.2;
         // panel tear
         (function () {
           const svg = $("#c-tear");
@@ -468,9 +484,10 @@
         rise("#c-l3", 82, 0.14, 1.2); sink("#c-l3", 100.4);
         tl.to("#c-tape", { autoAlpha: 0, duration: 0.5 }, 100.5);
         tl.to(strip, { autoAlpha: 0, duration: 0.8 }, 100.6);
-        wipe("#w3", 101.4, (t) => { hide("#sC", t); bg("#bg-cream", t); show("#sD", t); });
+        wipe("#w3", 101.4, (t) => { hide("#sC", t); bg("#bg-cream", t); show("#sF", t); });
 
-        /* =================== SCENE D  102.9 - 168 =================== */
+        /* =================== SCENE D  written 102.9 - 168.1, plays 116.9 - 182.1 =================== */
+        OFF = 14;
         rise("#d-intro", 103.4, 0.12, 1.2);
         sink("#d-intro", 110.2);
         rise("#d-h1", 111.0, 0.1);
@@ -478,53 +495,19 @@
           tl.fromTo(id + " .num", { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.2, ease: "expo.out" }, t);
           rise(id + " .lab", t + 0.3, 0.12, 1.1);
         };
-        // tier 1
+        const dropIn = (sel, t, rot) => {
+          tl.fromTo(sel, { y: 900, rotation: rot + 10 }, { y: 0, rotation: rot, duration: 1.6, ease: "power3.out" }, t);
+          tl.fromTo(sel + " img", { scale: 1.15 }, { scale: 1, duration: 40, ease: "none" }, t);
+        };
+        // 1 district, 2 provincial, 3 national: local first
         tierIn("#t1", 111.6);
-        tl.fromTo("#t1-photo", { y: 900, rotation: 8 }, { y: 0, rotation: -2, duration: 1.6, ease: "power3.out" }, 112.4);
-        tl.fromTo("#t1-photo img", { scale: 1.15 }, { scale: 1, duration: 40, ease: "none" }, 112.4);
-        // tier 2: rings ripple outward from one spark
-        (function () {
-          const svg = $("#t2-rings");
-          const cxr = 580, cyr = 200;
-          const rings = [];
-          for (let k = 0; k < 4; k++) rings.push(svgEl("circle", { cx: cxr, cy: cyr, r: 60, fill: "none", stroke: "#5d164d", "stroke-width": 5, "stroke-dasharray": "3 14", "stroke-linecap": "round", opacity: 0 }, svg));
-          const g = svgEl("g", { transform: `translate(${cxr},${cyr})` }, svg);
-          const core = svgEl("path", { d: STAR, fill: "#ee842a", transform: "scale(1.3)" }, g);
-          tl.fromTo(g, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 1.2, ease: "back.out(2)" }, 124);
-          const period = 4.8, reps = Math.floor((167 - 124.8) / period) - 1;
-          rings.forEach((r, k) => {
-            tl.fromTo(r, { attr: { r: 50 }, opacity: 1 }, { attr: { r: 330 }, opacity: 0, duration: period, ease: "sine.out", repeat: reps, immediateRender: false }, 124.8 + k * (period / 4));
-          });
-        })();
+        dropIn("#t1-pa", 112.4, -4); dropIn("#t1-pb", 113.0, 3);
         tl.fromTo("#con1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, 121.6);
         tierIn("#t2", 122.4);
-        // tier 3: a constellation of district sparks
-        const net = $("#t3-net");
-        const dpts = [];
-        guard = 0;
-        while (dpts.length < 19 && guard++ < 5000) {
-          const x = 70 + rnd() * 970, y = 40 + rnd() * 340;
-          if (dpts.some((p) => Math.hypot(p.x - x, p.y - y) < 120)) continue;
-          dpts.push({ x, y });
-        }
-        dpts.sort((a, b) => a.x - b.x);
-        const dlines = svgEl("g", {}, net);
-        const dsparks = [];
-        dpts.forEach((p, i) => {
-          if (i > 0) {
-            let best = dpts[0], bd = 1e9;
-            dpts.slice(0, i).forEach((q) => { const d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; best = q; } });
-            const l = svgEl("line", { x1: best.x, y1: best.y, x2: p.x, y2: p.y, stroke: "#5d164d", "stroke-width": 4, "stroke-dasharray": "2 12", "stroke-linecap": "round", opacity: 0 }, dlines);
-            tl.fromTo(l, { opacity: 0 }, { opacity: 0.7, duration: 0.8 }, 134.8 + i * 0.22);
-          }
-          const g = svgEl("g", { transform: `translate(${p.x},${p.y})` }, net);
-          const s = svgEl("path", { d: STAR, fill: i % 4 === 0 ? "#5d164d" : "#ee842a", transform: `scale(${0.5 + (i % 3) * 0.12})` }, g);
-          dsparks.push(g);
-          tl.fromTo(s, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.8, ease: "back.out(2.4)" }, 134.6 + i * 0.22);
-          tl.fromTo(s, { opacity: 1 }, { opacity: 0.45, duration: 1.3 + (i % 4) * 0.3, ease: "sine.inOut", repeat: 12, yoyo: true }, 140 + (i % 6) * 0.4);
-        });
+        dropIn("#t2-pa", 123.2, -3); dropIn("#t2-pb", 123.8, 4);
         tl.fromTo("#con2", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, 132.2);
         tierIn("#t3", 133.0);
+        dropIn("#t3-pa", 133.8, -2);
         sink("#d-h1", 143.6); rise("#d-h2", 144.4, 0.1);
         sink("#d-h2", 154.6); rise("#d-h3", 155.4, 0.1);
         // gentle breathing
@@ -532,9 +515,10 @@
         // exit D
         sink("#d-h3", 165.2);
         tl.to(["#t1", "#t2", "#t3", "#con1", "#con2"], { autoAlpha: 0, y: -40, duration: 0.8, ease: "power2.in", stagger: 0.15 }, 165.4);
-        wipe("#w4", 166.6, (t) => { hide("#sD", t); bg("#bg-plum", t); show("#sE", t); });
+        wipe("#w4", 166.6, (t) => { hide("#sD", t); bg("#bg-plum", t); show("#sC", t); });
 
-        /* =================== SCENE E  168.1 - 240 =================== */
+        /* =================== SCENE E  written 168.1 - 239.1, plays 45.9 - 116.9 =================== */
+        OFF = -122.2;
         // booklet as an object: cover, then pages fan across the wall
         const book = $("#e-book");
         const pageEls = [];
@@ -595,28 +579,64 @@
         [1, 2, 3, 4, 5, 6, 7, 8].forEach((n, k) => {
           tl.to(pageEls[n], { y: "-=1100", rotation: "+=8", duration: 1.4, ease: "power3.in" }, 236.0 + k * 0.08);
         });
-        wipe("#w5", 237.6, (t) => { hide("#sE", t); bg("#bg-cream", t); show("#sF", t); });
+        wipe("#w5", 237.6, (t) => { hide("#sE", t); bg("#bg-cream", t); show("#sD", t); });
 
-        /* =================== SCENE F  239.1 - 272 =================== */
-        const fstrip = $("#f-strip");
-        const fset = [{ s: "p14", w: 924 }, { s: "p1", w: 780 }, { s: "p10", w: 924 }, { s: "p2", w: 1100 }, { s: "p11", w: 465 }, { s: "p3", w: 780 }, { s: "p9", w: 693 }];
-        let fx = 0;
-        for (let r = 0; r < 2; r++) fset.forEach((f, i) => {
-          const el = document.createElement("div");
-          el.className = "frame";
-          el.style.cssText = `left:${fx}px;width:${f.w}px;top:${(i % 2) * 24}px`;
-          el.innerHTML = `<img src="assets/photos/${f.s}.jpg" alt="">`;
-          fstrip.appendChild(el);
-          fx += f.w + 40;
-        });
-        tl.fromTo(fstrip, { x: 300 }, { x: -(fx / 2) + 200, duration: 34, ease: "none" }, 239.0);
-        tl.fromTo(fstrip, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, 239.2);
-        rise("#f-w1", 240.6, 0.1); rise("#f-w2", 243.0, 0.1); rise("#f-w3", 245.4, 0.1); rise("#f-w4", 247.8, 0.1);
-        tl.fromTo("#f-w4 .wi", { color: "#5d164d" }, { color: "#bf5a10", duration: 0.6 }, 248.6);
-        sink("#f-w1", 254.4); sink("#f-w2", 254.55); sink("#f-w3", 254.7); sink("#f-w4", 254.85);
+        /* =================== SCENE F  239.1 - 272: district to global =================== */
+        OFF = 0;
+        (function () {
+          const svg = $("#f-svg"), box = $("#f-nodes");
+          const CY = 470;
+          const N = [
+            { x: 560, r: 130, src: "pk-tree", pos: "50% 40%" },
+            { x: 1360, r: 175, src: "pk-food", pos: "40% 40%" },
+            { x: 2290, r: 225, src: "p14", pos: "50% 50%" },
+            { x: 3300, r: 280, src: "p11", pos: "50% 35%" },
+          ];
+          const T0 = [239.6, 242.8, 246.0, 249.2];
+          N.forEach((n, i) => {
+            // dashed halo that turns slowly
+            const halo = svgEl("circle", { cx: n.x, cy: CY, r: n.r + 40, fill: "none", stroke: i === 3 ? "#bf5a10" : "#5d164d",
+              "stroke-width": 5, "stroke-dasharray": "3 16", "stroke-linecap": "round" }, svg);
+            tl.fromTo(halo, { opacity: 0, scale: 0.6, svgOrigin: `${n.x} ${CY}` }, { opacity: 0.8, scale: 1, duration: 1.4, ease: "expo.out" }, T0[i] + 0.4);
+            tl.fromTo(halo, { rotation: 0, svgOrigin: `${n.x} ${CY}` }, { rotation: i % 2 ? -40 : 40, duration: 30, ease: "none" }, T0[i]);
+            const el = document.createElement("div");
+            el.className = "f-node";
+            const d = n.r * 2;
+            el.style.cssText = `left:${n.x - n.r}px;top:${CY - n.r}px;width:${d}px;height:${d}px`;
+            el.innerHTML = `<img src="assets/photos/${n.src}.jpg" alt="" style="object-position:${n.pos}">`;
+            box.appendChild(el);
+            tl.fromTo(el, { scale: 0 }, { scale: 1, duration: 1.2, ease: "back.out(1.7)" }, T0[i]);
+            tl.fromTo(el.querySelector("img"), { scale: 1.2 }, { scale: 1, duration: 20, ease: "none" }, T0[i]);
+            rise("#f-w" + (i + 1), T0[i] + 0.4, 0.1);
+          });
+          // a spark travels outward along each link: district to global
+          for (let i = 0; i < 3; i++) {
+            const a = N[i], b = N[i + 1];
+            const x1 = a.x + a.r + 60, x2 = b.x - b.r - 60;
+            const d = arcPath(x1, CY - 40, x2, CY - 40, 120);
+            const arc = dashArc(svg, d, "#ee842a", 8);
+            const t = T0[i + 1] - 1.6;
+            tl.fromTo(arc.reveal, { attr: { "stroke-dashoffset": arc.len } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.4, ease: "power2.inOut" }, t);
+            const g = svgEl("g", {}, svg);
+            const star = svgEl("path", { d: STAR, fill: "#ee842a", transform: "scale(0.6)" }, g);
+            star.style.filter = "drop-shadow(0 0 12px rgba(238,132,42,.9))";
+            const st = { k: 0 };
+            const place = () => { const q = arc.path.getPointAtLength(arc.len * st.k); g.setAttribute("transform", `translate(${q.x},${q.y})`); };
+            place();
+            tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t);
+            tl.fromTo(st, { k: 0 }, { k: 1, duration: 1.4, ease: "power2.inOut", onUpdate: place }, t);
+            tl.to(g, { opacity: 0, duration: 0.3 }, t + 1.4);
+          }
+          // global answers with a ripple
+          const rip = svgEl("circle", { cx: N[3].x, cy: CY, r: N[3].r, fill: "none", stroke: "#ee842a", "stroke-width": 6, opacity: 0 }, svg);
+          tl.fromTo(rip, { attr: { r: N[3].r }, opacity: 0.9 }, { attr: { r: N[3].r + 220 }, opacity: 0, duration: 2.2, ease: "sine.out", repeat: 1, immediateRender: false }, 250.6);
+        })();
+        // make room for the line, then the line
+        sink("#f-w1", 254.4); sink("#f-w2", 254.5); sink("#f-w3", 254.6); sink("#f-w4", 254.7);
+        tl.fromTo(["#f-svg", "#f-nodes"], { scale: 1, y: 0 }, { scale: 0.7, y: 40, transformOrigin: "50% 100%", duration: 1.6, ease: "power3.inOut", ...ON }, 254.8);
         rise("#f-one", 255.8, 0.12, 1.2);
         sink("#f-one", 269.0);
-        tl.to(fstrip, { autoAlpha: 0, duration: 1 }, 269.4);
+        tl.to(["#f-svg", "#f-nodes"], { autoAlpha: 0, duration: 1 }, 269.4);
         wipe("#w6", 270.4, (t) => { hide("#sF", t); bg("#bg-magenta", t); show("#sG", t); });
 
         /* =================== SCENE G  271.9 - 300 =================== */
@@ -635,15 +655,17 @@
           ambient(s, 274, 300, i);
         });
         rise("#g-line", 272.6, 0.14, 1.3);
-        sink("#g-line", 282.6, 0.06, 0.8);
-        tl.fromTo("#g-logo", { autoAlpha: 0, scale: 0.86, y: 30 }, { autoAlpha: 1, scale: 1, y: 0, duration: 1.8, ease: "expo.out" }, 283.6);
-        tl.fromTo("#g-tag", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 1.4, ease: "expo.out" }, 285.0);
-        tl.fromTo(["#g-logo", "#g-tag"], { scale: 1 }, { scale: 1.025, duration: 13, ease: "sine.inOut", ...ON }, 286.8);
+        sink("#g-line", 278.6, 0.06, 0.8);
+        rise("#g-invite", 279.6, 0.12, 1.2);
+        sink("#g-invite", 285.6, 0.06, 0.8);
+        tl.fromTo("#g-logo", { autoAlpha: 0, scale: 0.86, y: 30 }, { autoAlpha: 1, scale: 1, y: 0, duration: 1.8, ease: "expo.out" }, 286.6);
+        tl.fromTo("#g-tag", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 1.4, ease: "expo.out" }, 288.0);
+        tl.fromTo(["#g-logo", "#g-tag"], { scale: 1 }, { scale: 1.025, duration: 11, ease: "sine.inOut", ...ON }, 288.8);
         tl.to({}, { duration: 0.01 }, T - 0.01);
 
         window.__timelines = window.__timelines || {};
-        window.__timelines["main"] = tl;
-        tl.seek(0);
+        window.__timelines["main"] = TL;
+        TL.seek(0);
       })();
     </script>
   </body>

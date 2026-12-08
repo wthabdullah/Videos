@@ -1,6 +1,6 @@
-# SPARK Network launch video: handoff
+# SPARK launch video: handoff
 
-Five-minute silent video for the launch of the SPARK Network, built for a 32.6 × 8.1 ft LED wall.
+Five-minute silent video for the launch of SPARK, built for a 32.6 × 8.1 ft LED wall.
 
 | Item | Value |
 |---|---|
@@ -55,18 +55,18 @@ Run these from `videos/spark-network-launch`.
 | Watch it in a browser and scrub the timeline | `npm run dev` |
 | Check for errors after an edit | `npm run check` |
 | Grab still frames at chosen seconds | `npx --yes hyperframes@0.8.82 snapshot --at 30,120,290 --no-end` |
-| Render the full MP4 | `npx --yes hyperframes@0.8.82 render -f 30 -q high -o renders/spark-network-launch-3840x954.mp4` |
+| Render the full MP4 | `npx --yes hyperframes@0.8.82 render -f 30 -q high -o renders/spark-launch-3840x954.mp4` |
 
 The render took 14 minutes on a 4-core cloud machine. A laptop may take longer. For a quick test, add `-q draft`.
 
-`npm run check` reports about 80 "content_overlap" errors in the opening (A), the global section (C) and the Pakistan section (D). These are false alarms. In those scenes several lines share one spot on screen and take turns: each waits hidden inside its mask until the one before has gone. The checker counts the hidden words as overlapping. Snapshots confirm nothing overlaps on screen.
+`npm run check` reports about 80 "content_overlap" errors in the opening (A), the global section (C), the Pakistan section (D) and the close (G). These are false alarms. In those scenes several lines share one spot on screen and take turns: each waits hidden inside its mask until the one before has gone. The checker counts the hidden words as overlapping. Snapshots confirm nothing overlaps on screen.
 
 It also gives three kinds of warning that can be ignored:
 
 | Warning | Why it is safe |
 |---|---|
-| Contrast 2.34:1 at about 83 s | Measured while "Same spark." is still rising in. Once settled it is orange on plum and reads clearly. |
-| `container_overflow` on the polaroids, 50–83 s | The photo is slightly larger than its frame on purpose, so it can drift inside it. The frame crops it. |
+| Contrast below 3:1 on "Same spark." | If it appears, it was measured while the words were still rising in. Settled, it is orange on plum and reads clearly. |
+| `container_overflow` on the polaroids in the global section | The photo is slightly larger than its frame on purpose, so it can drift inside it. The frame crops it. |
 | File too large / nested structure / duplicate media | Advice about how the file is organised, not faults in the picture. |
 
 Treat any other error as real.
@@ -79,29 +79,31 @@ Treat any other error as real.
 |---|---|
 | `index.html` | The whole video: layout (CSS), on-screen text (HTML) and all timing (JavaScript at the bottom) |
 | `shot-plan.json` | Scene list with times and text |
-| `assets/photos/` | Meeting photos. `p14.jpg` is the Pakistan national group. The rest are global. |
+| `assets/photos/` | `p14.jpg`: Pakistan national group. `pk-*.jpg`: Pakistan volunteers, used for the district and provincial tiers. `p1`–`p11`: global meetings (`p11` is Sierra Leone). |
 | `assets/booklet/page-1.jpg` … `page-8.jpg` | Waste to Wealth booklet pages, rendered from the PDF |
 | `assets/brand/logo-light.png` | VSO "Volunteers spark others" logo, cut out for dark and magenta backgrounds |
 | `assets/fonts/` | Bricolage Grotesque (the booklet's typeface) and Caveat (handwritten line) |
-| `renders/spark-network-launch-repo.mp4` | Compressed copy of the finished video (62 MB) |
+| `renders/spark-launch-repo.mp4` | Compressed copy of the finished video |
 
-The full-quality renders (560 MB master, 151 MB share copy) are not in Git because they are over GitHub's 100 MB limit. Re-render locally to get them back.
+The full-quality render (about 560 MB) is not in Git because they are over GitHub's 100 MB limit. Re-render locally to get them back.
 
 ---
 
 ## 4. Scene map
 
-Line numbers are for `index.html` as committed. The HTML block holds the words; the JavaScript block holds the timing and motion.
+The video runs from local to global: districts, then Pakistan's three tiers, then the world, then a graphic that climbs from district to global.
 
-| Time | Scene | On screen | HTML line | JS line |
-|---|---|---|---|---|
-| 0:00–0:24 | A Opening | One spark; "It starts with one person." / "Then someone joins in." / "That is how a network grows." | 117 | 305 |
-| 0:24–0:46 | B Title | NOW LAUNCHING / SPARK Network / A global network of volunteers. / rotating logo badge | 126 | 373 |
-| 0:46–1:43 | C Global | Six polaroids drifting; "Volunteers are already meeting." / "In halls, meeting rooms and streets." / "Different places. Same spark." | 137 | 403 |
-| 1:43–2:48 | D Pakistan | 1 National group (photo), 2 Provincial groups (rings), 3 District groups (19 sparks) | 149 | 473 |
-| 2:48–3:59 | E On the ground | "District groups are running Waste to Wealth"; booklet pages fan out; count to 19 | 171 | 537 |
-| 3:59–4:32 | F One network | "Global. National. Provincial. District." then "One network. Every contribution matters." over a photo strip | 186 | 600 |
-| 4:32–5:00 | G Close | "The world needs your spark." then logo and #PassTheSpark | 196 | 622 |
+In `index.html` the scenes are still written in their old order (A, B, C, D, E, F, G) and each is moved to its slot by one line, `OFF = ...;`, at the top of its script block. Times inside a block are in the scene's own frame; add `OFF` to get the real second.
+
+| Plays | Scene | On screen | HTML line | JS line | OFF |
+|---|---|---|---|---|---|
+| 0:00–0:24 | A Opening | One spark; "It starts with one person." / "Then someone joins in." / "That is how a network grows." | 123 | 321 | 0 |
+| 0:24–0:46 | B Title | "Launching SPARK" / "A global network of volunteers." / rotating logo badge | 132 | 389 | 0 |
+| 0:46–1:57 | E On the ground | "District groups are running Waste to Wealth"; booklet pages fan out; count to 19 districts | 176 | 520 | −122.2 |
+| 1:57–3:02 | D Pakistan | 1 District groups, 2 Provincial groups, 3 National group, each with photos | 154 | 489 | +14 |
+| 3:02–3:59 | C Global | Polaroids drifting; "Volunteers are already connecting." / "Across 19 countries." / "Different places. Same spark." | 142 | 418 | +136.2 |
+| 3:59–4:32 | F District to global | Four photo circles growing left to right, a spark travelling between them; then "One network. Every contribution matters." | 191 | 584 | 0 |
+| 4:32–5:00 | G Close | "The world needs your spark." / "Find your local group. Join in." then logo and #PassTheSpark | 204 | 642 | 0 |
 
 ---
 
@@ -126,22 +128,25 @@ All colours are set once at the top of `index.html` under `:root` (line 10):
 
 ### Swap or add a photo
 1. Put the JPG in `assets/photos/`.
-2. Global strip: edit `photosC` (around line 413). `w` is the display width in px at a fixed height of 520.
-3. Closing photo strip: edit `fset` (around line 602).
+2. Global strip: edit `photosC` (around line 429). `w` is the display width in px at a fixed height of 520.
+3. Pakistan tiers: change the `src` in the tier HTML (around line 160). Each tier holds one or two polaroids.
+4. District-to-global circles: edit the `N` list (around line 590). `pos` sets which part of the photo shows in the circle.
 
 ### Change the screen size
 If the supplier gives a different pixel size, the cleanest route is to let them scale this file. A native re-render means changing `3840` and `954` in the `<meta>` tag, the `html, body` and `#stage` CSS, the `data-width` / `data-height` attributes, and `W` / `H` in the script, then re-checking every scene, because the layout is placed in pixels.
 
 ### Change timing
-Every movement is placed at an absolute second (the last number in each `tl.fromTo(...)` or `rise(...)` call). If you lengthen one scene, shift every later time by the same amount, including the `wipe(...)` calls that move between scenes.
+Every movement is placed at a second in its scene's own frame (the last number in each `tl.fromTo(...)` or `rise(...)` call). To lengthen a scene, stretch its times, then change the `OFF` of every scene that plays after it by the same amount. Each scene ends with a `wipe(...)` that names the next scene to show; if you reorder scenes, change those too.
 
 ---
 
 ## 6. Still open
 
 1. **Exact LED pixel size.** Ask the screen supplier. Built at 3840 × 954 as a stand-in.
-2. **Provincial groups.** Drawn as rings with no count because the number wasn't given. Add the number if you want it shown.
-3. **District tier shows 19 sparks.** This assumes the district groups are the 19 Waste to Wealth districts. Change it if there are others.
-4. **Booklet photos.** The pages appear as objects only, but the cover photo and small inside photos are printed on them, so they show. If that is too much, shrink the pages or blur them.
-5. **My wording.** "Closer to home at every tier" and "In halls, meeting rooms and streets" are mine, not from a source. Check they sit right with the team.
-6. **Music.** None. The pace is even, so any calm track of 5 minutes or more fits.
+2. **Which photo belongs to which tier.** The district and provincial tiers use Pakistan volunteer photos from the second batch, but nothing says which tier each group is. Current choice: district = tree planting and wheelchair walk; provincial = food distribution and the woman with the crutch. Swap them if they belong elsewhere.
+3. **Two 19s.** 19 Waste to Wealth districts and 19 countries. Both need confirming, and a viewer may think they are the same number.
+4. **Invite line.** "Find your local group. Join in." has no link or QR code yet. Add one if there is a sign-up route.
+5. **Booklet photos.** The pages appear as objects only, but the cover photo and small inside photos are printed on them, so they show. If that is too much, shrink the pages or blur them.
+6. **My wording.** "Each tier connects to the next" and "Find your local group. Join in." are mine, not from a source. Check they sit right with the team.
+7. **Unused photos.** The classroom and children's photos in the second batch are not used: this video is about volunteers.
+8. **Music.** None. The pace is even, so any calm track of 5 minutes or more fits.

@@ -1,14 +1,99 @@
 {
-  "duration_s": 300, "fps": 30, "canvas": { "width": 3840, "height": 954, "note": "LED wall 32.6 x 8.1 ft, ~4:1; vendor scales to panel" },
+  "duration_s": 300,
+  "fps": 30,
+  "canvas": {
+    "width": 3840,
+    "height": 954,
+    "note": "LED wall 32.6 x 8.1 ft, ~4:1; vendor scales to panel"
+  },
   "audio": "none; music added by user in edit",
   "style": "Waste to Wealth booklet system: plum #5d164d, orange #ee842a, cream #f6f1e9, Bricolage Grotesque 800, tape labels, torn edges, tricolour dashes; closes on VSO spark magenta",
   "scenes": [
-    { "t": [0, 23.7], "role": "ignition", "text": ["It starts with one person.", "Then someone joins in.", "That is how a network grows."] },
-    { "t": [23.7, 45.9], "role": "title", "text": "NOW LAUNCHING / SPARK Network / A global network of volunteers." },
-    { "t": [45.9, 102.9], "role": "global", "text": ["Volunteers are already meeting.", "In halls, meeting rooms and streets.", "Different places. Same spark."], "photos": [1, 2, 3, 9, 10, 11], "country_labels": false },
-    { "t": [102.9, 168.1], "role": "pakistan tiers", "text": "National group / Provincial groups / District groups", "photos": [14] },
-    { "t": [168.1, 239.1], "role": "on the ground", "text": "District groups are running Waste to Wealth / 19 districts across Pakistan / Each with its own district volunteer group.", "booklet": "pages shown as an object only" },
-    { "t": [239.1, 271.9], "role": "one network", "text": "Global. National. Provincial. District. / One network. Every contribution matters." },
-    { "t": [271.9, 300], "role": "close", "text": "The world needs your spark. / VSO logo / #PassTheSpark" }
+    {
+      "t": [
+        0,
+        23.7
+      ],
+      "role": "ignition",
+      "text": [
+        "It starts with one person.",
+        "Then someone joins in.",
+        "That is how a network grows."
+      ]
+    },
+    {
+      "t": [
+        23.7,
+        45.9
+      ],
+      "role": "title",
+      "text": "Launching SPARK / A global network of volunteers."
+    },
+    {
+      "t": [
+        45.9,
+        116.9
+      ],
+      "role": "on the ground (scene E)",
+      "text": "District groups are running Waste to Wealth / 19 districts across Pakistan / Each with its own district volunteer group.",
+      "booklet": "pages shown as an object only"
+    },
+    {
+      "t": [
+        116.9,
+        182.1
+      ],
+      "role": "pakistan tiers, local first (scene D)",
+      "text": "District groups / Provincial groups / National group",
+      "photos": [
+        "pk-tree",
+        "pk-wheelchair",
+        "pk-food",
+        "pk-helping",
+        "p14"
+      ]
+    },
+    {
+      "t": [
+        182.1,
+        239.1
+      ],
+      "role": "global (scene C)",
+      "text": [
+        "Volunteers are already connecting.",
+        "Across 19 countries.",
+        "Different places. Same spark."
+      ],
+      "photos": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "t": [
+        239.1,
+        271.9
+      ],
+      "role": "district to global graphic (scene F)",
+      "text": "District / Provincial / National / Global / One network. Every contribution matters.",
+      "photos": [
+        "pk-tree",
+        "pk-food",
+        "p14",
+        "p11"
+      ]
+    },
+    {
+      "t": [
+        271.9,
+        300
+      ],
+      "role": "close",
+      "text": "The world needs your spark. / Find your local group. Join in. / VSO logo / #PassTheSpark"
+    }
   ]
 }
