@@ -9,9 +9,9 @@ import wave
 import os
 
 SR = 48000
-DUR = 48.0
+DUR = 50.0
 N = int(SR * DUR)
-H, B = 1.1, 0.425
+H, B = 2.0, 0.425
 
 
 def at(beats):
@@ -195,7 +195,7 @@ COURSE_BELLS = [74, 76, 78, 79, 81, 83, 86]
 
 # ---------------- 0 to H: the spark rises ----------------
 t = tvec(H)
-riser = noise_sweep(H, 300, 5000, q=1.2) * (t / H) ** 2.2
+riser = noise_sweep(H, 250, 5000, q=1.2) * (t / H) ** 1.8
 add(riser, 0.0, 0.55, send=0.4)
 sw = np.sin(2 * np.pi * np.cumsum(220 * (8 ** (t / H))) / SR) * (t / H) ** 3
 add(sw, 0.0, 0.18, send=0.5)
@@ -209,17 +209,17 @@ add(wh * env(tvec(1.4), 0.25, 0.6), H + 0.12, 0.45, pan=-0.5, send=0.5)
 add(noise_sweep(1.4, 3500, 400, q=1.0) * env(tvec(1.4), 0.25, 0.6), H + 0.12, 0.45, pan=0.5, send=0.5)
 
 # ---------------- title words ----------------
-add(tom(45, 1.0), at(2), 0.8, pan=-0.4)
-add(tom(50, 1.0), at(3), 0.8, pan=0.4)
-add(boom(), at(4), 0.75)                      # the 7 lands
-add(bell(74, 1.6), at(4), 0.35, send=0.6)
-add(bell(81, 1.6), at(4), 0.22, send=0.6)
+add(tom(45, 1.0), at(3), 0.8, pan=-0.4)
+add(tom(50, 1.0), at(5), 0.8, pan=0.4)
+add(boom(), at(7), 0.75)                      # the 7 lands
+add(bell(74, 1.6), at(7), 0.35, send=0.6)
+add(bell(81, 1.6), at(7), 0.22, send=0.6)
 
 # ---------------- bed: pad from the sub-line, drums from course 1 ----------------
 start = at(8)
 k = 0
 bar_t = start
-end_bed = at(96)
+end_bed = at(100)
 while bar_t < end_bed - 0.01:
     root, notes = CHORDS[k % 4]
     d = min(8 * B, end_bed - bar_t)
@@ -229,61 +229,61 @@ while bar_t < end_bed - 0.01:
 
 # soft pulse under the title so the room never drops to silence
 ARP = [0, 2, 3, 1]
-for b2 in range(int((at(20) - at(5)) / (B / 2))):
-    tb = at(5) + b2 * B / 2
+for b2 in range(int((at(24) - at(8)) / (B / 2))):
+    tb = at(8) + b2 * B / 2
     notes = CHORDS[0][1] if tb < at(16) else CHORDS[1][1]
-    add(pluck(notes[ARP[b2 % 4]], 0.8), tb, 0.10 + 0.08 * (tb - at(5)) / (at(20) - at(5)), pan=0.25 * (-1) ** b2, send=0.5)
-for b in range(16, 20):
-    add(kick(0.6), at(b), 0.35 + 0.08 * (b - 16))
-add(pad_chord([50, 57, 62, 66, 69], at(8) - at(4) + 0.3), at(4), 0.45, send=0.5)
+    add(pluck(notes[ARP[b2 % 4]], 0.8), tb, 0.10 + 0.08 * (tb - at(8)) / (at(24) - at(8)), pan=0.25 * (-1) ** b2, send=0.5)
+for b in range(20, 24):
+    add(kick(0.6), at(b), 0.35 + 0.08 * (b - 20))
+add(pad_chord([50, 57, 62, 66, 69], at(8) - at(7) + 0.3), at(7), 0.45, send=0.5)
 
 # drums + bass from the first course card to the end of the hold
-for b in range(20, 96):
+for b in range(24, 100):
     tb = at(b)
     root = CHORDS[((b - 8) // 8) % 4][0]
-    big = b >= 80
+    big = b >= 84
     if b % 2 == 0:
         add(kick(), tb, 0.85 if big else 0.7)
-    if b % 4 == 3 and b >= 28:
+    if b % 4 == 3 and b >= 32:
         add(snare(), tb - 0 * B, 0.35 if not big else 0.45, send=0.35)
     add(hat(), tb + B / 2, 0.22, pan=0.3)
     if big:
         add(hat(), tb, 0.12, pan=-0.3)
     add(bass(root, B * 0.9), tb, 0.38 if not big else 0.45, send=0.05)
-    if b >= 80:
+    if b >= 84:
         add(bass(root + 12, B * 0.4), tb + B / 2, 0.16, send=0.05)
 
 # course cards: a whoosh into each, a bell on the beat
 for i in range(7):
-    tc = at(20 + i * 8)
+    tc = at(24 + i * 8)
     add(noise_sweep(0.45, 800, 6000, q=1.2) * env(tvec(0.45), 0.3, 0.12), tc - 0.4, 0.28, pan=0.6, send=0.3)
     add(bell(COURSE_BELLS[i], 1.5), tc, 0.34, pan=-0.15 + i * 0.05, send=0.6)
     add(pluck(COURSE_BELLS[i] - 12), tc + 2 * B, 0.18, send=0.4)
     add(pluck(COURSE_BELLS[i] - 5), tc + 3 * B, 0.14, send=0.4)
 
 # ---------------- build into "all seven" ----------------
-G = at(76)
-t = tvec(at(80) - at(72))
+G = at(80)
+t = tvec(at(84) - at(76))
 build = noise_sweep(len(t) / SR, 400, 8000, q=1.0) * (t / t[-1]) ** 2
-add(build, at(72), 0.35, send=0.5)
+add(build, at(76), 0.35, send=0.5)
 for r in range(16):  # snare roll, accelerating
-    add(snare(0.5 + r / 32), at(72) + r * B / 2, 0.25 + r * 0.012, send=0.3)
+    add(snare(0.5 + r / 32), at(76) + r * B / 2, 0.25 + r * 0.012, send=0.3)
 for i in range(7):  # columns arrive: rising plucks
     add(pluck(62 + [0, 2, 4, 5, 7, 9, 11][i] + 12), G - 0.2 + i * B / 2, 0.3, pan=-0.6 + i * 0.2, send=0.4)
 
 # ---------------- "Available now" ----------------
-add(boom(), at(80), 1.0)
-add(crash(), at(80), 0.6, send=0.25)
-add(bell(86, 2.0), at(80), 0.3, send=0.7)
-add(bell(90, 2.0), at(80), 0.2, send=0.7)
+add(boom(), at(84), 1.0)
+add(crash(), at(84), 0.6, send=0.25)
+add(bell(86, 2.0), at(84), 0.3, send=0.7)
+add(bell(90, 2.0), at(84), 0.2, send=0.7)
 
 # ---------------- ending: final chord rings out ----------------
-add(pad_chord([50, 57, 62, 66, 69, 74, 78], DUR - at(96), bright=1.3), at(96), 0.5, send=0.9)
-add(bass(38, 4.0), at(96), 0.5)
-add(bell(74, 3.0), at(96), 0.3, send=0.8)
-add(bell(81, 3.0), at(96) + B, 0.22, send=0.8)
-add(bell(86, 3.0), at(96) + 2 * B, 0.18, send=0.8)
-add(crash(), at(96), 0.3, send=0.25)
+add(pad_chord([50, 57, 62, 66, 69, 74, 78], DUR - at(100), bright=1.3), at(100), 0.5, send=0.9)
+add(bass(38, 4.0), at(100), 0.5)
+add(bell(74, 3.0), at(100), 0.3, send=0.8)
+add(bell(81, 3.0), at(100) + B, 0.22, send=0.8)
+add(bell(86, 3.0), at(100) + 2 * B, 0.18, send=0.8)
+add(crash(), at(100), 0.3, send=0.25)
 
 # ---------------- reverb (FFT convolution) ----------------
 def reverb(x, seconds=2.4, seed=1):

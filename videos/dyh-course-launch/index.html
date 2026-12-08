@@ -13,12 +13,12 @@
         --s1: #f5e4f2; --s2: #e8c4e2; --s3: #d69fcc; --s4: #c071b2;
         --s5: #a32191; --s6: #7e1a70; --s7: #591350;
         --purple: #a32191; --orange: #f58321; --green: #139b57;
-        --grey: #aeaeae; --ink: #111;
+        --grey: #aeaeae; --ivd: #58164e; --ivd-orange: #f58a23; --ink: #111;
         --stripH: 170px; --contentH: 790px;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 3840px; height: 960px; overflow: hidden; background: #000; }
-      #stage { position: relative; width: 3840px; height: 960px; overflow: hidden; background: #000; font-family: "Montserrat", sans-serif; color: var(--ink); }
+      html, body { width: 3840px; height: 960px; overflow: hidden; background: #58164e; }
+      #stage { position: relative; width: 3840px; height: 960px; overflow: hidden; background: #58164e; font-family: "Montserrat", sans-serif; color: var(--ink); }
       .clip { position: absolute; inset: 0; }
 
       /* textured grey, like the poster */
@@ -67,7 +67,8 @@
 
       /* ---------- launch fx ---------- */
       #curtain { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
-      .half { position: absolute; top: 0; width: 1921px; height: 960px; background: #000; }
+      .half { position: absolute; top: 0; width: 1921px; height: 960px; background: var(--ivd); overflow: hidden; }
+      .half svg { position: absolute; width: 60px; height: 90px; }
       #half-l { left: 0; }
       #half-r { right: 0; }
       #seam { position: absolute; left: 1914px; top: 0; width: 12px; height: 960px; background: #fff; box-shadow: 0 0 60px 20px rgba(245,131,33,0.85); transform: scaleY(0); }
@@ -83,8 +84,8 @@
     </style>
   </head>
   <body>
-    <div id="stage" data-composition-id="main" data-start="0" data-duration="48" data-fps="30" data-width="3840" data-height="960">
-      <div id="scene" class="clip" data-start="0" data-duration="48" data-track-index="0">
+    <div id="stage" data-composition-id="main" data-start="0" data-duration="50" data-fps="30" data-width="3840" data-height="960">
+      <div id="scene" class="clip" data-start="0" data-duration="50" data-track-index="0">
 
         <div id="content" class="paper">
           <!-- 1. title -->
@@ -102,7 +103,7 @@
           <div class="hero" id="h2" style="background:var(--s2)"><div class="num" style="color:var(--purple)">2</div><div class="txt"><div class="lbl">Course 2 of 7</div><div class="name">Job Attainment</div></div></div>
           <div class="hero" id="h3" style="background:var(--s3)"><div class="num" style="color:var(--s7)">3</div><div class="txt"><div class="lbl">Course 3 of 7</div><div class="name">Green Business</div></div></div>
           <div class="hero" id="h4" style="background:var(--s4)"><div class="num" style="color:var(--s7)">4</div><div class="txt"><div class="lbl">Course 4 of 7</div><div class="name">Life Skills Training</div></div></div>
-          <div class="hero dark" id="h5" style="background:var(--s5)"><div class="num" style="color:var(--s1)">5</div><div class="txt"><div class="lbl">Course 5 of 7</div><div class="name">Active Citizenship</div></div></div>
+          <div class="hero dark" id="h5" style="background:var(--s5)"><div class="num" style="color:var(--s1)">5</div><div class="txt"><div class="lbl">Course 5 of 7</div><div class="name">Active Citizenship<br>and Volunteering</div></div></div>
           <div class="hero dark" id="h6" style="background:var(--s6)"><div class="num" style="color:var(--s3)">6</div><div class="txt"><div class="lbl">Course 6 of 7</div><div class="name">Inclusive Education</div></div></div>
           <div class="hero dark" id="h7" style="background:var(--s7)"><div class="num" style="color:var(--s4)">7</div><div class="txt"><div class="lbl">Course 7 of 7</div><div class="name">Climate Change and<br>Disaster Risk Reduction</div></div></div>
 
@@ -114,7 +115,7 @@
               <div class="col" style="background:var(--s2)"><div class="n">2</div><div class="c">Job Attainment</div></div>
               <div class="col" style="background:var(--s3)"><div class="n">3</div><div class="c">Green Business</div></div>
               <div class="col" style="background:var(--s4)"><div class="n">4</div><div class="c">Life Skills Training</div></div>
-              <div class="col dark" style="background:var(--s5)"><div class="n">5</div><div class="c">Active Citizenship</div></div>
+              <div class="col dark" style="background:var(--s5)"><div class="n">5</div><div class="c">Active Citizenship and Volunteering</div></div>
               <div class="col dark" style="background:var(--s6)"><div class="n">6</div><div class="c">Inclusive Education</div></div>
               <div class="col dark" style="background:var(--s7)"><div class="n">7</div><div class="c">Climate Change and Disaster Risk Reduction</div></div>
             </div>
@@ -132,7 +133,7 @@
         <div id="confetti"></div>
 
         <div id="flash"></div>
-        <div id="curtain"><div class="half" id="half-l"></div><div class="half" id="half-r"></div><div id="seam"></div></div>
+        <div id="curtain"><div class="half" id="half-l"><svg viewBox="0 0 40 60" style="left:1250px;top:93px;transform:rotate(12deg);opacity:0.25"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#f58a23"/></svg><svg viewBox="0 0 40 60" style="left:110px;top:271px;transform:rotate(14deg);opacity:0.29"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#a3418f"/></svg><svg viewBox="0 0 40 60" style="left:1766px;top:344px;transform:rotate(-5deg);opacity:0.18"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#ffffff"/></svg><svg viewBox="0 0 40 60" style="left:1083px;top:395px;transform:rotate(-11deg);opacity:0.21"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#f58a23"/></svg><svg viewBox="0 0 40 60" style="left:1606px;top:429px;transform:rotate(-13deg);opacity:0.24"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#a3418f"/></svg><svg viewBox="0 0 40 60" style="left:364px;top:677px;transform:rotate(7deg);opacity:0.23"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#ffffff"/></svg><svg viewBox="0 0 40 60" style="left:660px;top:751px;transform:rotate(1deg);opacity:0.24"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#f58a23"/></svg><svg viewBox="0 0 40 60" style="left:1484px;top:370px;transform:rotate(8deg);opacity:0.2"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#a3418f"/></svg><svg viewBox="0 0 40 60" style="left:1652px;top:305px;transform:rotate(13deg);opacity:0.27"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#ffffff"/></svg></div><div class="half" id="half-r"><svg viewBox="0 0 40 60" style="left:170px;top:656px;transform:rotate(-15deg);opacity:0.21"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#f58a23"/></svg><svg viewBox="0 0 40 60" style="left:479px;top:370px;transform:rotate(19deg);opacity:0.23"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#a3418f"/></svg><svg viewBox="0 0 40 60" style="left:571px;top:381px;transform:rotate(20deg);opacity:0.24"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#ffffff"/></svg><svg viewBox="0 0 40 60" style="left:1042px;top:126px;transform:rotate(22deg);opacity:0.23"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#f58a23"/></svg><svg viewBox="0 0 40 60" style="left:1107px;top:220px;transform:rotate(-1deg);opacity:0.32"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#a3418f"/></svg><svg viewBox="0 0 40 60" style="left:568px;top:97px;transform:rotate(-13deg);opacity:0.25"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#ffffff"/></svg><svg viewBox="0 0 40 60" style="left:1755px;top:681px;transform:rotate(-11deg);opacity:0.25"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#f58a23"/></svg><svg viewBox="0 0 40 60" style="left:245px;top:213px;transform:rotate(9deg);opacity:0.26"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#a3418f"/></svg><svg viewBox="0 0 40 60" style="left:846px;top:675px;transform:rotate(-6deg);opacity:0.2"><path d="M24 0 L6 34 H19 L13 60 L34 22 H21 Z" fill="#ffffff"/></svg></div><div id="seam"></div></div>
         <div id="trail"></div>
         <div id="ring"><div></div></div>
         <div id="spark"><svg viewBox="-50 -50 100 100"><path d="M0,-50 C4,-12 12,-4 50,0 C12,4 4,12 0,50 C-4,12 -12,4 -50,0 C-12,-4 -4,-12 0,-50 Z" fill="#f58321"/><path d="M0,-30 C2,-7 7,-2 30,0 C7,2 2,7 0,30 C-2,7 -7,2 -30,0 C-7,-2 -2,-7 0,-30 Z" fill="#fff3e0"/></svg></div>
@@ -143,10 +144,10 @@
       const tl = gsap.timeline({ paused: true });
 
       // Music grid: hit at H, beat B (141 bpm). Everything below lands on it.
-      const H = 1.1, B = 0.425, at = (beats) => H + beats * B;
+      const H = 2.0, B = 0.425, at = (beats) => H + beats * B;
 
       // ---- 1. the press: spark rises from the stage edge ----
-      tl.fromTo("#spark", { y: 0, scale: 0.6, rotation: 0 }, { y: -665, scale: 1, rotation: 180, duration: H, ease: "power2.in" }, 0);
+      tl.fromTo("#spark", { y: 0, scale: 0.6, rotation: 0 }, { y: -665, scale: 1, rotation: 180, duration: H, ease: "power1.in" }, 0);
       tl.fromTo("#trail", { scaleY: 0, y: 600 }, { scaleY: 1, y: 0, duration: H, ease: "power2.in" }, 0);
       // flare
       tl.to("#spark", { scale: 7, rotation: 270, autoAlpha: 0, duration: 0.55, ease: "expo.out" }, H);
@@ -156,19 +157,19 @@
       tl.fromTo("#ring div", { scale: 0.2, opacity: 1 }, { scale: 6, opacity: 0, duration: 1.0, ease: "expo.out", immediateRender: false }, H);
       // curtain tears open from the centre
       tl.fromTo("#seam", { scaleY: 0 }, { scaleY: 1, duration: 0.18, ease: "power3.out" }, H);
-      tl.fromTo("#half-l", { x: 0 }, { x: -1960, duration: 1.3, ease: "power3.inOut" }, H + 0.12);
-      tl.fromTo("#half-r", { x: 0 }, { x: 1960, duration: 1.3, ease: "power3.inOut" }, H + 0.12);
+      tl.fromTo("#half-l", { x: 0 }, { x: -1960, duration: 2.0, ease: "power3.inOut" }, H + 0.12);
+      tl.fromTo("#half-r", { x: 0 }, { x: 1960, duration: 2.0, ease: "power3.inOut" }, H + 0.12);
       tl.to("#seam", { scaleX: 12, autoAlpha: 0, duration: 0.6, ease: "power2.out" }, H + 0.2);
 
       // ---- 2. title ----
-      tl.fromTo("#w-the", { x: -500, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, at(2));
-      tl.fromTo("#w-courses", { x: 500, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, at(3));
-      tl.fromTo("#w-7", { y: -900, autoAlpha: 1 }, { y: 0, duration: 0.55, ease: "bounce.out" }, at(4) - 0.2);
-      tl.fromTo("#w-sub", { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "power3.out" }, at(8));
+      tl.fromTo("#w-the", { x: -500, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.0, ease: "power3.out" }, at(3));
+      tl.fromTo("#w-courses", { x: 500, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.0, ease: "power3.out" }, at(5));
+      tl.fromTo("#w-7", { y: -900, autoAlpha: 1 }, { y: 0, duration: 0.8, ease: "bounce.out" }, at(7) - 0.3);
+      tl.fromTo("#w-sub", { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.0, ease: "power3.out" }, at(11));
 
       // ---- 3. course cards: each wipes in from the right like a panel ----
       for (let i = 1; i <= 7; i++) {
-        const t = at(20 + (i - 1) * 8);
+        const t = at(24 + (i - 1) * 8);
         const h = "#h" + i;
         tl.fromTo(h, { xPercent: 100, autoAlpha: 1 }, { xPercent: 0, duration: 0.7, ease: "power4.inOut" }, t - 0.35);
         tl.fromTo(h + " .num", { y: 300, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "back.out(1.6)" }, t - 0.05);
@@ -176,15 +177,15 @@
         tl.fromTo(h + " .name", { x: 160, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, t + 0.15);
         if (i > 1) tl.set("#h" + (i - 1), { autoAlpha: 0 }, t + 0.4);
       }
-      tl.set("#title", { autoAlpha: 0 }, at(20) + 0.4);
+      tl.set("#title", { autoAlpha: 0 }, at(24) + 0.4);
 
       // ---- 4. everything together ----
-      const G = at(76);
+      const G = at(80);
       tl.fromTo("#grid", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, G - 0.2);
       tl.fromTo(".col", { yPercent: 105 }, { yPercent: 0, duration: 0.6, ease: "power3.out", stagger: B / 2 }, G - 0.2);
       tl.set("#h7", { autoAlpha: 0 }, G + 0.6);
-      tl.fromTo("#head-t", { y: -200, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "back.out(1.4)", immediateRender: false }, at(80));
-      tl.fromTo("#head-t span", { color: "#111" }, { color: "#a32191", duration: 0.5 }, at(81));
+      tl.fromTo("#head-t", { y: -200, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "back.out(1.4)", immediateRender: false }, at(84));
+      tl.fromTo("#head-t span", { color: "#111" }, { color: "#a32191", duration: 0.5 }, at(85));
 
       // confetti on the "available now" hit (seeded, deterministic)
       let seed = 20261208;
@@ -196,13 +197,13 @@
         const w = 14 + rnd() * 22, hgt = w * (0.4 + rnd() * 0.5);
         el.style.cssText = `left:${(rnd() * 3840).toFixed(0)}px;width:${w.toFixed(0)}px;height:${hgt.toFixed(0)}px;background:${cols[k % cols.length]};opacity:0`;
         box.appendChild(el);
-        const t0 = at(80) + rnd() * 0.5;
+        const t0 = at(84) + rnd() * 0.5;
         const fall = 1100 + rnd() * 300, dur = 2.6 + rnd() * 1.6;
         tl.fromTo(el, { y: -40 - rnd() * 300, x: 0, rotation: rnd() * 360, opacity: 1 },
           { y: fall, x: (rnd() - 0.5) * 300, rotation: (rnd() - 0.5) * 1080, duration: dur, ease: "power1.in" }, t0);
       }
 
-      tl.to({}, { duration: 0.01 }, 47.99);
+      tl.to({}, { duration: 0.01 }, 49.99);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
