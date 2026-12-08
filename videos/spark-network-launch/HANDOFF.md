@@ -55,11 +55,12 @@ Run these from `videos/spark-network-launch`.
 | Watch it in a browser and scrub the timeline | `npm run dev` |
 | Check for errors after an edit | `npm run check` |
 | Grab still frames at chosen seconds | `npx --yes hyperframes@0.8.82 snapshot --at 30,120,290 --no-end` |
-| Render the full MP4 | `npx --yes hyperframes@0.8.82 render -f 30 -q high -o renders/spark-launch-3840x954.mp4` |
+| Render the full-quality master (use this one) | `npm run render:master` |
+| Render a standard MP4 | `npx --yes hyperframes@0.8.82 render -f 30 -q high -o renders/spark-launch-3840x954.mp4` |
 
 The render took 14 minutes on a 4-core cloud machine. A laptop may take longer. For a quick test, add `-q draft`.
 
-**Highest quality (what the delivered master used).** The standard render passes every frame through a JPEG at quality 80, which softens text and bands gradients on a big wall. For the master, the local copy of HyperFrames 0.8.82 was patched so that the environment variable `HF_PNG_CAPTURE=1` makes it capture lossless PNG frames, and it was run with `-q high --crf 10`. Result: 632 MB, rendered in 37 minutes on 4 cores. The patch lives in `dist/cli.js` of the cached package (two places: `resolveCaptureImageFormat`, and the `format: plan2.dimensions.format === "mp4" ? "jpeg" : "png"` line), so it has to be redone on any new machine. Without it, `HF_PNG_CAPTURE=1` does nothing.
+**Highest quality master: `npm run render:master`.** This is the one to give the screen supplier. The standard render passes every frame through a JPEG at quality 80, which softens text and bands gradients on a big wall. `scripts/render-master.mjs` installs HyperFrames 0.8.82 into this folder, patches it to capture lossless PNG frames instead, and renders at CRF 10 to `renders/spark-launch-3840x954-master.mp4`. Expect about 630 MB and 40 minutes or more (37 minutes on a 4-core cloud machine). It works on Windows, macOS and Linux.
 
 `npm run check` reports about 80 "content_overlap" errors in the opening (A), the global section (C), the Pakistan section (D) and the close (G). These are false alarms. In those scenes several lines share one spot on screen and take turns: each waits hidden inside its mask until the one before has gone. The checker counts the hidden words as overlapping. Snapshots confirm nothing overlaps on screen.
 
@@ -79,6 +80,7 @@ Treat any other error as real.
 
 | Path | What it is |
 |---|---|
+| `scripts/render-master.mjs` | Full-quality render: lossless capture, CRF 10 (`npm run render:master`) |
 | `index.html` | The whole video: layout (CSS), on-screen text (HTML) and all timing (JavaScript at the bottom) |
 | `shot-plan.json` | Scene list with times and text |
 | `assets/photos/` | `p14.jpg`: Pakistan national group. `pk-*.jpg`: Pakistan volunteers, used for the district and provincial tiers. `p1`–`p11`: global meetings (`p11` is Sierra Leone). |
