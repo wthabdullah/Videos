@@ -80,12 +80,15 @@ Treat any other error as real.
 
 | Path | What it is |
 |---|---|
+| `scripts/make-1080p.mjs` | 1920 × 1080 letterboxed copy of the master (`npm run make:1080p`) |
 | `scripts/render-master.mjs` | Full-quality render: lossless capture, CRF 10 (`npm run render:master`) |
 | `index.html` | The whole video: layout (CSS), on-screen text (HTML) and all timing (JavaScript at the bottom) |
 | `shot-plan.json` | Scene list with times and text |
 | `assets/photos/` | `p14.jpg`: Pakistan national group. `pk-*.jpg`: Pakistan volunteers, used for the district and provincial tiers. `p1`–`p11`: global meetings (`p11` is Sierra Leone). |
 | `assets/booklet/page-1.jpg` … `page-8.jpg` | Waste to Wealth booklet pages, rendered from the PDF |
 | `assets/brand/logo-light.png` | VSO "Volunteers spark others" logo, cut out for dark and magenta backgrounds |
+| `assets/brand/logo-tile.png`, `poster5–8.jpg` | Brand reference only. Not used in the video. |
+| `vendor/gsap.min.js` | GSAP animation library, loaded locally so the render needs no internet |
 | `assets/fonts/` | Bricolage Grotesque (the booklet's typeface) and Caveat (handwritten line) |
 | `renders/spark-launch-repo.mp4` | Compressed copy of the finished video |
 
@@ -137,7 +140,13 @@ All colours are set once at the top of `index.html` under `:root` (line 10):
 4. District-to-global circles: edit the `N` list (around line 590). `pos` sets which part of the photo shows in the circle.
 
 ### Change the screen size
-If the supplier gives a different pixel size, the cleanest route is to let them scale this file. A native re-render means changing `3840` and `954` in the `<meta>` tag, the `html, body` and `#stage` CSS, the `data-width` / `data-height` attributes, and `W` / `H` in the script, then re-checking every scene, because the layout is placed in pixels.
+
+**1920 × 1080 (16:9).** This video is 4:1, so it cannot fill a 16:9 frame as it is laid out. You have two routes:
+
+1. **Letterbox (ready now).** Run `npm run render:master`, then `npm run make:1080p`. You get `renders/spark-launch-1920x1080-letterbox.mp4`: the whole video at 1920 × 478 in the middle, with plum bars above and below. Nothing is cropped and nothing is re-laid out. The smallest text (the tier headings, "A global network of volunteers.") ends up about 40 px tall, which is fine on a projector or TV.
+2. **True 16:9 layout (a redesign).** Every element is placed in pixels for a 3840 × 954 stage. To fill 1920 × 1080 you change `3840`/`954` in the `<meta>` tag, the `html, body` and `#stage` CSS, `data-width`/`data-height` on `#stage`, and `W`/`H` at the top of the script. Then you re-place each scene: the text sizes, the polaroid and booklet positions, the tier columns, the four circles in the district-to-global graphic and the torn-edge wipes. Expect a day's work. Snapshot every scene before you render.
+
+**Another wall size.** If the LED supplier gives a different 4:1-ish pixel size, the simplest route is to let them scale the master. A native re-render means the same size changes as route 2 above.
 
 ### Change timing
 Every movement is placed at a second in its scene's own frame (the last number in each `tl.fromTo(...)` or `rise(...)` call). To lengthen a scene, stretch its times, then change the `OFF` of every scene that plays after it by the same amount. Each scene ends with a `wipe(...)` that names the next scene to show; if you reorder scenes, change those too.

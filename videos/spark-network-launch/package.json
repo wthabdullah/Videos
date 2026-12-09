@@ -7,6 +7,7 @@
     "check": "npx --yes hyperframes@0.8.82 check",
     "render": "npx --yes hyperframes@0.8.82 render",
     "publish": "npx --yes hyperframes@0.8.82 publish",
-    "render:master": "node scripts/render-master.mjs"
+    "render:master": "node scripts/render-master.mjs",
+    "make:1080p": "node scripts/make-1080p.mjs"
   }
 }
