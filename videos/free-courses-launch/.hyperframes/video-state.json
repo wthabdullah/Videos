@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "f9df810d-c8fb-4dab-ba8c-6552d1ac2240",
-  "currentRevision": "cf0b802e-2c21-466a-a3c7-08679d422ccd",
+  "currentRevision": "53f3c9b3-5d53-4fbd-9415-bce573052247",
   "pendingChanges": false,
   "files": {
     "assets/fonts/montserrat-latin.woff2": {
@@ -9,8 +9,8 @@
       "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/06/06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879"
     },
     "assets/img/bg-texture.jpg": {
-      "hash": "dd5751e09d7775aba5044059dd39debacd856c2bc4531bd93db139a3fa0d0691",
-      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/dd/dd5751e09d7775aba5044059dd39debacd856c2bc4531bd93db139a3fa0d0691"
+      "hash": "b19c8e63a2b4f00b614a7cc002e0720901c725c048a84bdc8200bd7e6356abef",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/b1/b19c8e63a2b4f00b614a7cc002e0720901c725c048a84bdc8200bd7e6356abef"
     },
     "assets/img/hub-education.png": {
       "hash": "f18effef7a85a281a3ec2b798283d4b2d3c890107068dfdd05a56a1e7c049b7f",
@@ -29,28 +29,28 @@
       "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/aa/aacf6f863bdd1b3aed2fc2a43b292a52ca82e4e5c1f20ff0dc5baeacbb159fd4"
     },
     "assets/img/logo-bargad.png": {
-      "hash": "390e5e843fbc03634671c406f4859cc6730ee0b1074536c21da6331ba32c018f",
-      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/39/390e5e843fbc03634671c406f4859cc6730ee0b1074536c21da6331ba32c018f"
+      "hash": "b5748cec30b836b49f9904dff54d48b738e6b476406d61637cfb72ff1906d1ac",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/b5/b5748cec30b836b49f9904dff54d48b738e6b476406d61637cfb72ff1906d1ac"
     },
     "assets/img/logo-pmyp.png": {
-      "hash": "9bc42db93d9bf6e461a7cc0ced13ad9e2b6056dceba70d3574d96a64066c9ce9",
-      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/9b/9bc42db93d9bf6e461a7cc0ced13ad9e2b6056dceba70d3574d96a64066c9ce9"
+      "hash": "cd9db034e98e052ecaebc38a7e57870ee922cd73330f7e6881f273fe20899313",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/cd/cd9db034e98e052ecaebc38a7e57870ee922cd73330f7e6881f273fe20899313"
     },
     "assets/img/logo-strip.png": {
       "hash": "8b5f02bd631a364fef0fb51597aa0e1b7265f068089273f4840269b942b4c3a8",
       "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/8b/8b5f02bd631a364fef0fb51597aa0e1b7265f068089273f4840269b942b4c3a8"
     },
     "assets/img/logo-vso.png": {
-      "hash": "9c3f7622f5f00a50aae2fd6f72378f18d01efcb3360fb19b907ab6a74081f6e5",
-      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/9c/9c3f7622f5f00a50aae2fd6f72378f18d01efcb3360fb19b907ab6a74081f6e5"
+      "hash": "e12b5abfeae6cdf478ea791fede03d9df5f30a2bb557e2fb54452677419f76a4",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/e1/e12b5abfeae6cdf478ea791fede03d9df5f30a2bb557e2fb54452677419f76a4"
     },
     "hyperframes.json": {
       "hash": "e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6",
       "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "6ce4008c948e4924d444274181575d281cb0afa881de3991519f0fda03aceead",
-      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/6c/6ce4008c948e4924d444274181575d281cb0afa881de3991519f0fda03aceead"
+      "hash": "85dd9f6358c8012b581174b2b1b5508916e0afdd4d8ee270a1b5631fb41024ce",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/85/85dd9f6358c8012b581174b2b1b5508916e0afdd4d8ee270a1b5631fb41024ce"
     },
     "meta.json": {
       "hash": "9de0c28d67e4afc9481edf5733a975e33d6f650c138eadead816ba6c1b48443b",
@@ -64,13 +64,41 @@
       "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
       "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
     },
+    "assets/sfx/tail_mix.wav": {
+      "hash": "4ec4d38f53d129487a0fac3b0370c99819a0d156719833be16619ba4144934d3",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/4e/4ec4d38f53d129487a0fac3b0370c99819a0d156719833be16619ba4144934d3"
+    },
     "make_audio.py": {
       "hash": "035e04784bd24e44907d4b3274a0d31847ded1b533bd1e40ffdfea2056a2a3c5",
       "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/03/035e04784bd24e44907d4b3274a0d31847ded1b533bd1e40ffdfea2056a2a3c5"
     },
-    "assets/sfx/tail_mix.wav": {
-      "hash": "4ec4d38f53d129487a0fac3b0370c99819a0d156719833be16619ba4144934d3",
-      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/4e/4ec4d38f53d129487a0fac3b0370c99819a0d156719833be16619ba4144934d3"
+    "assets/img/icon-crowd.png": {
+      "hash": "c6dc7b46dd07333b020468339684adada05df3183e161ccdb5999fe63797a602",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/c6/c6dc7b46dd07333b020468339684adada05df3183e161ccdb5999fe63797a602"
+    },
+    "assets/img/icon-professional.png": {
+      "hash": "0244d47ae163b9369231ab73aa3d438933f94be0b5650f8ce402d16a0e06b52b",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/02/0244d47ae163b9369231ab73aa3d438933f94be0b5650f8ce402d16a0e06b52b"
+    },
+    "assets/img/logo-ukid.png": {
+      "hash": "88786be5c31a649ba4590aa85038aed6ceef08c3ab47d5ca56a10aa941c2f0fa",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/88/88786be5c31a649ba4590aa85038aed6ceef08c3ab47d5ca56a10aa941c2f0fa"
+    },
+    "assets/img/logo-vso-mark.png": {
+      "hash": "c94274d80bc1f3b2871ad8f37bfc1a04edfc84260ea1ad8eb106a673c0341234",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/c9/c94274d80bc1f3b2871ad8f37bfc1a04edfc84260ea1ad8eb106a673c0341234"
+    },
+    "assets/video/original-nostrip.mp4": {
+      "hash": "6c4ff70f485be21c03461b5a08c2122177f75a15d28bdf4bd2fb29d56304e34e",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/6c/6c4ff70f485be21c03461b5a08c2122177f75a15d28bdf4bd2fb29d56304e34e"
+    },
+    "build.sh": {
+      "hash": "a8ffb7a56ffcf0b48670e82fa2ca4597b0f474b18a7faab8693faf0efa309fc5",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/a8/a8ffb7a56ffcf0b48670e82fa2ca4597b0f474b18a7faab8693faf0efa309fc5"
+    },
+    "tools/remove_strip.py": {
+      "hash": "26600094ee679bd13ef6f49fbc7e06f21ece29ef80ec34b297db89513e5d7829",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/26/26600094ee679bd13ef6f49fbc7e06f21ece29ef80ec34b297db89513e5d7829"
     }
   },
   "revisions": {
@@ -139,6 +167,160 @@
         "make_audio.py": {
           "before": null,
           "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/03/035e04784bd24e44907d4b3274a0d31847ded1b533bd1e40ffdfea2056a2a3c5"
+        }
+      }
+    },
+    "1706d0a2-42ca-4cec-a6b0-98c740a1e87a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796982429543,
+      "endedAt": 1796982429587,
+      "files": {
+        "assets/img/bg-texture.jpg": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/dd/dd5751e09d7775aba5044059dd39debacd856c2bc4531bd93db139a3fa0d0691",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/b1/b19c8e63a2b4f00b614a7cc002e0720901c725c048a84bdc8200bd7e6356abef"
+        },
+        "assets/img/icon-crowd.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/c6/c6dc7b46dd07333b020468339684adada05df3183e161ccdb5999fe63797a602"
+        },
+        "assets/img/icon-professional.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/02/0244d47ae163b9369231ab73aa3d438933f94be0b5650f8ce402d16a0e06b52b"
+        },
+        "assets/img/logo-ukid.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/25/2539ec8d7e58f2266643d316692ebc1f3cbd6f250dc2ccfaa13d22be090cb6a4"
+        },
+        "assets/img/logo-vso-mark.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/c9/c94274d80bc1f3b2871ad8f37bfc1a04edfc84260ea1ad8eb106a673c0341234"
+        },
+        "assets/video/original-nostrip.mp4": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/a9/a9064dea6b6b690dae393e7c5d2ce4f4b3bcd04efa7c4b2ee827b13b5efef032"
+        },
+        "build.sh": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/b3/b31ff670c35a7764754091477c3bf9dcd9e895a2be3da54fbb729c780f653818"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/6c/6ce4008c948e4924d444274181575d281cb0afa881de3991519f0fda03aceead",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/92/92fc1e8722c754d3f7589543c12e8e3ce1fc26da751785e22f7826ca92802943"
+        },
+        "tools/remove_strip.py": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/45/45502b4660d784ce52acfde0894985140f9ef34d1cd2d6edf9b3e1898b01aae2"
+        }
+      }
+    },
+    "3a252931-f957-4022-aef8-0debb83c28c9": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796982463651,
+      "endedAt": 1796982463653,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/92/92fc1e8722c754d3f7589543c12e8e3ce1fc26da751785e22f7826ca92802943",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/13/139b8e61b9b8b0611cf3f59466d54cb8a2055887736873ac30bf081ea7c94cc0"
+        }
+      }
+    },
+    "ccec7f67-a8e7-41d3-b131-e8c184279225": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796982798555,
+      "endedAt": 1796982798604,
+      "files": {
+        "assets/img/logo-bargad.png": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/39/390e5e843fbc03634671c406f4859cc6730ee0b1074536c21da6331ba32c018f",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/4a/4ac19af2ccfdceebb4fa7c5be3dc5e889da8a81e819216cfd088c4bb70ac1348"
+        },
+        "assets/video/original-nostrip.mp4": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/a9/a9064dea6b6b690dae393e7c5d2ce4f4b3bcd04efa7c4b2ee827b13b5efef032",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/6c/6c4ff70f485be21c03461b5a08c2122177f75a15d28bdf4bd2fb29d56304e34e"
+        },
+        "build.sh": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/b3/b31ff670c35a7764754091477c3bf9dcd9e895a2be3da54fbb729c780f653818",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/a8/a8ffb7a56ffcf0b48670e82fa2ca4597b0f474b18a7faab8693faf0efa309fc5"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/13/139b8e61b9b8b0611cf3f59466d54cb8a2055887736873ac30bf081ea7c94cc0",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/68/68282e4d00cf88aab72fd1adf7ce37e7a95e0eadee815e8a486d485487c8845b"
+        },
+        "tools/remove_strip.py": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/45/45502b4660d784ce52acfde0894985140f9ef34d1cd2d6edf9b3e1898b01aae2",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/26/26600094ee679bd13ef6f49fbc7e06f21ece29ef80ec34b297db89513e5d7829"
+        }
+      }
+    },
+    "7c077eb5-5608-4824-b5bf-82d075f5e781": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796983099667,
+      "endedAt": 1796983099695,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/68/68282e4d00cf88aab72fd1adf7ce37e7a95e0eadee815e8a486d485487c8845b",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/38/3813b6f9e0174447a73d1468607b71f9102572e736ad8caf6924af6c813e4e0f"
+        }
+      }
+    },
+    "def82c9e-395f-4eff-8d0f-70d87bb9238a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796983381569,
+      "endedAt": 1796983381593,
+      "files": {
+        "assets/img/logo-bargad.png": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/4a/4ac19af2ccfdceebb4fa7c5be3dc5e889da8a81e819216cfd088c4bb70ac1348",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/3d/3d985a466596510c7d91b96c9ae12279406a86bab156ddb98a3e3aeb388290cf"
+        }
+      }
+    },
+    "53f3c9b3-5d53-4fbd-9415-bce573052247": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796983655572,
+      "endedAt": 1796983655603,
+      "files": {
+        "assets/img/logo-bargad.png": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/3d/3d985a466596510c7d91b96c9ae12279406a86bab156ddb98a3e3aeb388290cf",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/b5/b5748cec30b836b49f9904dff54d48b738e6b476406d61637cfb72ff1906d1ac"
+        },
+        "assets/img/logo-pmyp.png": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/9b/9bc42db93d9bf6e461a7cc0ced13ad9e2b6056dceba70d3574d96a64066c9ce9",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/cd/cd9db034e98e052ecaebc38a7e57870ee922cd73330f7e6881f273fe20899313"
+        },
+        "assets/img/logo-ukid.png": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/25/2539ec8d7e58f2266643d316692ebc1f3cbd6f250dc2ccfaa13d22be090cb6a4",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/88/88786be5c31a649ba4590aa85038aed6ceef08c3ab47d5ca56a10aa941c2f0fa"
+        },
+        "assets/img/logo-vso.png": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/9c/9c3f7622f5f00a50aae2fd6f72378f18d01efcb3360fb19b907ab6a74081f6e5",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/e1/e12b5abfeae6cdf478ea791fede03d9df5f30a2bb557e2fb54452677419f76a4"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/38/3813b6f9e0174447a73d1468607b71f9102572e736ad8caf6924af6c813e4e0f",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/85/85dd9f6358c8012b581174b2b1b5508916e0afdd4d8ee270a1b5631fb41024ce"
         }
       }
     }
@@ -224,6 +406,82 @@
           "status": "cleaned",
           "cleanedAfterRender": "be971a8f-f854-4ec5-9f6a-6a745ad1cebe"
         }
+      ],
+      "1706d0a2-42ca-4cec-a6b0-98c740a1e87a": [
+        {
+          "id": "ee55c3ed-df6b-4e19-887a-4200705ef6b4",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796982443244,
+          "contentHash": "2a5f5400de9442091808840b596b8d271e314bc55d315ba878d9d4de9ba414c3",
+          "revision": "1706d0a2-42ca-4cec-a6b0-98c740a1e87a",
+          "inputFingerprint": "a171d9b3dd4209b55cbe689bd1feeab29a0463f5ec42fa8f35a6001ce40af8bf",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "cfd5b4df-dce8-44a4-8b75-443b61d294c5"
+        }
+      ],
+      "3a252931-f957-4022-aef8-0debb83c28c9": [
+        {
+          "id": "994c037c-6423-405f-9097-c5bdbd6739cf",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796982476146,
+          "contentHash": "5a910e2449577c862a64d6fb6ec710277c925c93c568b42368a1137af1a1ac70",
+          "revision": "3a252931-f957-4022-aef8-0debb83c28c9",
+          "inputFingerprint": "b685bb91ad1c6f634c272274880e26ee8318b177512a6aabcb4d7be8aeb51801",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "4b415f2c-3cb1-488b-8df4-291879135de7"
+        }
       ]
     },
     "unversioned": [
@@ -271,15 +529,15 @@
   },
   "renders": {
     "latest": {
-      "id": "ed90293e-fba9-4043-83fd-9bdedc11f84c",
-      "completedAt": 1796981718263,
-      "output": "/home/user/Videos/videos/free-courses-launch/renders/tail.mp4",
+      "id": "53c05bd8-8d46-4473-9bcc-debfa6056082",
+      "completedAt": 1796983863220,
+      "output": "/home/user/Videos/videos/free-courses-launch/renders/visual.mp4",
       "status": "completed",
-      "revision": "cf0b802e-2c21-466a-a3c7-08679d422ccd"
+      "revision": "53f3c9b3-5d53-4fbd-9415-bce573052247"
     },
     "retainedRevisions": [
-      "cf0b802e-2c21-466a-a3c7-08679d422ccd",
-      "c8b2e6da-98f4-4b44-88f8-95bba581e2d0"
+      "53f3c9b3-5d53-4fbd-9415-bce573052247",
+      "def82c9e-395f-4eff-8d0f-70d87bb9238a"
     ]
   },
   "pendingArtifactCleanup": []

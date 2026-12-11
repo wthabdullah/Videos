@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=1080, height=1920">
     <script src="vendor/gsap.min.js"></script>
     <style>
-      /* Tail section for "03 Free Courses Launch - VSO, PMYP and Bargad".
-         Matches the original: grey paper texture, Montserrat ExtraBold caps,
-         VSO purple #811A66, same partner logo strip at the bottom. */
+      /* 03 Free Courses Launch (VSO, PMYP, Bargad) - v3.
+         0-18.45 s: original footage, logo strip removed (tools/remove_strip.py),
+         with two purple turning points laid over it ("2026", "Don't worry!").
+         18.45-45.23 s: rebuilt scenes timed to the untouched voiceover.
+         45.23-57.23 s: the Digital Youth Hub section.
+         Times in this file are output times. Audio is assembled in build.sh. */
       @font-face {
         font-family: "Montserrat";
         src: url("assets/fonts/montserrat-latin.woff2") format("woff2");
@@ -18,55 +21,119 @@
         --purple: #811a66;
         --ink: #111111;
         --spark: #f7941d;
-        --card: #ffffff;
+        --pink: #f4c9e6;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #9d9d9d; }
-      #stage {
-        position: relative; width: 1080px; height: 1920px; overflow: hidden;
-        font-family: "Montserrat", sans-serif; color: var(--ink);
+      #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif; color: var(--ink); }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .paper { background: #9d9d9d url("assets/img/bg-texture.jpg") 0 0 / 1080px 1920px no-repeat; }
+      .plum { background: var(--purple); }
+      .plum::before {
+        content: ""; position: absolute; inset: 0; background: url("assets/img/bg-texture.jpg") 0 0 / 1080px 1920px;
+        mix-blend-mode: overlay; opacity: 0.35;
       }
-      #frame { position: absolute; inset: 0; }
-      #bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1780px; }
-      #strip { position: absolute; left: 0; top: 1780px; width: 1080px; height: 140px; }
-
-      /* ---------- headline copy, left aligned like the original ---------- */
-      .copy { position: absolute; left: 120px; top: 320px; width: 880px; }
-      .kicker { font-weight: 800; font-size: 50px; letter-spacing: 0.01em; line-height: 1.1; text-transform: uppercase; }
-      .title {
-        margin-top: 14px; font-weight: 800; font-size: 108px; line-height: 1.02;
-        letter-spacing: -0.005em; text-transform: uppercase; color: var(--purple);
-      }
-      .title .k { color: var(--ink); }
-      .ln { display: block; }
+      .tx { position: absolute; left: 116px; font-weight: 800; text-transform: uppercase; line-height: 1; white-space: nowrap; }
       .w { display: inline-block; }
+      .ln { display: block; }
+      .p { color: var(--purple); }
+      .wh { color: #ffffff; }
+      .pk { color: var(--pink); }
 
-      /* ---------- the browser card ---------- */
+      /* ---- A: 2026 (purple) ---- */
+      #a-but { top: 180px; font-size: 117px; color: #fff; }
+      #a-but .dots { color: var(--pink); }
+      #a-lines { top: 582px; font-size: 117px; line-height: 160px; color: #fff; }
+      #a-2026 { top: 1150px; left: 100px; font-size: 354px; color: #fff; letter-spacing: -0.01em; }
+
+      /* ---- B: Don't worry (purple) ---- */
+      #b-lines { top: 760px; font-size: 150px; line-height: 170px; color: #fff; }
+
+      /* ---- C1: partnership ---- */
+      #c1-t { top: 300px; font-size: 104px; line-height: 128px; }
+      #c1-card {
+        position: absolute; left: 116px; top: 760px; width: 848px; height: 560px; border-radius: 34px;
+        background: #ffffff; box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      }
+      #c1-card img { position: absolute; left: 74px; top: 50px; width: 700px; }
+
+      /* ---- C2: 7 completely free (purple) ---- */
+      #c2-we { top: 300px; font-size: 76px; color: #fff; }
+      #c2-7 { top: 340px; left: 90px; font-size: 760px; color: #fff; letter-spacing: -0.04em; }
+      #c2-comp { top: 700px; left: 560px; font-size: 62px; color: var(--pink); }
+      #c2-free { top: 790px; left: 552px; font-size: 168px; color: #fff; }
+      #c2-hv { top: 1230px; font-size: 118px; line-height: 136px; color: #fff; }
+
+      /* ---- C3: skill set ---- */
+      #c3-t { top: 330px; font-size: 104px; line-height: 132px; }
+      #c3-ss { top: 920px; font-size: 168px; line-height: 176px; color: var(--purple); }
+      #c3-bar { position: absolute; left: 116px; top: 1290px; width: 700px; height: 26px; background: var(--spark); transform-origin: left center; }
+
+      /* ---- C4: professional life ---- */
+      #c4-t { top: 260px; font-size: 96px; line-height: 122px; }
+      #c4-pl { top: 520px; font-size: 117px; line-height: 132px; color: var(--purple); }
+      #c4-ic { position: absolute; left: 215px; top: 900px; width: 650px; }
+
+      /* ---- C5: stand out ---- */
+      #c5-t { top: 260px; font-size: 104px; line-height: 128px; }
+      #c5-crowd { position: absolute; left: 125px; top: 560px; width: 830px; height: 550px; }
+      #c5-crowd img { position: absolute; left: 0; top: 0; width: 830px; }
+      #c5-glow { position: absolute; left: 368px; top: 120px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(247,148,29,0.8) 0%, rgba(247,148,29,0) 70%); }
+      #c5-so { top: 1190px; font-size: 148px; color: var(--purple); }
+      #c5-comp { top: 1400px; font-size: 64px; }
+
+      /* ---- D: course list ---- */
+      #d-head { top: 230px; font-size: 82px; line-height: 96px; }
+      .bar {
+        position: absolute; left: 100px; width: 880px; height: 128px; border-radius: 22px;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+      }
+      .bar .n {
+        position: absolute; left: 22px; top: 22px; width: 84px; height: 84px; border-radius: 50%;
+        background: #ffffff; color: var(--purple); font-weight: 800; font-size: 40px; line-height: 84px; text-align: center;
+      }
+      .bar .nm {
+        position: absolute; left: 130px; top: 0; height: 128px; line-height: 128px; color: #ffffff;
+        font-weight: 800; font-size: 52px; text-transform: uppercase; white-space: nowrap; letter-spacing: 0.005em;
+      }
+      #bar1 { top: 470px; background: #b5539a; } #bar2 { top: 616px; background: #a8418b; }
+      #bar3 { top: 762px; background: #9a317f; } #bar4 { top: 908px; background: #8b2373; }
+      #bar5 { top: 1054px; background: #7a1865; } #bar6 { top: 1200px; background: #681054; }
+      #bar7 { top: 1346px; background: #540a45; }
+      #d-free {
+        position: absolute; left: 740px; top: 1440px; width: 250px; height: 250px; border-radius: 50%;
+        background: var(--spark); border: 10px solid #ffffff; box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+        color: #111; font-weight: 800; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      }
+      #d-free .a { font-size: 44px; line-height: 1; }
+      #d-free .b { font-size: 74px; line-height: 1; }
+
+      /* ---- E: start your learning journey ---- */
+      #e-t { top: 300px; font-size: 156px; line-height: 176px; color: var(--purple); }
+      #e-with { top: 1080px; font-size: 104px; }
+      #e-vso { position: absolute; left: 470px; top: 1040px; width: 230px; }
+
+      /* ---------- tail: Digital Youth Hub ---------- */
+      #tail .copy { position: absolute; left: 120px; top: 320px; width: 880px; }
+      #tail .kicker { font-weight: 800; font-size: 50px; letter-spacing: 0.01em; line-height: 1.1; text-transform: uppercase; }
+      #tail .title { margin-top: 14px; font-weight: 800; font-size: 108px; line-height: 1.02; letter-spacing: -0.005em; text-transform: uppercase; color: var(--purple); }
+      #tail .title .k { color: var(--ink); }
       #card {
         position: absolute; left: 80px; top: 820px; width: 920px; height: 796px;
-        background: var(--card); border-radius: 30px; overflow: hidden;
+        background: #ffffff; border-radius: 30px; overflow: hidden;
         box-shadow: 0 30px 70px rgba(0,0,0,0.28), 0 6px 16px rgba(0,0,0,0.14);
       }
-      #chrome {
-        position: absolute; left: 0; top: 0; width: 920px; height: 76px;
-        background: #f1f1f4; border-bottom: 1px solid #e2e2e8;
-      }
+      #chrome { position: absolute; left: 0; top: 0; width: 920px; height: 76px; background: #f1f1f4; border-bottom: 1px solid #e2e2e8; }
       .dot { position: absolute; top: 29px; width: 18px; height: 18px; border-radius: 50%; }
       .d1 { left: 30px; background: #ff5f57; } .d2 { left: 58px; background: #febc2e; } .d3 { left: 86px; background: #28c840; }
-      #urlbar {
-        position: absolute; left: 130px; top: 16px; width: 760px; height: 44px; border-radius: 22px;
-        background: #ffffff; border: 1px solid #e0e0e6;
-      }
-      .url {
-        position: absolute; left: 22px; top: 0; height: 44px; line-height: 44px;
-        font-weight: 600; font-size: 28px; color: #4a4a55; white-space: nowrap;
-      }
+      #urlbar { position: absolute; left: 130px; top: 16px; width: 760px; height: 44px; border-radius: 22px; background: #ffffff; border: 1px solid #e0e0e6; }
+      .url { position: absolute; left: 22px; top: 0; height: 44px; line-height: 44px; font-weight: 600; font-size: 28px; color: #4a4a55; white-space: nowrap; }
       .url b { color: #1f7a4d; font-weight: 700; }
       #viewport { position: absolute; left: 0; top: 76px; width: 920px; height: 720px; overflow: hidden; background: #f3f3f7; }
       .shot { position: absolute; left: 0; top: 0; width: 920px; height: 720px; overflow: hidden; }
       .zoom { position: absolute; left: 0; top: 0; width: 920px; height: 720px; }
       .shot img { position: absolute; display: block; }
-
       #s-home { background: #ffffff; }
       #s-home img { left: -20px; top: 110px; width: 1000px; }
       #s-edu img { left: 0; top: 50px; width: 1700px; }
@@ -74,72 +141,123 @@
       #s-cat img { left: 0; top: 15px; width: 920px; }
       #s-cert img { left: 0; top: -10px; width: 920px; }
       #s-cert .zoom { transform-origin: 380px 470px; }
-
-      .ring {
-        position: absolute; border: 7px solid var(--spark); border-radius: 16px;
-        box-shadow: 0 0 0 6px rgba(247,148,29,0.25);
-      }
+      .ring { position: absolute; border: 7px solid var(--spark); border-radius: 16px; box-shadow: 0 0 0 6px rgba(247,148,29,0.25); }
       #ring-edu { left: 380px; top: 580px; width: 202px; height: 77px; }
       #ring-c1 { left: 104px; top: 268px; width: 122px; height: 58px; }
       #ring-c2 { left: 565px; top: 653px; width: 122px; height: 58px; }
-
-      #tap {
-        position: absolute; left: 470px; top: 600px; width: 46px; height: 46px; border-radius: 50%;
-        background: rgba(247,148,29,0.55); border: 4px solid #ffffff;
-      }
-
-      /* certificate badge that pops beside the card */
+      #tap { position: absolute; left: 470px; top: 600px; width: 46px; height: 46px; border-radius: 50%; background: rgba(247,148,29,0.55); border: 4px solid #ffffff; }
       #badge {
         position: absolute; left: 760px; top: 740px; width: 220px; height: 220px; border-radius: 50%;
         background: var(--purple); color: #ffffff; display: flex; align-items: center; justify-content: center;
-        flex-direction: column; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.25);
-        border: 8px solid var(--spark);
+        flex-direction: column; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.25); border: 8px solid var(--spark);
       }
       #badge .ic { width: 78px; height: 78px; }
       #badge .bt { margin-top: 6px; font-weight: 800; font-size: 30px; line-height: 1.05; letter-spacing: 0.02em; }
-
-      /* ---------- end card ---------- */
-      #end { position: absolute; left: 0; top: 0; width: 1080px; height: 1780px; }
-      #end .big {
-        position: absolute; left: 120px; top: 300px; width: 880px;
-        font-weight: 800; font-size: 132px; line-height: 1.0; color: var(--purple); text-transform: uppercase;
+      #end { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #end .big { position: absolute; left: 120px; top: 250px; width: 880px; font-weight: 800; font-size: 132px; line-height: 1.0; color: var(--purple); text-transform: uppercase; }
+      .step { position: absolute; left: 120px; width: 820px; height: 120px; border-radius: 26px; background: #ffffff; box-shadow: 0 14px 30px rgba(0,0,0,0.16); }
+      .step .n { position: absolute; left: 22px; top: 20px; width: 80px; height: 80px; border-radius: 50%; background: var(--purple); color: #ffffff; font-weight: 800; font-size: 44px; line-height: 80px; text-align: center; }
+      .step .t { position: absolute; left: 130px; top: 0; height: 120px; line-height: 120px; font-weight: 800; font-size: 48px; text-transform: uppercase; white-space: nowrap; }
+      #st1 { top: 540px; } #st2 { top: 690px; } #st3 { top: 840px; }
+      .arrow { position: absolute; left: 165px; width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 22px solid var(--purple); }
+      #ar1 { top: 666px; } #ar2 { top: 816px; }
+      #end .site { position: absolute; left: 120px; top: 1010px; width: 880px; font-weight: 800; font-size: 64px; color: var(--ink); letter-spacing: -0.01em; }
+      #end .note { position: absolute; left: 120px; top: 1100px; width: 860px; font-weight: 700; font-size: 38px; line-height: 1.25; color: var(--ink); }
+      #logos {
+        position: absolute; left: 80px; top: 1200px; width: 920px; height: 360px; border-radius: 30px; background: #ffffff;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.18);
       }
-      #end .lead {
-        position: absolute; left: 100px; top: 610px; width: 900px;
-        font-weight: 800; font-size: 46px; line-height: 1.2; text-transform: uppercase;
-      }
-      .step {
-        position: absolute; left: 120px; width: 820px; height: 132px; border-radius: 26px;
-        background: #ffffff; box-shadow: 0 14px 30px rgba(0,0,0,0.16);
-      }
-      .step .n {
-        position: absolute; left: 26px; top: 26px; width: 80px; height: 80px; border-radius: 50%;
-        background: var(--purple); color: #ffffff; font-weight: 800; font-size: 44px; line-height: 80px; text-align: center;
-      }
-      .step .t { position: absolute; left: 136px; top: 0; height: 132px; line-height: 132px; font-weight: 800; font-size: 50px; text-transform: uppercase; white-space: nowrap; }
-      #st1 { top: 600px; } #st2 { top: 760px; } #st3 { top: 920px; }
-      .arrow { position: absolute; left: 170px; width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 22px solid var(--purple); }
-      #ar1 { top: 737px; } #ar2 { top: 897px; }
-      #end .site {
-        position: absolute; left: 120px; top: 1100px; width: 880px;
-        font-weight: 800; font-size: 64px; color: var(--ink); letter-spacing: -0.01em;
-      }
-      #end .site span { color: var(--purple); }
-      #end .note {
-        position: absolute; left: 120px; top: 1190px; width: 860px;
-        font-weight: 700; font-size: 38px; line-height: 1.25; color: var(--ink);
-      }
+      #logos img { position: absolute; }
+      #lg-vso { left: 81px; top: 45px; height: 100px; }
+      #lg-pmyp { left: 570px; top: 20px; height: 150px; }
+      #lg-bargad { left: 111px; top: 205px; height: 120px; }
+      #lg-ukid { left: 536px; top: 223px; height: 84px; }
+      #logos::after { content: ""; position: absolute; left: 459px; top: 30px; width: 2px; height: 300px; background: #ececf0; }
 
       /* hidden until their entrance */
-      #card, #badge, #end, .copy, .ring, #tap, #u2, #u3, #u4 { visibility: hidden; opacity: 0; }
+      #tail #card, #badge, #end, #tail .copy, .ring, #tap, #u2, #u3, #u4,
+      .tx, #c1-card, #c3-bar, #c4-ic, #c5-crowd, .bar, #d-free, #e-vso, #logos { visibility: hidden; opacity: 0; }
+      #a-but, #a-lines { visibility: visible; opacity: 1; }
     </style>
   </head>
   <body>
-    <div id="stage" data-composition-id="main" data-start="0" data-duration="12" data-fps="30" data-width="1080" data-height="1920">
-      <div id="frame" class="clip" data-start="0" data-duration="12" data-track-index="0">
-        <img id="bg" src="assets/img/bg-texture.jpg" alt="">
+    <div id="stage" data-composition-id="main" data-start="0" data-duration="57.2333" data-fps="30" data-width="1080" data-height="1920">
 
-        <!-- scene copy -->
+      <!-- original footage, strip removed; muted, audio is laid in build.sh -->
+      <video id="orig" class="clip layer" src="assets/video/original-nostrip.mp4" data-start="0" data-duration="18.45" data-media-start="0" muted playsinline></video>
+
+      <!-- A: purple turning point on "2026" (frames 193-229 of the original) -->
+      <div id="sA" class="clip scene plum" data-start="6.4333" data-duration="1.2334">
+        <div id="a-but" class="tx">But that<span class="dots">....</span></div>
+        <div id="a-lines" class="tx"><span class="ln">Doesn't</span><span class="ln">really</span><span class="ln">work in</span></div>
+        <div id="a-2026" class="tx">2026</div>
+      </div>
+
+      <!-- B: purple "Don't worry!" fills the dead frames before the VSO card -->
+      <div id="sB" class="clip scene" data-start="15.8333" data-duration="0.6334">
+        <div id="b-bg" class="scene plum"></div>
+        <div id="b-lines" class="tx"><span class="ln"><span class="w">Don't</span></span><span class="ln"><span class="w">worry!</span></span></div>
+      </div>
+
+      <!-- C1: in partnership with PMYP -->
+      <div id="sC1" class="clip scene paper" data-start="18.45" data-duration="2.3">
+        <div id="c1-t" class="tx"><span class="ln"><span class="w">In</span></span><span class="ln"><span class="w p">partnership</span></span><span class="ln"><span class="w">with</span></span></div>
+        <div id="c1-card"><img src="assets/img/logo-pmyp.png" alt="Prime Minister's Youth Programme"></div>
+      </div>
+
+      <!-- C2: purple turning point, 7 completely free high value courses -->
+      <div id="sC2" class="clip scene plum" data-start="20.75" data-duration="3.25">
+        <div id="c2-we" class="tx"><span class="w">We</span> <span class="w">have</span> <span class="w">developed</span></div>
+        <div id="c2-7" class="tx">7</div>
+        <div id="c2-comp" class="tx">Completely</div>
+        <div id="c2-free" class="tx">Free</div>
+        <div id="c2-hv" class="tx"><span class="ln"><span class="w">High-value</span></span><span class="ln"><span class="w">courses</span></span></div>
+      </div>
+
+      <!-- C3: specially designed to broaden your skill set -->
+      <div id="sC3" class="clip scene paper" data-start="24.0" data-duration="2.55">
+        <div id="c3-t" class="tx"><span class="ln"><span class="w">Specially</span></span><span class="ln"><span class="w">designed</span></span><span class="ln"><span class="w">to</span> <span class="w">broaden</span></span><span class="ln"><span class="w">your</span></span></div>
+        <div id="c3-ss" class="tx"><span class="ln"><span class="w">Skill</span></span><span class="ln"><span class="w">set</span></span></div>
+        <div id="c3-bar"></div>
+      </div>
+
+      <!-- C4: getting you ready for your professional life -->
+      <div id="sC4" class="clip scene paper" data-start="26.55" data-duration="1.8">
+        <div id="c4-t" class="tx"><span class="ln"><span class="w">Getting</span> <span class="w">you</span></span><span class="ln"><span class="w">ready</span> <span class="w">for</span> <span class="w">your</span></span></div>
+        <div id="c4-pl" class="tx"><span class="ln"><span class="w">Professional</span></span><span class="ln"><span class="w">life</span></span></div>
+        <img id="c4-ic" src="assets/img/icon-professional.png" alt="">
+      </div>
+
+      <!-- C5: and helping you stand out from the competition -->
+      <div id="sC5" class="clip scene paper" data-start="28.35" data-duration="2.4">
+        <div id="c5-t" class="tx"><span class="ln"><span class="w">And</span> <span class="w">helping</span></span><span class="ln"><span class="w">you</span></span></div>
+        <div id="c5-crowd"><div id="c5-glow"></div><img src="assets/img/icon-crowd.png" alt=""></div>
+        <div id="c5-so" class="tx"><span class="w">Stand</span> <span class="w">out</span></div>
+        <div id="c5-comp" class="tx"><span class="w">from</span> <span class="w">the</span> <span class="w">competition</span></div>
+      </div>
+
+      <!-- D: the seven courses, each bar lands on its word -->
+      <div id="sD" class="clip scene paper" data-start="30.75" data-duration="12.65">
+        <div id="d-head" class="tx"><span class="ln"><span class="w">These</span> <span class="w">courses</span></span><span class="ln"><span class="w p">include</span></span></div>
+        <div id="bar1" class="bar"><div class="n">1</div><div class="nm">Green business</div></div>
+        <div id="bar2" class="bar"><div class="n">2</div><div class="nm">Life skills</div></div>
+        <div id="bar3" class="bar"><div class="n">3</div><div class="nm">Active citizenship</div></div>
+        <div id="bar4" class="bar"><div class="n">4</div><div class="nm">Job attainment</div></div>
+        <div id="bar5" class="bar"><div class="n">5</div><div class="nm">Entrepreneurship</div></div>
+        <div id="bar6" class="bar"><div class="n">6</div><div class="nm">Inclusive education</div></div>
+        <div id="bar7" class="bar"><div class="n">7</div><div class="nm">Climate change &amp; DRR</div></div>
+        <div id="d-free"><div class="a">ALL</div><div class="b">FREE</div></div>
+      </div>
+
+      <!-- E: start your learning journey with VSO -->
+      <div id="sE" class="clip scene paper" data-start="43.4" data-duration="1.8334">
+        <div id="e-t" class="tx"><span class="ln"><span class="w">Start</span></span><span class="ln"><span class="w">your</span></span><span class="ln"><span class="w">learning</span></span><span class="ln"><span class="w">journey</span></span></div>
+        <div id="e-with" class="tx"><span class="w">with</span></div>
+        <img id="e-vso" src="assets/img/logo-vso-mark.png" alt="VSO">
+      </div>
+
+      <!-- TAIL: live on the Digital Youth Hub -->
+      <div id="tail" class="clip scene paper" data-start="45.2333" data-duration="12.0">
         <div id="c1" class="copy">
           <div class="kicker"><span class="w">Now</span> <span class="w">live</span> <span class="w">on</span> <span class="w">the</span></div>
           <div class="title"><span class="ln"><span class="w">Digital</span></span><span class="ln"><span class="w">Youth</span> <span class="w">Hub</span></span></div>
@@ -156,8 +274,6 @@
           <div class="kicker"><span class="w">Pass</span> <span class="w">a</span> <span class="w">course,</span></div>
           <div class="title"><span class="ln"><span class="w">get</span> <span class="w">a</span></span><span class="ln"><span class="w">certificate</span></span></div>
         </div>
-
-        <!-- browser card with the live portal -->
         <div id="card">
           <div id="chrome">
             <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
@@ -175,18 +291,12 @@
             <div id="s-cert" class="shot"><div class="zoom"><img src="assets/img/lms-certificates.png" alt=""><div id="ring-c1" class="ring"></div><div id="ring-c2" class="ring"></div></div></div>
           </div>
         </div>
-
         <div id="badge">
           <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="32" cy="26" r="16"/>
-            <path d="M24 26l6 6 10-11"/>
-            <path d="M22 39l-6 18 10-4 6 8 0-0"/>
-            <path d="M42 39l6 18-10-4-6 8"/>
+            <circle cx="32" cy="26" r="16"/><path d="M24 26l6 6 10-11"/><path d="M22 39l-6 18 10-4 6 8"/><path d="M42 39l6 18-10-4-6 8"/>
           </svg>
           <div class="bt">CERTIFIED</div>
         </div>
-
-        <!-- end card -->
         <div id="end">
           <div class="big"><span class="ln"><span class="w">Start</span></span><span class="ln"><span class="w">today</span></span></div>
           <div id="st1" class="step"><div class="n">1</div><div class="t">Digital Youth Hub</div></div>
@@ -196,85 +306,156 @@
           <div id="st3" class="step"><div class="n">3</div><div class="t">VSO LMS</div></div>
           <div class="site">pmyp.gov.pk</div>
           <div class="note">7 free courses. Pass one, get a certificate.</div>
+          <div id="logos">
+            <img id="lg-vso" src="assets/img/logo-vso.png" alt="VSO">
+            <img id="lg-pmyp" src="assets/img/logo-pmyp.png" alt="Prime Minister's Youth Programme">
+            <img id="lg-bargad" src="assets/img/logo-bargad.png" alt="Bargad">
+            <img id="lg-ukid" src="assets/img/logo-ukid.png" alt="UK International Development">
+          </div>
         </div>
-
-        <img id="strip" src="assets/img/logo-strip.png" alt="">
       </div>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      const show = (sel, t) => tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, t);
-      const hide = (sel, t) => tl.to(sel, { autoAlpha: 0, duration: 0.01 }, t);
+      const show = (sel, t, tlx = tl) => tlx.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, t);
+      // words rise in, like the original's kinetic type
+      const rise = (sel, t, opt = {}) => {
+        show(sel.split(" ")[0], t);
+        return tl.fromTo(sel, { y: opt.y ?? 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: opt.d ?? 0.32, ease: opt.ease ?? "power3.out", stagger: opt.stagger ?? 0 }, t);
+      };
+      const wordAt = (scope, times, opt = {}) => {
+        show(scope, times[0]);
+        const ws = document.querySelectorAll(scope + " .w");
+        ws.forEach((w, i) => tl.fromTo(w, { y: opt.y ?? 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: opt.d ?? 0.28, ease: opt.ease ?? "power3.out" }, times[Math.min(i, times.length - 1)]));
+      };
 
-      // copy in: words rise like the original's kinetic type
+      // ---- A: 2026 slams in on purple (6.433 - 7.667)
+      tl.fromTo("#a-2026", { autoAlpha: 0, scale: 1.35, transformOrigin: "0% 60%" }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: "power4.out" }, 6.45);
+      tl.fromTo("#sA", { x: 0 }, { x: 10, duration: 0.04, yoyo: true, repeat: 3, ease: "none" }, 6.67);
+      tl.to(["#a-but", "#a-lines", "#a-2026"], { x: -60, autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 7.48);
+
+      // ---- B: Don't worry! (15.833 - 16.467)
+      wordAt("#b-lines", [15.85, 16.12], { y: 80, ease: "back.out(1.8)", d: 0.3 });
+      tl.to("#b-lines", { x: -80, autoAlpha: 0, duration: 0.12, ease: "power2.in" }, 16.34);
+
+      // ---- C1: partnership (18.45 - 20.75)
+      wordAt("#c1-t", [18.5, 18.62, 19.1]);
+      show("#c1-card", 19.4);
+      tl.fromTo("#c1-card", { y: 140, scale: 0.9 }, { y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 19.4);
+      tl.to(["#c1-t", "#c1-card"], { x: -100, autoAlpha: 0, duration: 0.2, ease: "power2.in" }, 20.55);
+
+      // ---- C2: 7 completely free high-value courses (20.75 - 24.0)
+      wordAt("#c2-we", [20.78, 20.86, 20.95]);
+      show("#c2-7", 21.2);
+      tl.fromTo("#c2-7", { scale: 1.6, transformOrigin: "30% 60%", autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.25, ease: "power4.out" }, 21.2);
+      tl.fromTo("#sC2", { y: 0 }, { y: 12, duration: 0.04, yoyo: true, repeat: 3, ease: "none" }, 21.43);
+      show("#c2-comp", 21.6); tl.fromTo("#c2-comp", { x: 60 }, { x: 0, duration: 0.3, ease: "power3.out" }, 21.6);
+      show("#c2-free", 22.38); tl.fromTo("#c2-free", { scale: 0.4, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 22.38);
+      wordAt("#c2-hv", [22.8, 22.92], { y: 70 });
+      tl.to("#sC2 .tx", { x: -100, autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 23.82);
+
+      // ---- C3: specially designed to broaden your skill set (24.0 - 26.55)
+      wordAt("#c3-t", [24.02, 24.9, 25.38, 25.5, 25.8]);
+      wordAt("#c3-ss", [26.0, 26.12], { y: 90, ease: "back.out(1.7)", d: 0.34 });
+      show("#c3-bar", 26.2); tl.fromTo("#c3-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 26.2);
+      tl.to(["#c3-t", "#c3-ss", "#c3-bar"], { x: -100, autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 26.37);
+
+      // ---- C4: getting you ready for your professional life (26.55 - 28.35)
+      wordAt("#c4-t", [26.58, 26.98, 27.18, 27.38, 27.56]);
+      wordAt("#c4-pl", [27.7, 27.8], { y: 80, ease: "back.out(1.7)" });
+      show("#c4-ic", 27.72); tl.fromTo("#c4-ic", { scale: 0.6, y: 80 }, { scale: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 27.72);
+      tl.to(["#c4-t", "#c4-pl", "#c4-ic"], { x: -100, autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 28.17);
+
+      // ---- C5: and helping you stand out from the competition (28.35 - 30.55)
+      wordAt("#c5-t", [28.38, 28.58, 28.88]);
+      show("#c5-crowd", 28.45); tl.fromTo("#c5-crowd", { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out" }, 28.45);
+      tl.fromTo("#c5-glow", { scale: 0, autoAlpha: 0 }, { scale: 2.2, autoAlpha: 1, duration: 0.35, ease: "power2.out" }, 29.0);
+      tl.fromTo("#c5-crowd img", { scale: 1 }, { scale: 1.06, transformOrigin: "51% 30%", duration: 0.3, ease: "back.out(2)" }, 29.0);
+      wordAt("#c5-so", [29.0, 29.28], { y: 80, ease: "back.out(1.8)" });
+      wordAt("#c5-comp", [29.8, 29.86, 29.92]);
+      tl.to(["#c5-t", "#c5-crowd", "#c5-so", "#c5-comp"], { x: -100, autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 30.57);
+
+      // ---- D: the courses (30.55 - 43.4); each bar on its spoken word
+      wordAt("#d-head", [30.98, 31.4, 31.68]);
+      [32.1, 34.0, 35.54, 37.12, 38.06, 39.36, 40.78].forEach((t, i) => {
+        const b = "#bar" + (i + 1);
+        show(b, t);
+        tl.fromTo(b, { x: -1000 }, { x: 0, duration: 0.42, ease: "power4.out" }, t);
+        tl.fromTo(b + " .n", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, t + 0.22);
+      });
+      show("#d-free", 42.05);
+      tl.fromTo("#d-free", { scale: 0, rotation: -30 }, { scale: 1, rotation: 8, duration: 0.45, ease: "back.out(2.2)" }, 42.05);
+      tl.to("#d-free", { rotation: 0, duration: 0.5, ease: "sine.inOut" }, 42.5);
+      tl.to(["#d-head", ".bar", "#d-free"], { x: -120, autoAlpha: 0, duration: 0.22, ease: "power2.in", stagger: 0.015 }, 43.1);
+
+      // ---- E: start your learning journey with VSO (43.4 - 45.233)
+      wordAt("#e-t", [43.4, 43.56, 43.74, 43.96], { y: 90, ease: "back.out(1.6)", d: 0.3 });
+      wordAt("#e-with", [44.28]);
+      show("#e-vso", 44.48); tl.fromTo("#e-vso", { scale: 0.3, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 44.48);
+
+      // ---- TAIL (local times, placed at 45.2333)
+      const tt = gsap.timeline();
+      const tshow = (sel, t) => tt.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, t);
       function copyIn(id, t) {
-        show(id, t);
-        tl.fromTo(id + " .kicker .w", { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out", stagger: 0.05 }, t);
-        tl.fromTo(id + " .title .w", { y: 70, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.07 }, t + 0.15);
+        tshow(id, t);
+        tt.fromTo(id + " .kicker .w", { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out", stagger: 0.05 }, t);
+        tt.fromTo(id + " .title .w", { y: 70, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.07 }, t + 0.15);
       }
-      function copyOut(id, t) {
-        tl.to(id, { x: -80, autoAlpha: 0, duration: 0.28, ease: "power2.in" }, t);
-      }
-      // screenshot swap: new one slides in from the right
-      function shotIn(id, t) {
-        tl.fromTo(id, { xPercent: 100 }, { xPercent: 0, duration: 0.5, ease: "power3.inOut" }, t);
-      }
+      const copyOut = (id, t) => tt.to(id, { x: -80, autoAlpha: 0, duration: 0.28, ease: "power2.in" }, t);
+      const shotIn = (id, t) => tt.fromTo(id, { xPercent: 100 }, { xPercent: 0, duration: 0.5, ease: "power3.inOut" }, t);
+      tt.set(["#s-edu", "#s-cat", "#s-cert"], { xPercent: 100 }, 0);
 
-      // initial stacking: only home visible inside the card
-      tl.set(["#s-edu", "#s-cat", "#s-cert"], { xPercent: 100 }, 0);
-
-      // ---- Scene 1 (0.00 - 2.20): Now live on the Digital Youth Hub
-      show("#card", 0);
-      tl.fromTo("#card", { y: 900, rotation: 4 }, { y: 0, rotation: 0, duration: 0.7, ease: "power3.out" }, 0);
+      tt.to(["#e-t", "#e-with", "#e-vso"], { autoAlpha: 0, duration: 0.01 }, 0);
+      tshow("#card", 0);
+      tt.fromTo("#card", { y: 900, rotation: 4 }, { y: 0, rotation: 0, duration: 0.7, ease: "power3.out" }, 0);
       copyIn("#c1", 0.2);
-      tl.fromTo("#s-home .zoom", { scale: 1.0 }, { scale: 1.06, duration: 2.4, ease: "none" }, 0.2);
+      tt.fromTo("#s-home .zoom", { scale: 1.0 }, { scale: 1.06, duration: 2.4, ease: "none" }, 0.2);
       copyOut("#c1", 1.95);
 
-      // ---- Scene 2 (2.20 - 4.40): Education -> VSO LMS
       shotIn("#s-edu", 2.1);
-      tl.to("#u1", { autoAlpha: 0, duration: 0.2 }, 2.25); tl.to("#u2", { autoAlpha: 1, duration: 0.2 }, 2.35);
+      tt.to("#u1", { autoAlpha: 0, duration: 0.2 }, 2.25); tt.to("#u2", { autoAlpha: 1, duration: 0.2 }, 2.35);
       copyIn("#c2", 2.25);
-      tl.fromTo("#s-edu .zoom", { scale: 1.0 }, { scale: 1.18, duration: 1.4, ease: "power2.inOut" }, 2.6);
-      tl.fromTo("#ring-edu", { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 3.2);
-      tl.fromTo("#tap", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "power2.out" }, 3.4);
-      tl.to("#tap", { scale: 1.8, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 3.6);
-      tl.to("#ring-edu", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.65);
+      tt.fromTo("#s-edu .zoom", { scale: 1.0 }, { scale: 1.18, duration: 1.4, ease: "power2.inOut" }, 2.6);
+      tt.fromTo("#ring-edu", { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 3.2);
+      tt.fromTo("#tap", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "power2.out" }, 3.4);
+      tt.to("#tap", { scale: 1.8, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 3.6);
+      tt.to("#ring-edu", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.65);
       copyOut("#c2", 4.15);
 
-      // ---- Scene 3 (4.40 - 6.50): 7 free courses
       shotIn("#s-cat", 4.3);
-      tl.to("#u2", { autoAlpha: 0, duration: 0.2 }, 4.45); tl.to("#u3", { autoAlpha: 1, duration: 0.2 }, 4.55);
+      tt.to("#u2", { autoAlpha: 0, duration: 0.2 }, 4.45); tt.to("#u3", { autoAlpha: 1, duration: 0.2 }, 4.55);
       copyIn("#c3", 4.45);
-      tl.fromTo("#s-cat .zoom", { scale: 1.0 }, { scale: 1.05, duration: 2.0, ease: "none" }, 4.6);
+      tt.fromTo("#s-cat .zoom", { scale: 1.0 }, { scale: 1.05, duration: 2.0, ease: "none" }, 4.6);
       copyOut("#c3", 6.25);
 
-      // ---- Scene 4 (6.50 - 8.80): Pass a course, get a certificate
       shotIn("#s-cert", 6.4);
-      tl.to("#u3", { autoAlpha: 0, duration: 0.2 }, 6.55); tl.to("#u4", { autoAlpha: 1, duration: 0.2 }, 6.65);
+      tt.to("#u3", { autoAlpha: 0, duration: 0.2 }, 6.55); tt.to("#u4", { autoAlpha: 1, duration: 0.2 }, 6.65);
       copyIn("#c4", 6.55);
-      tl.fromTo("#s-cert .zoom", { scale: 1.0 }, { scale: 1.07, duration: 2.2, ease: "none" }, 6.7);
-      tl.fromTo("#ring-c1", { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 7.2);
-      tl.fromTo("#ring-c2", { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 7.4);
-      show("#badge", 7.3);
-      tl.fromTo("#badge", { scale: 0, rotation: -25 }, { scale: 1, rotation: 8, duration: 0.5, ease: "back.out(2.2)" }, 7.3);
-      tl.to("#badge", { rotation: 0, duration: 0.6, ease: "sine.inOut" }, 7.8);
+      tt.fromTo("#s-cert .zoom", { scale: 1.0 }, { scale: 1.07, duration: 2.2, ease: "none" }, 6.7);
+      tt.fromTo("#ring-c1", { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 7.2);
+      tt.fromTo("#ring-c2", { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 7.4);
+      tshow("#badge", 7.3);
+      tt.fromTo("#badge", { scale: 0, rotation: -25 }, { scale: 1, rotation: 8, duration: 0.5, ease: "back.out(2.2)" }, 7.3);
+      tt.to("#badge", { rotation: 0, duration: 0.6, ease: "sine.inOut" }, 7.8);
       copyOut("#c4", 8.55);
-      tl.to("#badge", { scale: 0, autoAlpha: 0, duration: 0.25, ease: "power2.in" }, 8.55);
-      tl.to("#card", { y: 1100, rotation: -4, duration: 0.5, ease: "power3.in" }, 8.5);
-      hide("#card", 9.0);
+      tt.to("#badge", { scale: 0, autoAlpha: 0, duration: 0.25, ease: "power2.in" }, 8.55);
+      tt.to("#card", { y: 1100, rotation: -4, duration: 0.5, ease: "power3.in" }, 8.5);
+      tt.to("#card", { autoAlpha: 0, duration: 0.01 }, 9.0);
 
-      // ---- Scene 5 (8.80 - 11.00): how to get there
-      show("#end", 8.85);
-      tl.fromTo("#end .big .w", { y: 90, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.09 }, 8.85);
-      ["#st1", "#st2", "#st3"].forEach((s, i) => {
-        tl.fromTo(s, { x: -120, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out" }, 9.05 + i * 0.15);
-      });
-      tl.fromTo(["#ar1", "#ar2"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, stagger: 0.15 }, 9.2);
-      tl.fromTo("#end .site", { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out" }, 9.4);
-      tl.fromTo("#end .note", { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out" }, 9.5);
-      tl.to({}, { duration: 0.01 }, 11.99);
+      tshow("#end", 8.85);
+      tt.fromTo("#end .big .w", { y: 90, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.09 }, 8.85);
+      ["#st1", "#st2", "#st3"].forEach((s, i) => tt.fromTo(s, { x: -120, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out" }, 9.05 + i * 0.15));
+      tt.fromTo(["#ar1", "#ar2"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, stagger: 0.15 }, 9.2);
+      tt.fromTo("#end .site", { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out" }, 9.4);
+      tt.fromTo("#end .note", { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out" }, 9.5);
+      tshow("#logos", 9.6);
+      tt.fromTo("#logos", { y: 80 }, { y: 0, duration: 0.45, ease: "back.out(1.4)" }, 9.6);
+      tt.fromTo("#logos img", { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.08 }, 9.75);
+      tt.to({}, { duration: 0.01 }, 11.99);
 
+      tl.add(tt, 45.2333);
+      tl.to({}, { duration: 0.01 }, 57.22);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
