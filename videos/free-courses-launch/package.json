@@ -1,0 +1,10 @@
+{
+  "name": "free-courses-launch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.10.33 check",
+    "render": "npx --yes hyperframes@0.10.33 render",
+    "build": "bash build.sh"
+  }
+}

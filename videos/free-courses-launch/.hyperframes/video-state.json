@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "historyId": "f9df810d-c8fb-4dab-ba8c-6552d1ac2240",
+  "currentRevision": "cf0b802e-2c21-466a-a3c7-08679d422ccd",
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/montserrat-latin.woff2": {
+      "hash": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/06/06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879"
+    },
+    "assets/img/bg-texture.jpg": {
+      "hash": "dd5751e09d7775aba5044059dd39debacd856c2bc4531bd93db139a3fa0d0691",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/dd/dd5751e09d7775aba5044059dd39debacd856c2bc4531bd93db139a3fa0d0691"
+    },
+    "assets/img/hub-education.png": {
+      "hash": "f18effef7a85a281a3ec2b798283d4b2d3c890107068dfdd05a56a1e7c049b7f",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/f1/f18effef7a85a281a3ec2b798283d4b2d3c890107068dfdd05a56a1e7c049b7f"
+    },
+    "assets/img/hub-home.png": {
+      "hash": "ecd3a0b590f9d2d374ea140907261fe653d0e47d3c3caf7e8cc6f89b13312c72",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/ec/ecd3a0b590f9d2d374ea140907261fe653d0e47d3c3caf7e8cc6f89b13312c72"
+    },
+    "assets/img/lms-catalogue.png": {
+      "hash": "39f14af298d9e27af47ddcfa838a8a14204fed08e852faeb56aba3c3492de3a7",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/39/39f14af298d9e27af47ddcfa838a8a14204fed08e852faeb56aba3c3492de3a7"
+    },
+    "assets/img/lms-certificates.png": {
+      "hash": "aacf6f863bdd1b3aed2fc2a43b292a52ca82e4e5c1f20ff0dc5baeacbb159fd4",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/aa/aacf6f863bdd1b3aed2fc2a43b292a52ca82e4e5c1f20ff0dc5baeacbb159fd4"
+    },
+    "assets/img/logo-bargad.png": {
+      "hash": "390e5e843fbc03634671c406f4859cc6730ee0b1074536c21da6331ba32c018f",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/39/390e5e843fbc03634671c406f4859cc6730ee0b1074536c21da6331ba32c018f"
+    },
+    "assets/img/logo-pmyp.png": {
+      "hash": "9bc42db93d9bf6e461a7cc0ced13ad9e2b6056dceba70d3574d96a64066c9ce9",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/9b/9bc42db93d9bf6e461a7cc0ced13ad9e2b6056dceba70d3574d96a64066c9ce9"
+    },
+    "assets/img/logo-strip.png": {
+      "hash": "8b5f02bd631a364fef0fb51597aa0e1b7265f068089273f4840269b942b4c3a8",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/8b/8b5f02bd631a364fef0fb51597aa0e1b7265f068089273f4840269b942b4c3a8"
+    },
+    "assets/img/logo-vso.png": {
+      "hash": "9c3f7622f5f00a50aae2fd6f72378f18d01efcb3360fb19b907ab6a74081f6e5",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/9c/9c3f7622f5f00a50aae2fd6f72378f18d01efcb3360fb19b907ab6a74081f6e5"
+    },
+    "hyperframes.json": {
+      "hash": "e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
+    },
+    "index.html": {
+      "hash": "6ce4008c948e4924d444274181575d281cb0afa881de3991519f0fda03aceead",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/6c/6ce4008c948e4924d444274181575d281cb0afa881de3991519f0fda03aceead"
+    },
+    "meta.json": {
+      "hash": "9de0c28d67e4afc9481edf5733a975e33d6f650c138eadead816ba6c1b48443b",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/9d/9de0c28d67e4afc9481edf5733a975e33d6f650c138eadead816ba6c1b48443b"
+    },
+    "package.json": {
+      "hash": "a37b37794fab267cd94c308f35dd0882a1a9765065ce64cd2d6642e0aa015461",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/a3/a37b37794fab267cd94c308f35dd0882a1a9765065ce64cd2d6642e0aa015461"
+    },
+    "vendor/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    },
+    "make_audio.py": {
+      "hash": "035e04784bd24e44907d4b3274a0d31847ded1b533bd1e40ffdfea2056a2a3c5",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/03/035e04784bd24e44907d4b3274a0d31847ded1b533bd1e40ffdfea2056a2a3c5"
+    },
+    "assets/sfx/tail_mix.wav": {
+      "hash": "4ec4d38f53d129487a0fac3b0370c99819a0d156719833be16619ba4144934d3",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/4e/4ec4d38f53d129487a0fac3b0370c99819a0d156719833be16619ba4144934d3"
+    }
+  },
+  "revisions": {
+    "95035ea7-c0ef-4338-8c49-01d550bd89c6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796981505709,
+      "endedAt": 1796981505710,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/20/20a9a5064e8cbb7d5b915fd43c28c9b63439caef39d333729f99e7496b9644b7",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/b4/b44824b5eee2f3c94df25ee097f38e365bbf4aeec2cd4f60a78e89531cb055b3"
+        }
+      }
+    },
+    "ea5b3b12-4cab-4e20-beb2-33309264eb3a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796981523251,
+      "endedAt": 1796981523253,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/b4/b44824b5eee2f3c94df25ee097f38e365bbf4aeec2cd4f60a78e89531cb055b3",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/1a/1a09cb375b5808e93472bf6c9d1f283bfc0d5a45d36ae33ec387cdc4c0016c06"
+        }
+      }
+    },
+    "c8b2e6da-98f4-4b44-88f8-95bba581e2d0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796981532672,
+      "endedAt": 1796981532673,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/1a/1a09cb375b5808e93472bf6c9d1f283bfc0d5a45d36ae33ec387cdc4c0016c06",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/ec/ec5979cb1087dd9483f3e6defc170eb015d166473f6edbbe416fd5c8c4f3912e"
+        }
+      }
+    },
+    "cf0b802e-2c21-466a-a3c7-08679d422ccd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796981651544,
+      "endedAt": 1796981651568,
+      "files": {
+        "assets/sfx/tail_mix.wav": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/4e/4ec4d38f53d129487a0fac3b0370c99819a0d156719833be16619ba4144934d3"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/ec/ec5979cb1087dd9483f3e6defc170eb015d166473f6edbbe416fd5c8c4f3912e",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/6c/6ce4008c948e4924d444274181575d281cb0afa881de3991519f0fda03aceead"
+        },
+        "make_audio.py": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/03/035e04784bd24e44907d4b3274a0d31847ded1b533bd1e40ffdfea2056a2a3c5"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "a163962b-0b4f-485f-9298-07c03f697b45"
+    },
+    "revisions": {
+      "95035ea7-c0ef-4338-8c49-01d550bd89c6": [
+        {
+          "id": "8d93af18-d211-4269-ae2a-fc831fb76892",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796981508716,
+          "contentHash": "5bcb64bc52d41498ebe6eab3a2e66066a578a6bb62697627362ef906e65f22c6",
+          "revision": "95035ea7-c0ef-4338-8c49-01d550bd89c6",
+          "inputFingerprint": "6c58eb49636e5ca13062a0e3d612e44bfee7bd214fe450c03895c55767222791",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "be971a8f-f854-4ec5-9f6a-6a745ad1cebe"
+        }
+      ],
+      "ea5b3b12-4cab-4e20-beb2-33309264eb3a": [
+        {
+          "id": "af6e8814-c32d-4882-befb-1ad967ccf4e2",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796981526361,
+          "contentHash": "8186572c7b0bd86fc4016882b95db7180fffda5a3077329045619fb42ed449d8",
+          "revision": "ea5b3b12-4cab-4e20-beb2-33309264eb3a",
+          "inputFingerprint": "a8dabc20d591b72ace93f037a043377b3bb7c37686b0f6ce1ae3f692c46180d6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "be971a8f-f854-4ec5-9f6a-6a745ad1cebe"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "a163962b-0b4f-485f-9298-07c03f697b45",
+        "scope": "project",
+        "report": "/home/user/Videos/videos/free-courses-launch/.hyperframes/artifacts/checks/a163962b-0b4f-485f-9298-07c03f697b45.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796981486648,
+        "contentHash": "3c7056e72642672ce059f367420a32189d4caa79d8625694599d0fcbfbae08f5",
+        "revision": null,
+        "inputFingerprint": "58811baf5973c1e09d050ba7628b409b1778c6f23a0f575b52ee970a930a3252",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "ed90293e-fba9-4043-83fd-9bdedc11f84c",
+      "completedAt": 1796981718263,
+      "output": "/home/user/Videos/videos/free-courses-launch/renders/tail.mp4",
+      "status": "completed",
+      "revision": "cf0b802e-2c21-466a-a3c7-08679d422ccd"
+    },
+    "retainedRevisions": [
+      "cf0b802e-2c21-466a-a3c7-08679d422ccd",
+      "c8b2e6da-98f4-4b44-88f8-95bba581e2d0"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
