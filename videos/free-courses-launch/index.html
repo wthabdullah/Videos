@@ -41,14 +41,20 @@
       .wh { color: #ffffff; }
       .pk { color: var(--pink); }
 
-      /* ---- A: 2026 (purple) ---- */
-      #a-but { top: 180px; font-size: 117px; color: #fff; }
-      #a-but .dots { color: var(--pink); }
-      #a-lines { top: 582px; font-size: 117px; line-height: 160px; color: #fff; }
+      /* ---- A: 2026 ---- */
+      .a-but { top: 180px; font-size: 117px; color: #fff; }
+      .a-but .dots { color: var(--purple); }
+      #a-plum .a-but .dots { color: var(--pink); }
+      .a-lines { top: 582px; font-size: 117px; line-height: 160px; color: var(--ink); }
+      #a-plum .a-lines { color: #fff; }
       #a-2026 { top: 1150px; left: 100px; font-size: 354px; color: #fff; letter-spacing: -0.01em; }
+      #a-plum { clip-path: inset(100% 0% 0% 0%); }
 
-      /* ---- B: Don't worry (purple) ---- */
+      /* ---- B: Don't worry / VSO has got you covered ---- */
       #b-lines { top: 760px; font-size: 150px; line-height: 170px; color: #fff; }
+      #b-vso { position: absolute; left: 110px; top: 300px; width: 520px; filter: brightness(0) invert(1); }
+      #b-cov { top: 780px; font-size: 117px; line-height: 150px; color: #fff; }
+      #b-cov .ln:last-child { color: var(--pink); }
 
       /* ---- C1: partnership ---- */
       #c1-t { top: 300px; font-size: 104px; line-height: 128px; }
@@ -176,8 +182,7 @@
 
       /* hidden until their entrance */
       #tail #card, #badge, #end, #tail .copy, .ring, #tap, #u2, #u3, #u4,
-      .tx, #c1-card, #c3-bar, #c4-ic, #c5-crowd, .bar, #d-free, #e-vso, #logos { visibility: hidden; opacity: 0; }
-      #a-but, #a-lines { visibility: visible; opacity: 1; }
+      .tx, #b-vso, #c1-card, #c3-bar, #c4-ic, #c5-crowd, .bar, #d-free, #e-vso, #logos { visibility: hidden; opacity: 0; }
     </style>
   </head>
   <body>
@@ -186,17 +191,25 @@
       <!-- original footage, strip removed; muted, audio is laid in build.sh -->
       <video id="orig" class="clip layer" src="assets/video/original-nostrip.mp4" data-start="0" data-duration="18.45" data-media-start="0" muted playsinline></video>
 
-      <!-- A: purple turning point on "2026" (frames 193-229 of the original) -->
-      <div id="sA" class="clip scene plum" data-start="6.4333" data-duration="1.2334">
-        <div id="a-but" class="tx">But that<span class="dots">....</span></div>
-        <div id="a-lines" class="tx"><span class="ln">Doesn't</span><span class="ln">really</span><span class="ln">work in</span></div>
-        <div id="a-2026" class="tx">2026</div>
+      <!-- A: "But that doesn't really work in 2026" (4.967 - 7.70), rebuilt from the first blank frame.
+           Purple sweeps up behind the text; a white copy of the text is revealed with it. -->
+      <div id="sA" class="clip scene paper" data-start="4.9667" data-duration="2.7333">
+        <div id="a-grey" class="layer">
+          <div class="tx a-but">But that<span class="dots">....</span></div>
+          <div class="tx a-lines"><span class="ln"><span class="w">Doesn’t</span></span><span class="ln"><span class="w">really</span></span><span class="ln"><span class="w">work</span> <span class="w">in</span></span></div>
+        </div>
+        <div id="a-plum" class="scene plum" data-layout-allow-overlap>
+          <div class="tx a-but">But that<span class="dots">....</span></div>
+          <div class="tx a-lines"><span class="ln"><span class="w">Doesn’t</span></span><span class="ln"><span class="w">really</span></span><span class="ln"><span class="w">work</span> <span class="w">in</span></span></div>
+          <div id="a-2026" class="tx">2026</div>
+        </div>
       </div>
 
-      <!-- B: purple "Don't worry!" fills the dead frames before the VSO card -->
-      <div id="sB" class="clip scene" data-start="15.8333" data-duration="0.6334">
-        <div id="b-bg" class="scene plum"></div>
-        <div id="b-lines" class="tx"><span class="ln"><span class="w">Don't</span></span><span class="ln"><span class="w">worry!</span></span></div>
+      <!-- B: "Don't worry! VSO has got you covered" (15.833 - 18.45), one continuous purple scene -->
+      <div id="sB" class="clip scene plum" data-start="15.8333" data-duration="2.6167">
+        <div id="b-lines" class="tx"><span class="ln"><span class="w">Don’t</span></span><span class="ln"><span class="w">worry!</span></span></div>
+        <img id="b-vso" src="assets/img/logo-vso-mark.png" alt="VSO">
+        <div id="b-cov" class="tx"><span class="ln"><span class="w">has</span> <span class="w">got</span></span><span class="ln"><span class="w">you</span></span><span class="ln"><span class="w">covered</span></span></div>
       </div>
 
       <!-- C1: in partnership with PMYP -->
@@ -330,14 +343,26 @@
         ws.forEach((w, i) => tl.fromTo(w, { y: opt.y ?? 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: opt.d ?? 0.28, ease: opt.ease ?? "power3.out" }, times[Math.min(i, times.length - 1)]));
       };
 
-      // ---- A: 2026 slams in on purple (6.433 - 7.667)
-      tl.fromTo("#a-2026", { autoAlpha: 0, scale: 1.35, transformOrigin: "0% 60%" }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: "power4.out" }, 6.45);
-      tl.fromTo("#sA", { x: 0 }, { x: 10, duration: 0.04, yoyo: true, repeat: 3, ease: "none" }, 6.67);
-      tl.to(["#a-but", "#a-lines", "#a-2026"], { x: -60, autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 7.48);
+      // ---- A (4.967 - 7.70): original frame timings for each line, purple sweep at 6.40
+      show("#sA .a-but", 5.08);
+      tl.fromTo("#sA .a-but", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.2, ease: "power2.out" }, 5.08);
+      show("#sA .a-lines", 5.5);
+      const aw = (n) => [`#a-grey .a-lines .w`, `#a-plum .a-lines .w`].map((q) => document.querySelectorAll(q)[n]);
+      [5.52, 5.62, 5.72, 5.82].forEach((t, i) => tl.fromTo(aw(i), { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.2, ease: "power3.out" }, t));
+      tl.fromTo("#a-plum", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.22, ease: "power3.inOut" }, 6.3);
+      tl.to("#a-grey", { autoAlpha: 0, duration: 0.01 }, 6.53);
+      tl.fromTo("#a-2026", { autoAlpha: 0, scale: 1.35, transformOrigin: "0% 60%" }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.out" }, 6.47);
+      tl.fromTo("#a-plum .tx", { x: 0 }, { x: 9, duration: 0.04, yoyo: true, repeat: 3, ease: "none" }, 6.67);
+      tl.to("#sA .tx", { y: -50, autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 7.38);
+      tl.to("#a-plum", { clipPath: "inset(0% 0% 100% 0%)", duration: 0.16, ease: "power3.in" }, 7.52);
 
-      // ---- B: Don't worry! (15.833 - 16.467)
+      // ---- B (15.833 - 18.45): Don't worry! -> VSO has got you covered
       wordAt("#b-lines", [15.85, 16.12], { y: 80, ease: "back.out(1.8)", d: 0.3 });
-      tl.to("#b-lines", { x: -80, autoAlpha: 0, duration: 0.12, ease: "power2.in" }, 16.34);
+      tl.to("#b-lines", { y: -60, autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 16.5);
+      show("#b-vso", 16.6);
+      tl.fromTo("#b-vso", { scale: 0.5, rotation: -10, transformOrigin: "30% 50%" }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 16.6);
+      wordAt("#b-cov", [17.38, 17.58, 17.78, 17.92], { y: 60 });
+      tl.to(["#b-vso", "#b-cov"], { x: -100, autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 18.27);
 
       // ---- C1: partnership (18.45 - 20.75)
       wordAt("#c1-t", [18.5, 18.62, 19.1]);
