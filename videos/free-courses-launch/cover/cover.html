@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<style>
+  @font-face { font-family: "Montserrat"; src: url("../assets/fonts/montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: relative; width: 1080px; height: 1920px; background: #811a66; font-family: "Montserrat", sans-serif; color: #fff; overflow: hidden; }
+  #c::before { content: ""; position: absolute; inset: 0; background: url("../assets/img/bg-texture.jpg") 0 0 / 1080px 1920px; mix-blend-mode: overlay; opacity: 0.4; }
+  .t { position: absolute; font-weight: 800; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+  #kick { left: 96px; top: 330px; font-size: 52px; line-height: 64px; }
+  #kick span { color: #f4c9e6; }
+  #seven { left: 70px; top: 440px; font-size: 700px; letter-spacing: -0.04em; }
+  #free { left: 560px; top: 610px; font-size: 176px; }
+  #courses { left: 566px; top: 800px; font-size: 92px; color: #f4c9e6; }
+  #list { left: 96px; top: 1080px; width: 888px; white-space: normal; font-size: 34px; line-height: 50px; color: #f4c9e6; font-weight: 700; }
+  #badge { position: absolute; left: 96px; top: 1312px; height: 116px; padding: 0 44px 0 26px; border-radius: 58px; background: #f7941d; display: flex; align-items: center; gap: 18px; }
+  #badge svg { width: 68px; height: 68px; }
+  #badge b { font-weight: 800; font-size: 50px; color: #3a0b2e; text-transform: uppercase; letter-spacing: 0.01em; }
+  #logos { position: absolute; left: 96px; top: 1452px; width: 888px; height: 170px; border-radius: 28px; background: #fff; display: flex; align-items: center; justify-content: space-evenly; padding: 0 16px; }
+  #logos img { display: block; }
+  #site { left: 96px; top: 1690px; font-size: 54px; text-transform: none; }
+</style></head>
+<body><div id="c">
+  <div id="kick" class="t">Now live on the<br><span>Digital Youth Hub</span></div>
+  <div id="seven" class="t">7</div>
+  <div id="free" class="t">Free</div>
+  <div id="courses" class="t">courses</div>
+  <div id="list" class="t">Green business · Life skills · Active citizenship · Job attainment · Entrepreneurship · Inclusive education · Climate change &amp; DRR</div>
+  <div id="badge"><svg viewBox="0 0 64 64" fill="none" stroke="#3a0b2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="26" r="16"/><path d="M24 26l6 6 10-11"/><path d="M22 39l-6 18 10-4 6 8"/><path d="M42 39l6 18-10-4-6 8"/></svg><b>Certificate included</b></div>
+  <div id="logos">
+    <img src="../assets/img/logo-vso.png" style="height:58px">
+    <img src="../assets/img/logo-pmyp.png" style="height:118px">
+    <img src="../assets/img/logo-bargad.png" style="height:78px">
+    <img src="../assets/img/logo-ukid.png" style="height:48px">
+  </div>
+  <div id="site" class="t">pmyp.gov.pk</div>
+</div></body></html>
