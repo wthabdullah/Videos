@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "f9df810d-c8fb-4dab-ba8c-6552d1ac2240",
-  "currentRevision": "56ca129e-a153-4ef5-baec-e2f2b6231f19",
+  "currentRevision": "ffd3c9b4-f720-49e2-86e0-0e5f701494f4",
   "pendingChanges": false,
   "files": {
     "assets/fonts/montserrat-latin.woff2": {
@@ -49,8 +49,8 @@
       "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "1c903b9560b421a3f839d1836ae4fc6f2b732d81ec4e8b69e82113c8dc5af24f",
-      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/1c/1c903b9560b421a3f839d1836ae4fc6f2b732d81ec4e8b69e82113c8dc5af24f"
+      "hash": "726db313c335bd65e1080a33f6f9073a66c546451f955f2f3f0612b7677ec8f0",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/72/726db313c335bd65e1080a33f6f9073a66c546451f955f2f3f0612b7677ec8f0"
     },
     "meta.json": {
       "hash": "9de0c28d67e4afc9481edf5733a975e33d6f650c138eadead816ba6c1b48443b",
@@ -89,16 +89,16 @@
       "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/c9/c94274d80bc1f3b2871ad8f37bfc1a04edfc84260ea1ad8eb106a673c0341234"
     },
     "assets/video/original-nostrip.mp4": {
-      "hash": "6c4ff70f485be21c03461b5a08c2122177f75a15d28bdf4bd2fb29d56304e34e",
-      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/6c/6c4ff70f485be21c03461b5a08c2122177f75a15d28bdf4bd2fb29d56304e34e"
+      "hash": "a632886710db30b2c2086f9fdcb8d516bd9a568c9caeae19276caba37999154b",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/a6/a632886710db30b2c2086f9fdcb8d516bd9a568c9caeae19276caba37999154b"
     },
     "build.sh": {
       "hash": "a8ffb7a56ffcf0b48670e82fa2ca4597b0f474b18a7faab8693faf0efa309fc5",
       "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/a8/a8ffb7a56ffcf0b48670e82fa2ca4597b0f474b18a7faab8693faf0efa309fc5"
     },
     "tools/remove_strip.py": {
-      "hash": "26600094ee679bd13ef6f49fbc7e06f21ece29ef80ec34b297db89513e5d7829",
-      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/26/26600094ee679bd13ef6f49fbc7e06f21ece29ef80ec34b297db89513e5d7829"
+      "hash": "8f965d6e42c80e4ee4f2296a0e9d772390716bc19f14860e661574131733422e",
+      "content": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/8f/8f965d6e42c80e4ee4f2296a0e9d772390716bc19f14860e661574131733422e"
     }
   },
   "revisions": {
@@ -351,6 +351,40 @@
         "index.html": {
           "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/8a/8a525d3222bce124dddded6d02e0380e11af5fca5a65c65bb2753bf37f35462d",
           "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/1c/1c903b9560b421a3f839d1836ae4fc6f2b732d81ec4e8b69e82113c8dc5af24f"
+        }
+      }
+    },
+    "a0697ddc-7dc1-4943-843c-e17cdfa93f2b": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796987565031,
+      "endedAt": 1796987565034,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/1c/1c903b9560b421a3f839d1836ae4fc6f2b732d81ec4e8b69e82113c8dc5af24f",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/72/726db313c335bd65e1080a33f6f9073a66c546451f955f2f3f0612b7677ec8f0"
+        },
+        "tools/remove_strip.py": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/26/26600094ee679bd13ef6f49fbc7e06f21ece29ef80ec34b297db89513e5d7829",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/8f/8f965d6e42c80e4ee4f2296a0e9d772390716bc19f14860e661574131733422e"
+        }
+      }
+    },
+    "ffd3c9b4-f720-49e2-86e0-0e5f701494f4": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796987604001,
+      "endedAt": 1796987604007,
+      "files": {
+        "assets/video/original-nostrip.mp4": {
+          "before": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/6c/6c4ff70f485be21c03461b5a08c2122177f75a15d28bdf4bd2fb29d56304e34e",
+          "after": "/root/.cache/hyperframes/history/f9df810d-c8fb-4dab-ba8c-6552d1ac2240/blobs/a6/a632886710db30b2c2086f9fdcb8d516bd9a568c9caeae19276caba37999154b"
         }
       }
     }
@@ -659,6 +693,44 @@
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
+      ],
+      "a0697ddc-7dc1-4943-843c-e17cdfa93f2b": [
+        {
+          "id": "27cd3ff3-a1f6-478f-8e66-308c00639ec2",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796987577172,
+          "contentHash": "59b8bf43591a857d1180ddd069934022c7694cf768a84162b35a7c3a53f8d9ff",
+          "revision": "a0697ddc-7dc1-4943-843c-e17cdfa93f2b",
+          "inputFingerprint": "b725d605f48a722d9e84e284585b9583b7f741b702763d052a0fbce6ae7e7a88",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "2901e418-daa7-4ccb-b5a1-828ba33986eb"
+        }
       ]
     },
     "unversioned": [
@@ -706,15 +778,15 @@
   },
   "renders": {
     "latest": {
-      "id": "c5a3c45b-48de-4f5b-81ba-c462a5865b1e",
-      "completedAt": 1796984449556,
+      "id": "2901e418-daa7-4ccb-b5a1-828ba33986eb",
+      "completedAt": 1796987829913,
       "output": "/home/user/Videos/videos/free-courses-launch/renders/visual.mp4",
       "status": "completed",
-      "revision": "56ca129e-a153-4ef5-baec-e2f2b6231f19"
+      "revision": "ffd3c9b4-f720-49e2-86e0-0e5f701494f4"
     },
     "retainedRevisions": [
-      "56ca129e-a153-4ef5-baec-e2f2b6231f19",
-      "53f3c9b3-5d53-4fbd-9415-bce573052247"
+      "ffd3c9b4-f720-49e2-86e0-0e5f701494f4",
+      "56ca129e-a153-4ef5-baec-e2f2b6231f19"
     ]
   },
   "pendingArtifactCleanup": []
