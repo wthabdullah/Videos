@@ -1,0 +1,29 @@
+/* Green Business Course reel: shared brand layer. Palette and type from the motion brief. */
+@font-face { font-family: "Archivo Black"; src: url("fonts/archivo-black.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Archivo GBC"; src: url("fonts/archivo-var.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("fonts/nastaliq-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Space Mono"; src: url("fonts/space-mono-700.woff2") format("woff2"); font-weight: 700; }
+
+:root {
+  --m: #A7248D;   /* VSO Magenta */
+  --o: #EE842A;   /* VSO Orange: loud word, FREE, CTA only */
+  --p: #5D164D;   /* Deep Plum */
+  --c: #F6F1E9;   /* Cream */
+  --w: #FFFFFF;
+  --skin: #8A5A3C; /* only colour outside the brief palette: the character's skin. Flagged for approval. */
+}
+
+.hero { font-family: "Archivo Black", sans-serif; text-transform: uppercase; line-height: 0.92; }
+.capw { font-family: "Archivo GBC", sans-serif; font-weight: 800; font-stretch: 125%; text-transform: uppercase; line-height: 1.02; }
+.ur { font-family: "Noto Nastaliq Urdu", serif; font-weight: 700; line-height: 1.8; letter-spacing: 0; }
+.mono { font-family: "Space Mono", monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
+
+/* Caption groups: one visible at a time; each line sits on a slab that wipes in first. */
+.cap { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; opacity: 0; }
+.cap .line { position: relative; display: block; padding: 6px 30px 12px; }
+.cap .slab { position: absolute; inset: 0; background: var(--p); transform-origin: 0% 50%; }
+.cap .tx { position: relative; display: block; color: var(--c); white-space: nowrap; }
+.cap .wd { display: inline-block; }
+.cap .hot { display: inline-block; transform-origin: 50% 60%; }
+.cap.on-m .slab { background: var(--m); }
+.cap.bare .slab { display: none; }

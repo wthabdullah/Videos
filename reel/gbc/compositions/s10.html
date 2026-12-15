@@ -1,0 +1,30 @@
+<template>
+  <link rel="stylesheet" href="assets/brand.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920" data-duration="1.05">
+
+    <div style="position:absolute;inset:0;background:var(--p)"></div>
+    <div id="s10-a" class="capw" style="position:absolute;left:0;right:0;top:520px;text-align:center;font-size:110px;color:var(--c)">AND THE</div>
+    <div id="s10-b" class="hero" style="position:absolute;left:0;right:0;top:680px;text-align:center;font-size:270px;color:var(--o)">BEST</div>
+    <div id="s10-c" class="hero" style="position:absolute;left:0;right:0;top:930px;text-align:center;font-size:270px;color:var(--c)">PART?</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const G = window.GBC;
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => document.querySelectorAll(s);
+      document.fonts.ready.then(function () {
+
+        tl.fromTo("#s10-a", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 4 * G.F, ease: "power4.out" }, 0.07);
+        G.slam(tl, "#s10-b", 0.17);
+        G.slam(tl, "#s10-c", 0.35);
+
+        window.__timelines["s10"] = tl;
+      });
+    })();
+  </script>
+</template>

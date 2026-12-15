@@ -1,0 +1,68 @@
+<template>
+  <link rel="stylesheet" href="assets/brand.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920" data-duration="5.12">
+
+    <div style="position:absolute;inset:0;background:var(--c)"></div>
+    <div id="s13-cert" style="position:absolute;left:170px;top:760px;width:740px;height:520px;background:#FFFFFF;border:6px dashed var(--p);border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center">
+      <div class="mono" style="font-size:42px;color:var(--p);line-height:1.4">CERTIFICATE<br/>IMAGE TO COME</div>
+    </div>
+    <div class="cap " id="s13-c1" style="top:300px">
+<div class="line" data-t="0.01"><span class="slab"></span><span class="tx capw" style="font-size:120px"><span class="wd" data-t="0.01">SO</span></span></div>
+<div class="line" data-t="0.59"><span class="slab"></span><span class="tx capw" style="font-size:120px"><span class="wd hot" data-t="0.59">SIGN</span> <span class="wd" data-t="0.93">UP</span></span></div>
+</div><div class="cap " id="s13-c2" style="top:300px">
+<div class="line" data-t="1.17"><span class="slab"></span><span class="tx capw" style="font-size:120px"><span class="wd" data-t="1.17">TO</span> <span class="wd" data-t="1.37">BECOME</span></span></div>
+<div class="line" data-t="1.55"><span class="slab"></span><span class="tx capw" style="font-size:120px"><span class="wd" data-t="1.55">A</span></span></div>
+</div><div class="cap " id="s13-c3" style="top:300px">
+<div class="line" data-t="1.71"><span class="slab"></span><span class="tx capw" style="font-size:106px"><span class="wd" data-t="1.71">CERTIFIED</span></span></div>
+<div class="line" data-t="2.03"><span class="slab"></span><span class="tx capw" style="font-size:120px"><span class="wd hot" data-t="2.03">GREEN</span></span></div>
+</div><div class="cap " id="s13-c4" style="top:300px">
+<div class="line" data-t="2.35"><span class="slab"></span><span class="tx capw" style="font-size:84px"><span class="wd" data-t="2.35">ENTREPRENEUR</span></span></div>
+<div class="line" data-t="2.67"><span class="slab"></span><span class="tx capw" style="font-size:120px"><span class="wd hot" data-t="2.67">TODAY</span></span></div>
+</div>
+    <div id="s13-end" style="position:absolute;inset:0;background:var(--p);clip-path:inset(100% 0 0 0)">
+      <div id="s13-cta1" class="hero" style="position:absolute;left:0;right:0;top:330px;text-align:center;font-size:190px;color:var(--o)">SIGN UP</div>
+      <div id="s13-cta2" class="hero" style="position:absolute;left:0;right:0;top:520px;text-align:center;font-size:190px;color:var(--o)">TODAY</div>
+      <div id="s13-url" style="position:absolute;left:150px;right:150px;top:800px;padding:16px 0;text-align:center;border:4px dashed var(--c);border-radius:14px">
+        <div class="mono" style="font-size:52px;color:var(--c);letter-spacing:0.02em;text-transform:none">pmyp.gov.pk/VSO</div>
+        <div class="mono" style="font-size:40px;color:var(--c);opacity:.75;margin-top:4px">URL TO CONFIRM</div>
+      </div>
+      
+      <div id="s13-logos" style="position:absolute;left:110px;top:1010px;width:860px;height:440px;background:#FFFFFF;border-radius:28px">
+        <img src="assets/logos/vso-standard.png" style="position:absolute;left:10px;top:0px;width:440px;height:220px;object-fit:contain" />
+        <img src="assets/logos/pmyp.png" style="position:absolute;left:500px;top:18px;width:320px;height:200px;object-fit:contain" />
+        <div style="position:absolute;left:40px;right:40px;top:226px;height:4px;background:#F6F1E9"></div>
+        <img src="assets/logos/ukid.png" style="position:absolute;left:24px;top:246px;width:470px;height:170px;object-fit:contain" />
+        <img src="assets/logos/bargad.png" style="position:absolute;left:560px;top:252px;width:260px;height:160px;object-fit:contain" />
+      </div>
+    </div>
+    <div id="s13-loopL" style="position:absolute;left:0;top:0;width:540px;height:1920px;background:var(--m)"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const G = window.GBC;
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => document.querySelectorAll(s);
+      document.fonts.ready.then(function () {
+
+        tl.fromTo("#s13-cert", { y: 900, rotation: 8 }, { y: 0, rotation: -3, duration: 12 * G.F, ease: "expo.out" }, 1.71);
+        G.cap(tl, $("#s13-c1"), 0.01, 1.17);
+        G.cap(tl, $("#s13-c2"), 1.17, 1.71);
+        G.cap(tl, $("#s13-c3"), 1.71, 2.35);
+        G.cap(tl, $("#s13-c4"), 2.35, 3.40);
+        tl.fromTo("#s13-end", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 9 * G.F, ease: "power3.out" }, 3.38);
+        G.slam(tl, "#s13-cta1", 3.50);
+        G.slam(tl, "#s13-cta2", 3.62);
+        tl.fromTo("#s13-url", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 6 * G.F, ease: "power4.out" }, 3.80);
+        tl.fromTo("#s13-logos", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 8 * G.F, ease: "expo.out" }, 3.90);
+        tl.fromTo("#s13-loopL", { x: -540 }, { x: 0, duration: 8 * G.F, ease: "power3.in" }, 4.84);
+
+        window.__timelines["s13"] = tl;
+      });
+    })();
+  </script>
+</template>

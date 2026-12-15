@@ -1,0 +1,4 @@
+.agents/
+.claude/
+gbc/.hyperframes/
+node_modules/
