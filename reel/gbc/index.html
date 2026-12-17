@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <link rel="stylesheet" href="assets/type.css" />
-    <script>window.REEL_OFFSET = 1.71; /* background test: root 0 s is reel 1.71 s */</script>
+    <script>window.REEL_OFFSET = 0;</script>
     <script src="assets/data/vo-env.js"></script>
     <script src="assets/data/beats.js"></script>
     <script src="assets/motion.js"></script>
@@ -17,22 +17,43 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="4.30" data-width="1080" data-height="1920">
-      <div id="bg" data-composition-id="bg" data-composition-src="compositions/bg.html" data-start="0" data-duration="4.30"
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.00" data-width="1080" data-height="1920">
+      <div id="bg" data-composition-id="bg" data-composition-src="compositions/bg.html" data-start="0" data-duration="37.00"
            data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
-      <div id="t-type" data-composition-id="t-type" data-composition-src="compositions/t-type.html" data-start="0" data-duration="4.30"
-           data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="hook" class="plane" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.00" data-duration="3.95" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="brand" class="plane" data-composition-id="brand" data-composition-src="compositions/brand.html" data-start="3.95" data-duration="3.60" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+      <div id="stamps" class="plane" data-composition-id="stamps" data-composition-src="compositions/stamps.html" data-start="7.55" data-duration="3.95" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:12;mix-blend-mode:multiply"></div>
+      <div id="problem" class="plane" data-composition-id="problem" data-composition-src="compositions/problem.html" data-start="11.40" data-duration="3.80" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:13;mix-blend-mode:multiply"></div>
+      <div id="solution" class="plane" data-composition-id="solution" data-composition-src="compositions/solution.html" data-start="15.20" data-duration="1.95" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:14;mix-blend-mode:multiply"></div>
+      <div id="business" class="plane" data-composition-id="business" data-composition-src="compositions/business.html" data-start="17.15" data-duration="2.85" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:15;mix-blend-mode:multiply"></div>
+      <div id="practical" class="plane" data-composition-id="practical" data-composition-src="compositions/practical.html" data-start="19.95" data-duration="3.45" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:16;mix-blend-mode:multiply"></div>
+      <div id="roadmap" class="plane" data-composition-id="roadmap" data-composition-src="compositions/roadmap.html" data-start="23.40" data-duration="3.90" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:17;mix-blend-mode:multiply"></div>
+      <div id="best" class="plane" data-composition-id="best" data-composition-src="compositions/best.html" data-start="27.55" data-duration="1.10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:18"></div>
+      <div id="hub" class="plane" data-composition-id="hub" data-composition-src="compositions/hub.html" data-start="28.65" data-duration="2.40" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:19"></div>
+      <div id="free" class="plane" data-composition-id="free" data-composition-src="compositions/free.html" data-start="30.60" data-duration="1.30" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:20"></div>
+      <div id="end" class="plane" data-composition-id="end" data-composition-src="compositions/end.html" data-start="31.89" data-duration="5.11" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:21"></div>
       <div id="grain" data-layout-ignore></div>
-      <audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-media-start="2.06" data-duration="3.00" data-track-index="5" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-media-start="0" data-duration="37.00" data-track-index="5" data-volume="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       window.__timelines["main"] = tl;
-      // Grain changes on twos: a seeded offset per pair of frames.
+      const M = window.MOTION, KNOCK = 31.41;
+      const planes = Array.from(document.querySelectorAll(".plane"));
+      const bgHost = document.getElementById("bg");
       window.addEventListener("hf-seek", (e) => {
-        const f = Math.round(e.detail.time * 30), k = Math.floor(f / 2);
-        const x = Math.floor(window.MOTION.hash(k * 2 + 1) * 512), y = Math.floor(window.MOTION.hash(k * 2 + 2) * 512);
-        document.getElementById("grain").style.backgroundPosition = `${x}px ${y}px`;
+        const t = e.detail.time;
+        // Grain changes on twos: a seeded offset per pair of frames.
+        const f = Math.round(t * 30), k = Math.floor(f / 2);
+        document.getElementById("grain").style.backgroundPosition =
+          `${Math.floor(M.hash(k * 2 + 1) * 512)}px ${Math.floor(M.hash(k * 2 + 2) * 512)}px`;
+        // Everything printed sits on the sheet: it follows the camera drift at 0.3x.
+        const cx = 1.6 * Math.sin(2 * Math.PI * 0.4 * t), cy = 1.2 * Math.sin(2 * Math.PI * 0.7 * t + 1.3);
+        // FREE lands with a 4 px knock: down 4, back over three frames.
+        const kf = f - Math.round(KNOCK * 30);
+        const knock = kf >= 0 && kf < 4 ? [4, 3, 1.5, 0][kf] : 0;
+        planes.forEach((p) => { p.style.transform = `translate(${(-0.3 * cx).toFixed(3)}px, ${(-0.3 * cy + knock).toFixed(3)}px)`; });
+        bgHost.style.transform = knock ? `translate(0px, ${knock}px)` : "";
       });
     </script>
   </body>

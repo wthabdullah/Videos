@@ -1,0 +1,98 @@
+<template>
+  <link rel="stylesheet" href="assets/type.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .cap { position: absolute; left: 96px; font-family: "Archivo GBC", sans-serif; font-weight: 700; font-stretch: 100%;
+      letter-spacing: -0.01em; line-height: 1.0; white-space: nowrap; opacity: 0; }
+    #root .urp { position: absolute; font-family: "Noto Nastaliq Urdu", serif; font-weight: 700; white-space: nowrap; opacity: 0; }
+    #root .pressed { opacity: 0; }
+    #root .print { position: absolute; opacity: 0; }
+    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; box-shadow: 0 2px 0 rgba(40,10,30,.18); opacity: 0; }
+    #root .photo video, #root .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  </style>
+  <div id="root" data-composition-id="solution" data-width="1080" data-height="1920" data-duration="1.95">
+
+    <div class="cap" id="s1" style="top:392px;left:96px;font-size:80px;color:#5D164D;">Find a</div>
+    <div id="w-solution" class="pressed"></div>
+    <svg id="table" class="print" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0">
+      <g transform="translate(600 640)">
+  <g class="person">
+    
+    <!-- kameez -->
+    <path d="M104 214 Q160 196 216 214 L236 560 Q160 584 84 560 Z" fill="#A7248D" stroke="#5D164D" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M160 222 L160 300" stroke="#5D164D" stroke-width="5" stroke-linecap="round"/>
+    <!-- back arm -->
+    <path d="M110 226 Q78 330 92 430" fill="none" stroke="#5D164D" stroke-width="40" stroke-linecap="round"/>
+    <path d="M110 226 Q78 330 92 430" fill="none" stroke="#A7248D" stroke-width="28" stroke-linecap="round"/>
+    <circle cx="93" cy="446" r="17" fill="#8A5A3C" stroke="#5D164D" stroke-width="6"/>
+    <!-- dupatta over the shoulders -->
+    <path d="M100 216 Q160 262 220 216 L232 250 Q160 300 90 252 Z" fill="#5D164D" stroke="#5D164D" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M220 218 Q246 330 230 470 L210 466 Q222 340 206 236 Z" fill="#5D164D"/>
+    <!-- neck and head -->
+    <g id="so-head">
+      <rect x="146" y="168" width="28" height="44" rx="10" fill="#8A5A3C" stroke="#5D164D" stroke-width="6"/>
+      <path d="M112 112 Q112 52 162 52 Q212 52 210 116 Q208 170 162 182 Q114 172 112 112 Z" fill="#8A5A3C" stroke="#5D164D" stroke-width="6"/>
+      <path d="M108 118 Q100 40 164 38 Q224 40 214 118 Q204 76 168 70 Q130 72 108 118 Z" fill="#5D164D" stroke="#5D164D" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M108 118 Q96 170 120 200 Q110 160 118 120 Z" fill="#5D164D"/>
+      <path d="M140 112 Q148 106 156 112 M174 112 Q182 106 190 112" fill="none" stroke="#5D164D" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="148" cy="126" r="5" fill="#5D164D"/><circle cx="182" cy="126" r="5" fill="#5D164D"/>
+      <path d="M166 130 Q170 144 164 148" fill="none" stroke="#5D164D" stroke-width="4" stroke-linecap="round"/>
+      <path d="M152 158 Q166 166 180 158" fill="none" stroke="#5D164D" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <!-- front arm, animatable from the shoulder -->
+    <g id="so-arm" style="transform-origin: 212px 228px">
+      <path d="M212 228 Q246 320 236 420" fill="none" stroke="#5D164D" stroke-width="40" stroke-linecap="round"/>
+      <path d="M212 228 Q246 320 236 420" fill="none" stroke="#A7248D" stroke-width="28" stroke-linecap="round"/>
+      <circle cx="236" cy="438" r="17" fill="#8A5A3C" stroke="#5D164D" stroke-width="6"/>
+    </g>
+  </g></g>
+      <rect x="-20" y="1160" width="1120" height="70" fill="#A7248D" stroke="#5D164D" stroke-width="6"/>
+      <rect x="-20" y="1230" width="1120" height="700" fill="#5D164D"/>
+    </svg>
+    <div id="sheet" class="print" style="left:150px;top:960px;width:380px;height:210px;perspective:1400px">
+      <div id="sheetTop" style="position:absolute;left:0;top:0;width:380px;height:105px;background:#EDE6D8;outline:5px solid #5D164D;transform-origin:50% 100%">
+        <svg width="380" height="105"><rect x="39" y="18" width="139" height="9" rx="2" fill="#5D164D" opacity="0.22"/><rect x="55" y="40" width="123" height="9" rx="2" fill="#5D164D" opacity="0.22"/><rect x="72" y="62" width="106" height="9" rx="2" fill="#5D164D" opacity="0.22"/><rect x="262" y="18" width="98" height="9" rx="2" fill="#5D164D" opacity="0.22"/><rect x="216" y="40" width="144" height="9" rx="2" fill="#5D164D" opacity="0.22"/><rect x="232" y="62" width="128" height="9" rx="2" fill="#5D164D" opacity="0.22"/></svg></div>
+      <div style="position:absolute;left:0;top:105px;width:380px;height:105px;background:#EDE6D8;outline:5px solid #5D164D">
+        <svg width="380" height="105"><rect x="25" y="12" width="153" height="9" rx="2" fill="#5D164D" opacity="0.22"/><rect x="42" y="34" width="136" height="9" rx="2" fill="#5D164D" opacity="0.22"/><rect x="58" y="56" width="120" height="9" rx="2" fill="#5D164D" opacity="0.22"/><rect x="248" y="12" width="112" height="9" rx="2" fill="#5D164D" opacity="0.22"/><rect x="202" y="34" width="158" height="9" rx="2" fill="#5D164D" opacity="0.22"/><rect x="218" y="56" width="142" height="9" rx="2" fill="#5D164D" opacity="0.22"/></svg></div>
+    </div>
+    <svg id="bagS" width="1080" height="1920" style="position:absolute;left:0;top:0;opacity:0"><g><svg x="230" y="880" width="230" height="276" viewBox="0 0 300 360" overflow="visible">
+      <path d="M30 70 L270 70 L284 350 L16 350 Z" fill="#EDE6D8" stroke="#5D164D" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M30 70 L60 30 L240 30 L270 70" fill="#EDE6D8" stroke="#5D164D" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M30 70 Q150 92 270 70" fill="none" stroke="#5D164D" stroke-width="5"/>
+      <rect x="40" y="120" width="150" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="47" y="142" width="203" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="54" y="164" width="196" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="61" y="186" width="189" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="68" y="208" width="182" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="45" y="230" width="175" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="52" y="252" width="168" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="59" y="274" width="161" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="66" y="296" width="154" height="8" rx="2" fill="#5D164D" opacity=".22"/>
+      <rect x="44" y="96" width="120" height="16" rx="3" fill="#5D164D" opacity=".5"/>
+      <path d="M16 350 L50 320 L250 320 L284 350" fill="none" stroke="#5D164D" stroke-width="4" opacity=".5"/>
+    </svg></g></svg>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const M = window.MOTION, B = window.BEATS, S = 15.200;
+      const L = (t) => Math.max(0, t - S);           // reel time -> scene time
+      const $ = (s) => document.querySelector("#solution " + s) || document.querySelector(s);
+      const byId = (id) => B.presses.find((p) => p.id === id);
+      function pressWord(id, el) {
+        const p = byId(id); if (!p) return;
+        M.placePress(el, p); M.press(tl, el, L(p.t)); M.leave(tl, el, L(p.until));
+      }
+      function build() {
+
+        M.printDown(tl, $("#table"), L(15.22), 12);
+        M.printDown(tl, $("#sheet"), L(15.30), 10);
+        M.print(tl, $("#s1"), L(15.82));
+        pressWord("solution", $("#w-solution"));
+        tl.fromTo($("#sheetTop"), { rotationX: 0 }, { rotationX: -175, duration: 7 * M.F, ease: M.move }, L(16.01));
+        tl.set($("#sheet"), { opacity: 0 }, L(16.01) + 8 * M.F);
+        tl.set($("#bagS"), { opacity: 1 }, L(16.01) + 8 * M.F);
+        tl.fromTo($("#bagS"), { scale: 1.04, transformOrigin: "345px 1150px" }, { scale: 1, duration: 3 * M.F, ease: M.entrance }, L(16.01) + 8 * M.F);
+        tl.fromTo($("#so-head"), { rotation: 0, svgOrigin: "160 180" }, { rotation: -8, svgOrigin: "160 180", duration: 8 * M.F, ease: M.entrance }, L(15.40));
+        M.leave(tl, ["#s1", "#table", "#bagS"].map($), L(17.08));
+
+      }
+      window.__timelines["solution"] = tl;
+      document.fonts.ready.then(function () { return M.fontsFor(B.presses); }).then(build);
+    })();
+  </script>
+</template>

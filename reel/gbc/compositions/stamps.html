@@ -1,0 +1,59 @@
+<template>
+  <link rel="stylesheet" href="assets/type.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .cap { position: absolute; left: 96px; font-family: "Archivo GBC", sans-serif; font-weight: 700; font-stretch: 100%;
+      letter-spacing: -0.01em; line-height: 1.0; white-space: nowrap; opacity: 0; }
+    #root .urp { position: absolute; font-family: "Noto Nastaliq Urdu", serif; font-weight: 700; white-space: nowrap; opacity: 0; }
+    #root .pressed { opacity: 0; }
+    #root .print { position: absolute; opacity: 0; }
+    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; box-shadow: 0 2px 0 rgba(40,10,30,.18); opacity: 0; }
+    #root .photo video, #root .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  </style>
+  <div id="root" data-composition-id="stamps" data-width="1080" data-height="1920" data-duration="3.95">
+
+    <svg width="0" height="0" style="position:absolute"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+    <svg id="st1" class="print" style="left:544px;top:300px;overflow:visible" width="400" height="220" viewBox="0 0 400 220"><rect x="5" y="5" width="390" height="210" rx="22" fill="none" stroke="#A7248D" stroke-width="10" filter="url(#rough)"/><rect x="22" y="22" width="356" height="176" rx="12" fill="none" stroke="#A7248D" stroke-width="3" filter="url(#rough)"/></svg><svg id="st2" class="print" style="left:320px;top:620px;overflow:visible" width="400" height="220" viewBox="0 0 400 220"><rect x="5" y="5" width="390" height="210" rx="22" fill="none" stroke="#A7248D" stroke-width="10" filter="url(#rough)"/><rect x="22" y="22" width="356" height="176" rx="12" fill="none" stroke="#A7248D" stroke-width="3" filter="url(#rough)"/></svg><svg id="st3" class="print" style="left:96px;top:940px;overflow:visible" width="400" height="220" viewBox="0 0 400 220"><rect x="5" y="5" width="390" height="210" rx="22" fill="none" stroke="#A7248D" stroke-width="10" filter="url(#rough)"/><rect x="22" y="22" width="356" height="176" rx="12" fill="none" stroke="#A7248D" stroke-width="3" filter="url(#rough)"/></svg>
+    <div id="w-masla" class="pressed" lang="ur" dir="rtl" style="filter:url(#rough)"></div>
+    <div id="w-hal" class="pressed" lang="ur" dir="rtl" style="filter:url(#rough)"></div>
+    <div id="w-bizness" class="pressed" lang="ur" dir="rtl" style="filter:url(#rough)"></div>
+    <div class="cap" id="l1" style="top:538px;left:544px;font-size:52px;color:#5D164D;">a problem</div>
+    <div class="cap" id="l2" style="top:858px;left:320px;font-size:52px;color:#5D164D;">its solution</div>
+    <div class="cap" id="l3" style="top:1178px;left:96px;font-size:52px;color:#5D164D;">a whole business</div>
+    <svg id="ln1" class="print" width="1080" height="1920" style="left:0;top:0">
+      <path d="M540 430 Q430 440 470 612" fill="none" stroke="#5D164D" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round"/></svg>
+    <svg id="ln2" class="print" width="1080" height="1920" style="left:0;top:0">
+      <path d="M316 750 Q206 760 246 932" fill="none" stroke="#5D164D" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round"/></svg>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const M = window.MOTION, B = window.BEATS, S = 7.550;
+      const L = (t) => Math.max(0, t - S);           // reel time -> scene time
+      const $ = (s) => document.querySelector("#stamps " + s) || document.querySelector(s);
+      const byId = (id) => B.presses.find((p) => p.id === id);
+      function pressWord(id, el) {
+        const p = byId(id); if (!p) return;
+        M.placePress(el, p); M.press(tl, el, L(p.t)); M.leave(tl, el, L(p.until));
+      }
+      function build() {
+
+        const st = [["#st1", "masla", "#l1"], ["#st2", "hal", "#l2"], ["#st3", "bizness", "#l3"]];
+        st.forEach(([box, id, lab]) => {
+          const p = byId(id);
+          M.press(tl, $(box), L(p.t)); pressWord(id, $("#w-" + id)); M.print(tl, $(lab), L(p.t) + 4 * M.F, false, 10);
+        });
+        M.print(tl, $("#ln1"), L(8.64), false, 10);
+        M.print(tl, $("#ln2"), L(9.71), false, 10);
+        M.leave(tl, ["#st1", "#st2", "#st3", "#l1", "#l2", "#l3", "#ln1", "#ln2"].map($), L(11.42));
+
+      }
+      window.__timelines["stamps"] = tl;
+      document.fonts.ready.then(function () { return M.fontsFor(B.presses); }).then(build);
+    })();
+  </script>
+</template>

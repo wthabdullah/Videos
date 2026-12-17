@@ -29,20 +29,32 @@
       const FS = `#version 300 es
       precision highp float;
       in vec2 vp; out vec4 o;
-      uniform sampler2D u_col, u_hgt, u_atlas;   // u_hgt now holds the baked slope (R, G)
+      uniform sampler2D u_col, u_hgt, u_atlas;   // current sheet: colour, baked slope (R, G)
+      uniform sampler2D u_col2, u_hgt2;           // incoming sheet during a Pull
       uniform vec2 u_cam; uniform float u_amp;
+      uniform vec3 u_pull;                         // x: edge position in px (left to right), y: active, z: shadow softness px
       uniform vec4 u_pressAtlas[4]; uniform vec4 u_pressRect[4]; uniform vec4 u_pressParam[4];
       const vec2 RES = vec2(${W}.0, ${H}.0), PLATE = vec2(${PW}.0, ${PH}.0);
       vec2 puv(vec2 p) { return (p + (PLATE - RES) * 0.5 + u_cam) / PLATE; }
       void main() {
         vec2 p = vp;
         vec2 uvp = puv(p);
-        vec2 tilt = (texture(u_hgt, uvp).rg - 0.5) * 4.0;          // baked paper slope
+        // A Pull: the incoming sheet covers everything left of a deckle edge travelling left to right.
+        bool incoming = false; float shadow = 0.0;
+        if (u_pull.y > 0.5) {
+          float deckle = (texture(u_hgt2, vec2(0.31, p.y / PLATE.y * 0.35)).r - 0.5) * 70.0
+                       + (texture(u_hgt2, vec2(0.67, p.y / PLATE.y * 2.1)).g - 0.5) * 18.0;
+          float edge = u_pull.x + deckle;
+          if (p.x < edge) incoming = true;
+          else shadow = exp(-(p.x - edge) / u_pull.z) * 0.38;
+        }
+        vec2 tilt = (incoming ? texture(u_hgt2, uvp).rg : texture(u_hgt, uvp).rg) - 0.5;
+        tilt *= 4.0;
         tilt *= 1.0 + 0.05 * u_amp;                                  // fibre relief lifts with the voice
         float halo = 0.0;
         for (int i = 0; i < 4; i++) {
           vec4 q = u_pressParam[i];
-          if (q.x <= 0.0) continue;
+          if (q.x <= 0.0 || incoming) continue;
           vec4 r = u_pressRect[i]; vec2 l = (p - r.xy) / r.zw;
           if (l.x < 0.0 || l.y < 0.0 || l.x > 1.0 || l.y > 1.0) continue;
           vec2 A = u_pressAtlas[i].xy, S = u_pressAtlas[i].zw, px = S / r.zw * 2.0;
@@ -55,9 +67,10 @@
         vec3 n = normalize(vec3(-tilt, 1.0));
         vec3 L = normalize(vec3(-0.62, -0.62, 0.48));
         float shade = dot(n, L) / L.z;
-        vec3 base = texture(u_col, uvp).rgb;
+        vec3 base = incoming ? texture(u_col2, uvp).rgb : texture(u_col, uvp).rgb;
         vec3 col = base * mix(1.0, shade, 0.55);
         col *= 1.0 - 0.22 * halo;
+        col *= 1.0 - shadow;
         vec2 uv = p / RES;
         col *= 1.035 - 0.11 * dot(uv, vec2(0.42, 0.58));
         col *= 1.0 + 0.045 * u_amp;
@@ -139,6 +152,19 @@
       function cam(t) { return [1.6 * Math.sin(2 * Math.PI * 0.4 * t), 1.2 * Math.sin(2 * Math.PI * 0.7 * t + 1.3)]; }
       window.GBC_cam = cam;
       function sheetAt(t) { let s = B.sheets[0].sheet; B.sheets.forEach((x) => { if (t >= x.t - 1e-6) s = x.sheet; }); return s; }
+      // Pulls: { t, frames, to }. Edge eases with the "move" curve; softness widens with speed (motion blur stand-in).
+      function pullAt(t) {
+        for (const pl of (B.pulls || [])) {
+          const d = pl.frames / 30;
+          if (t >= pl.t && t < pl.t + d) {
+            const k = (t - pl.t) / d, e = window.MOTION.move(k);
+            const prev = window.MOTION.move(Math.max(0, k - 1 / pl.frames));
+            const speed = (e - prev) * (W + 240);
+            return { to: pl.to, edge: -120 + e * (W + 240), soft: 18 + Math.min(40, Math.max(0, speed - 60) * 0.5) };
+          }
+        }
+        return null;
+      }
       function ampAt(t) { if (window.BG_FREEZE_AMP) return 0; const f = Math.round(t * ENV.fps); return ENV.rms[Math.max(0, Math.min(ENV.rms.length - 1, f))] || 0; }
       const F = 1 / 30;
       function pressState(p, t) {
@@ -153,11 +179,13 @@
       function draw(t) {
         const T = t + OFF;
         const sheet = sheetAt(T);
-        if (sheet !== curSheet) {
-          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[sheet + "c"]);
-          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[sheet + "h"]);
-          curSheet = sheet;
-        }
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[sheet + "c"]);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[sheet + "h"]);
+        const pl = pullAt(T);
+        const s2 = pl ? pl.to : sheet;
+        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tex[s2 + "c"]);
+        gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tex[s2 + "h"]);
+        gl.uniform3f(gl.getUniformLocation(prog, "u_pull"), pl ? pl.edge : 0, pl ? 1 : 0, pl ? pl.soft : 1);
         const c = cam(T);
         gl.uniform2f(gl.getUniformLocation(prog, "u_cam"), 0.3 * c[0], 0.3 * c[1]);
         gl.uniform1f(gl.getUniformLocation(prog, "u_amp"), ampAt(T));
@@ -199,6 +227,8 @@
         gl.uniform1i(gl.getUniformLocation(prog, "u_col"), 0);
         gl.uniform1i(gl.getUniformLocation(prog, "u_hgt"), 1);
         gl.uniform1i(gl.getUniformLocation(prog, "u_atlas"), 2);
+        gl.uniform1i(gl.getUniformLocation(prog, "u_col2"), 3);
+        gl.uniform1i(gl.getUniformLocation(prog, "u_hgt2"), 4);
         gl.viewport(0, 0, W, H);
         ready = true; curSheet = null;
         draw(pending); lastT = pending;

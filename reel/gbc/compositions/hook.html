@@ -1,0 +1,53 @@
+<template>
+  <link rel="stylesheet" href="assets/type.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .cap { position: absolute; left: 96px; font-family: "Archivo GBC", sans-serif; font-weight: 700; font-stretch: 100%;
+      letter-spacing: -0.01em; line-height: 1.0; white-space: nowrap; opacity: 0; }
+    #root .urp { position: absolute; font-family: "Noto Nastaliq Urdu", serif; font-weight: 700; white-space: nowrap; opacity: 0; }
+    #root .pressed { opacity: 0; }
+    #root .print { position: absolute; opacity: 0; }
+    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; box-shadow: 0 2px 0 rgba(40,10,30,.18); opacity: 0; }
+    #root .photo video, #root .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="3.95">
+
+    <svg id="hb" width="1080" height="1920" style="position:absolute;left:0;top:0">
+      <defs><mask id="mPaisa"><rect width="1080" height="1920" fill="#000"/>
+        <text x="984" y="760" text-anchor="start" direction="rtl" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="300" fill="#fff">پیسہ</text></mask></defs>
+      <text id="hbP" x="984" y="760" direction="rtl" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="300" fill="#F6F1E9" opacity="0">پیسہ</text>
+      <text id="hbQ" x="900" y="955" direction="rtl" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="250" fill="#EE842A" opacity="0">پلینیٹ</text>
+      <g id="hbX" mask="url(#mPaisa)" opacity="0" style="transform-origin:600px 850px">
+        <text x="900" y="955" direction="rtl" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="250" fill="#F2BA89">پلینیٹ</text></g>
+    </svg>
+    <div class="urp" id="kis" lang="ur" dir="rtl" style="right:96px;top:300px;font-size:92px;line-height:175px;color:#F6F1E9">کس نے کہا</div>
+    <div class="cap" id="pick" style="top:1150px;left:96px;font-size:76px;color:#F6F1E9;">You have to pick only</div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const M = window.MOTION, B = window.BEATS, S = 0.000;
+      const L = (t) => Math.max(0, t - S);           // reel time -> scene time
+      const $ = (s) => document.querySelector("#hook " + s) || document.querySelector(s);
+      const byId = (id) => B.presses.find((p) => p.id === id);
+      function pressWord(id, el) {
+        const p = byId(id); if (!p) return;
+        M.placePress(el, p); M.press(tl, el, L(p.t)); M.leave(tl, el, L(p.until));
+      }
+      function build() {
+
+        tl.fromTo($("#hbP"), { opacity: 0 }, { opacity: 1, duration: 2 * M.F }, L(0.17));
+        tl.fromTo($("#hbQ"), { opacity: 0 }, { opacity: 1, duration: 2 * M.F }, L(0.89));
+        M.print(tl, $("#kis"), L(1.71), true, 10);
+        M.print(tl, $("#pick"), L(2.31), false, 12);
+        M.press(tl, $("#hbX"), L(3.20));
+        M.leave(tl, [$("#hb"), $("#kis"), $("#pick")], L(3.92), 1);
+
+      }
+      window.__timelines["hook"] = tl;
+      document.fonts.ready.then(function () { return M.fontsFor(B.presses); }).then(build);
+    })();
+  </script>
+</template>

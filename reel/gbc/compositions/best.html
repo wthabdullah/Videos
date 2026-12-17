@@ -1,0 +1,42 @@
+<template>
+  <link rel="stylesheet" href="assets/type.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .cap { position: absolute; left: 96px; font-family: "Archivo GBC", sans-serif; font-weight: 700; font-stretch: 100%;
+      letter-spacing: -0.01em; line-height: 1.0; white-space: nowrap; opacity: 0; }
+    #root .urp { position: absolute; font-family: "Noto Nastaliq Urdu", serif; font-weight: 700; white-space: nowrap; opacity: 0; }
+    #root .pressed { opacity: 0; }
+    #root .print { position: absolute; opacity: 0; }
+    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; box-shadow: 0 2px 0 rgba(40,10,30,.18); opacity: 0; }
+    #root .photo video, #root .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  </style>
+  <div id="root" data-composition-id="best" data-width="1080" data-height="1920" data-duration="1.10">
+
+    <div class="cap" id="q1" style="top:640px;left:96px;font-size:120px;color:#F6F1E9;">And the</div>
+    <div class="cap" id="q2" style="top:770px;left:96px;font-size:150px;color:#F6F1E9;font-weight:800">best part?</div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const M = window.MOTION, B = window.BEATS, S = 27.550;
+      const L = (t) => Math.max(0, t - S);           // reel time -> scene time
+      const $ = (s) => document.querySelector("#best " + s) || document.querySelector(s);
+      const byId = (id) => B.presses.find((p) => p.id === id);
+      function pressWord(id, el) {
+        const p = byId(id); if (!p) return;
+        M.placePress(el, p); M.press(tl, el, L(p.t)); M.leave(tl, el, L(p.until));
+      }
+      function build() {
+
+        M.print(tl, $("#q1"), L(27.67), false, 8);
+        M.print(tl, $("#q2"), L(27.95), false, 10);
+        M.leave(tl, ["#q1", "#q2"].map($), L(28.55), 3);
+
+      }
+      window.__timelines["best"] = tl;
+      document.fonts.ready.then(function () { return M.fontsFor(B.presses); }).then(build);
+    })();
+  </script>
+</template>

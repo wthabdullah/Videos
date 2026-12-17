@@ -1,0 +1,62 @@
+<template>
+  <link rel="stylesheet" href="assets/type.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .cap { position: absolute; left: 96px; font-family: "Archivo GBC", sans-serif; font-weight: 700; font-stretch: 100%;
+      letter-spacing: -0.01em; line-height: 1.0; white-space: nowrap; opacity: 0; }
+    #root .urp { position: absolute; font-family: "Noto Nastaliq Urdu", serif; font-weight: 700; white-space: nowrap; opacity: 0; }
+    #root .pressed { opacity: 0; }
+    #root .print { position: absolute; opacity: 0; }
+    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; box-shadow: 0 2px 0 rgba(40,10,30,.18); opacity: 0; }
+    #root .photo video, #root .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  </style>
+  <div id="root" data-composition-id="roadmap" data-width="1080" data-height="1920" data-duration="3.90">
+
+    <svg width="0" height="0" style="position:absolute"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+    <div class="cap" id="r1" style="top:300px;left:96px;font-size:84px;color:#5D164D;">A roadmap</div>
+    <div class="cap" id="r2" style="top:392px;left:96px;font-size:60px;color:#5D164D;">to your own green business</div>
+    <svg id="bigbag" width="1080" height="1920" style="position:absolute;left:0;top:0;opacity:0">
+      <g><svg x="230" y="520" width="560" height="672" viewBox="0 0 300 360" overflow="visible">
+      <path d="M30 70 L270 70 L284 350 L16 350 Z" fill="#EDE6D8" stroke="#5D164D" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M30 70 L60 30 L240 30 L270 70" fill="#EDE6D8" stroke="#5D164D" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M30 70 Q150 92 270 70" fill="none" stroke="#5D164D" stroke-width="5"/>
+      <rect x="40" y="120" width="150" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="47" y="142" width="203" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="54" y="164" width="196" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="61" y="186" width="189" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="68" y="208" width="182" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="45" y="230" width="175" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="52" y="252" width="168" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="59" y="274" width="161" height="8" rx="2" fill="#5D164D" opacity=".22"/><rect x="66" y="296" width="154" height="8" rx="2" fill="#5D164D" opacity=".22"/>
+      <rect x="44" y="96" width="120" height="16" rx="3" fill="#5D164D" opacity=".5"/>
+      <path d="M16 350 L50 320 L250 320 L284 350" fill="none" stroke="#5D164D" stroke-width="4" opacity=".5"/>
+    </svg></g>
+      <path id="route" d="M640 790 C 620 860, 480 830, 465 925 S 600 1010, 620 1060" fill="none" stroke="#5D164D" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>
+      <g id="m1" style="opacity:0"><rect x="520" y="700" width="230" height="120" rx="14" fill="none" stroke="#A7248D" stroke-width="7" filter="url(#rough)"/><text x="635.0" y="779.2" text-anchor="middle" direction="rtl" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="58" fill="#A7248D" filter="url(#rough)">مسئلہ</text></g><g id="m2" style="opacity:0"><rect x="330" y="865" width="230" height="120" rx="14" fill="none" stroke="#A7248D" stroke-width="7" filter="url(#rough)"/><text x="445.0" y="944.2" text-anchor="middle" direction="rtl" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="58" fill="#A7248D" filter="url(#rough)">حل</text></g><g id="m3" style="opacity:0"><rect x="520" y="1030" width="230" height="120" rx="14" fill="none" stroke="#A7248D" stroke-width="7" filter="url(#rough)"/><text x="635.0" y="1109.2" text-anchor="middle" direction="rtl" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="58" fill="#A7248D" filter="url(#rough)">بزنس</text></g>
+    </svg>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const M = window.MOTION, B = window.BEATS, S = 23.400;
+      const L = (t) => Math.max(0, t - S);           // reel time -> scene time
+      const $ = (s) => document.querySelector("#roadmap " + s) || document.querySelector(s);
+      const byId = (id) => B.presses.find((p) => p.id === id);
+      function pressWord(id, el) {
+        const p = byId(id); if (!p) return;
+        M.placePress(el, p); M.press(tl, el, L(p.t)); M.leave(tl, el, L(p.until));
+      }
+      function build() {
+
+        tl.set($("#bigbag"), { opacity: 1 }, L(23.50)); M.printDown(tl, $("#bigbag"), L(23.50), 14);
+        tl.set($("#route"), { opacity: 0 }, 0);
+        [["#m1", 23.92], ["#m2", 24.66], ["#m3", 25.31]].forEach(([m, t]) => M.press(tl, $(m), L(t)));
+        tl.set($("#route"), { opacity: 1 }, L(24.66));
+        M.print(tl, $("#route"), L(24.66), false, 18);
+        M.print(tl, $("#r1"), L(24.31));
+        M.print(tl, $("#r2"), L(26.07));
+        M.leave(tl, ["#r1", "#r2", "#bigbag"].map($), L(27.22));
+
+      }
+      window.__timelines["roadmap"] = tl;
+      document.fonts.ready.then(function () { return M.fontsFor(B.presses); }).then(build);
+    })();
+  </script>
+</template>
