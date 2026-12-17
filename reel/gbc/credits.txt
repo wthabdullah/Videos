@@ -1,0 +1,18 @@
+Green Business Course reel: credits and licences
+
+TEXTURES
+- Paper 002, ambientCG (https://ambientcg.com/view?id=Paper002), CC0 1.0. Used as the base relief and mottling of both
+  paper sheets (assets/tex/*-colour.jpg, *-height*.png, *-slope.png). Fibres, flecks and tinting added by
+  tools/bake_paper.py (seeded, deterministic).
+- Grain tile (assets/tex/grain-512.png): generated in this project, seeded noise.
+
+FONTS (SIL Open Font License 1.1, via Fontsource npm packages; licence files in assets/fonts/)
+- Archivo (variable, width and weight axes)
+- Noto Nastaliq Urdu (Regular, Bold)
+- Space Mono Bold
+
+MUSIC
+- (to come)
+
+SOUND EFFECTS
+- (to come)

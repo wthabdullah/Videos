@@ -1,0 +1,10 @@
+/* v2 type: fonts bundled locally (OFL). */
+@font-face { font-family: "Archivo GBC"; src: url("fonts/archivo-var.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("fonts/nastaliq-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("fonts/nastaliq-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Space Mono"; src: url("fonts/space-mono-700.woff2") format("woff2"); font-weight: 700; }
+:root { --plum: #5D164D; --mag: #A7248D; --orange: #EE842A; --oat: #E8DFD0; --cream: #F6F1E9; --mix: #F2BA89; }
+.hero { font-family: "Archivo GBC", sans-serif; font-weight: 900; font-stretch: 75%; text-transform: uppercase; letter-spacing: -0.02em; white-space: nowrap; }
+.capline { font-family: "Archivo GBC", sans-serif; font-weight: 700; font-stretch: 100%; letter-spacing: -0.01em; line-height: 1.05; white-space: nowrap; }
+.ur { font-family: "Noto Nastaliq Urdu", serif; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+.url { font-family: "Space Mono", monospace; font-weight: 700; }

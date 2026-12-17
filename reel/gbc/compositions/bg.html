@@ -1,0 +1,211 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #5D164D; }
+    #bg-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #bg-fallback { position: absolute; left: -108px; top: -192px; width: 1296px; height: 2304px; display: none; }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920">
+    <canvas id="bg-canvas" width="1080" height="1920"></canvas>
+    <img id="bg-fallback" src="assets/tex/plum-colour.jpg" alt="" />
+  </div>
+  <script>
+    (function () {
+      /* The recycled-paper sheet. Every frame is a pure function of t: plates, the voice envelope and the
+         presses in beats.js. No state carries between frames, no clocks, no unseeded randomness. */
+      const W = 1080, H = 1920, PW = 1296, PH = 2304;
+      const B = window.BEATS, ENV = window.VO_ENV;
+      const OFF = window.REEL_OFFSET || 0;
+      const canvas = document.getElementById("bg-canvas");
+      const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false, premultipliedAlpha: false });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 0);
+      window.__timelines["bg"] = tl;
+
+      const VS = `#version 300 es
+      in vec2 a; out vec2 vp;
+      void main() { vp = (a * 0.5 + 0.5) * vec2(${W}.0, ${H}.0); vp.y = ${H}.0 - vp.y; gl_Position = vec4(a, 0.0, 1.0); }`;
+
+      const FS = `#version 300 es
+      precision highp float;
+      in vec2 vp; out vec4 o;
+      uniform sampler2D u_col, u_hgt, u_atlas;   // u_hgt now holds the baked slope (R, G)
+      uniform vec2 u_cam; uniform float u_amp;
+      uniform vec4 u_pressAtlas[4]; uniform vec4 u_pressRect[4]; uniform vec4 u_pressParam[4];
+      const vec2 RES = vec2(${W}.0, ${H}.0), PLATE = vec2(${PW}.0, ${PH}.0);
+      vec2 puv(vec2 p) { return (p + (PLATE - RES) * 0.5 + u_cam) / PLATE; }
+      void main() {
+        vec2 p = vp;
+        vec2 uvp = puv(p);
+        vec2 tilt = (texture(u_hgt, uvp).rg - 0.5) * 4.0;          // baked paper slope
+        tilt *= 1.0 + 0.05 * u_amp;                                  // fibre relief lifts with the voice
+        float halo = 0.0;
+        for (int i = 0; i < 4; i++) {
+          vec4 q = u_pressParam[i];
+          if (q.x <= 0.0) continue;
+          vec4 r = u_pressRect[i]; vec2 l = (p - r.xy) / r.zw;
+          if (l.x < 0.0 || l.y < 0.0 || l.x > 1.0 || l.y > 1.0) continue;
+          vec2 A = u_pressAtlas[i].xy, S = u_pressAtlas[i].zw, px = S / r.zw * 2.0;
+          vec2 c = texture(u_atlas, A + l * S).rg;
+          float mx = texture(u_atlas, A + l * S + vec2(px.x, 0.0)).r - texture(u_atlas, A + l * S - vec2(px.x, 0.0)).r;
+          float my = texture(u_atlas, A + l * S + vec2(0.0, px.y)).r - texture(u_atlas, A + l * S - vec2(0.0, px.y)).r;
+          tilt -= q.z * q.x * vec2(mx, my) / 4.0 * 112.0;            // the dent: height drops inside the glyph
+          halo = max(halo, q.w * c.g * (1.0 - c.r));
+        }
+        vec3 n = normalize(vec3(-tilt, 1.0));
+        vec3 L = normalize(vec3(-0.62, -0.62, 0.48));
+        float shade = dot(n, L) / L.z;
+        vec3 base = texture(u_col, uvp).rgb;
+        vec3 col = base * mix(1.0, shade, 0.55);
+        col *= 1.0 - 0.22 * halo;
+        vec2 uv = p / RES;
+        col *= 1.035 - 0.11 * dot(uv, vec2(0.42, 0.58));
+        col *= 1.0 + 0.045 * u_amp;
+        o = vec4(clamp(col, 0.0, 1.0), 1.0);
+      }`;
+
+      let prog = null, ready = false, lastT = -1, pending = 0, curSheet = null;
+      const tex = {};
+      const atlasInfo = {};
+
+      function sh(type, src) {
+        const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      }
+      function loadImg(src) {
+        return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+      }
+      function upload(img, unit) {
+        const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        return t;
+      }
+
+      // Press atlas: each pressed word drawn once with the same font settings as the DOM type.
+      // R = glyph dilated 3 px and blurred 6 px (the dent), G = a wider blur (the wet halo).
+      function fontStr(p) { return `${p.weight} ${p.size}px "${p.font}"`; }
+      window.GBC_metrics = function (p) {
+        const c = document.createElement("canvas").getContext("2d");
+        c.font = fontStr(p); c.fontStretch = p.stretch || "normal"; c.direction = p.rtl ? "rtl" : "ltr";
+        const m = c.measureText(p.text);
+        return { w: m.width, asc: m.fontBoundingBoxAscent, desc: m.fontBoundingBoxDescent,
+                 inkL: m.actualBoundingBoxLeft, inkR: m.actualBoundingBoxRight,
+                 inkA: m.actualBoundingBoxAscent, inkD: m.actualBoundingBoxDescent };
+      };
+      function buildAtlas() {
+        const PAD = 40, AW = 2048;
+        let x = 0, y = 0, rowH = 0;
+        const cells = [];
+        B.presses.forEach((p) => {
+          window.MOTION.fitPress(p);
+          const m = window.GBC_metrics(p);
+          // origin = the text's left edge (advance box). Ink may overhang it on either side.
+          m.ox = Math.max(0, p.rtl ? m.inkL - m.w : m.inkL); m.ox = Math.ceil(m.ox);
+          m.top = Math.ceil(Math.max(m.asc, m.inkA)); m.bot = Math.ceil(Math.max(m.desc, m.inkD));
+          const inkRight = p.rtl ? m.inkR + m.w : m.inkR;
+          const cw = Math.ceil(m.ox + Math.max(m.w, inkRight) + 2 * PAD), ch = Math.ceil(m.top + m.bot + 2 * PAD);
+          if (x + cw > AW) { x = 0; y += rowH; rowH = 0; }
+          cells.push({ p, m, x, y, cw, ch }); x += cw; rowH = Math.max(rowH, ch);
+        });
+        const AH = y + rowH;
+        const mk = (blur, grow) => {
+          const cv = document.createElement("canvas"); cv.width = AW; cv.height = AH;
+          const c = cv.getContext("2d"); c.fillStyle = "#000"; c.fillRect(0, 0, AW, AH);
+          c.filter = `blur(${blur}px)`; c.fillStyle = "#fff"; c.strokeStyle = "#fff"; c.lineWidth = grow * 2; c.lineJoin = "round";
+          cells.forEach(({ p, m, x, y }) => {
+            c.font = fontStr(p); c.fontStretch = p.stretch || "normal"; c.direction = p.rtl ? "rtl" : "ltr"; c.textAlign = p.rtl ? "right" : "left";
+            c.textBaseline = "alphabetic";
+            const bx = x + PAD + m.ox + (p.rtl ? m.w : 0), by = y + PAD + m.top;
+            c.fillText(p.text, bx, by); if (grow) c.strokeText(p.text, bx, by);
+          });
+          return c.getImageData(0, 0, AW, AH);
+        };
+        const dent = mk(6, 3), halo = mk(16, 6);
+        const out = new ImageData(AW, AH);
+        for (let i = 0; i < AW * AH; i++) { out.data[i * 4] = dent.data[i * 4]; out.data[i * 4 + 1] = halo.data[i * 4]; out.data[i * 4 + 3] = 255; }
+        cells.forEach(({ p, m, x, y, cw, ch }) => {
+          const left = p.align === "right" ? p.x - m.w : p.x;
+          atlasInfo[p.id] = { atlas: [x / AW, y / AH, cw / AW, ch / AH], rect: [left - PAD - m.ox, p.baseline - m.top - PAD, cw, ch], m };
+        });
+        return out;
+      }
+
+      function cam(t) { return [1.6 * Math.sin(2 * Math.PI * 0.4 * t), 1.2 * Math.sin(2 * Math.PI * 0.7 * t + 1.3)]; }
+      window.GBC_cam = cam;
+      function sheetAt(t) { let s = B.sheets[0].sheet; B.sheets.forEach((x) => { if (t >= x.t - 1e-6) s = x.sheet; }); return s; }
+      function ampAt(t) { if (window.BG_FREEZE_AMP) return 0; const f = Math.round(t * ENV.fps); return ENV.rms[Math.max(0, Math.min(ENV.rms.length - 1, f))] || 0; }
+      const F = 1 / 30;
+      function pressState(p, t) {
+        if (t < p.t || t >= p.until + 4 * F) return [0, 0];
+        const k = Math.min(1, (t - p.t) / (3 * F));
+        let s = 1 - Math.pow(1 - k, 3);                                    // eases in over 3 frames
+        if (t > p.until) s *= 1 - Math.min(1, (t - p.until) / (4 * F));   // eases out as the word leaves
+        const halo = Math.max(0, 1 - (t - p.t) / (12 * F));                 // the wet halo fades over 12 frames
+        return [s, halo];
+      }
+
+      function draw(t) {
+        const T = t + OFF;
+        const sheet = sheetAt(T);
+        if (sheet !== curSheet) {
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[sheet + "c"]);
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[sheet + "h"]);
+          curSheet = sheet;
+        }
+        const c = cam(T);
+        gl.uniform2f(gl.getUniformLocation(prog, "u_cam"), 0.3 * c[0], 0.3 * c[1]);
+        gl.uniform1f(gl.getUniformLocation(prog, "u_amp"), ampAt(T));
+        const live = B.presses.filter((p) => pressState(p, T)[0] > 0).slice(0, 4);
+        const A = new Float32Array(16), R = new Float32Array(16), P = new Float32Array(16);
+        live.forEach((p, i) => {
+          const a = atlasInfo[p.id], st = pressState(p, T);
+          A.set(a.atlas, i * 4);
+          R.set([a.rect[0] - 0.3 * c[0], a.rect[1] - 0.3 * c[1], a.rect[2], a.rect[3]], i * 4);
+          P.set([st[0], 0, p.depth, st[1]], i * 4);
+        });
+        gl.uniform4fv(gl.getUniformLocation(prog, "u_pressAtlas"), A);
+        gl.uniform4fv(gl.getUniformLocation(prog, "u_pressRect"), R);
+        gl.uniform4fv(gl.getUniformLocation(prog, "u_pressParam"), P);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+      function renderAt(t) {
+        pending = t;
+        if (!ready || t === lastT) return;
+        lastT = t; draw(t);
+      }
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.bg = (async function () {
+        if (!gl) { canvas.style.display = "none"; document.getElementById("bg-fallback").style.display = "block"; return; }
+        await Promise.all(B.presses.map((p) => document.fonts.load(fontStr(p), p.text)));
+        B.presses.forEach((p) => window.MOTION.fitPress(p));
+        await Promise.all(B.presses.map((p) => document.fonts.load(fontStr(p), p.text)));
+        prog = gl.createProgram();
+        gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+        gl.linkProgram(prog); gl.useProgram(prog);
+        const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const imgs = await Promise.all(["plum-colour.jpg", "plum-slope.png", "oat-colour.jpg", "oat-slope.png"].map((f) => loadImg("assets/tex/" + f)));
+        tex.plumc = upload(imgs[0], 0); tex.plumh = upload(imgs[1], 1); tex.oatc = upload(imgs[2], 0); tex.oath = upload(imgs[3], 1);
+        upload(buildAtlas(), 2);
+        gl.uniform1i(gl.getUniformLocation(prog, "u_col"), 0);
+        gl.uniform1i(gl.getUniformLocation(prog, "u_hgt"), 1);
+        gl.uniform1i(gl.getUniformLocation(prog, "u_atlas"), 2);
+        gl.viewport(0, 0, W, H);
+        ready = true; curSheet = null;
+        draw(pending); lastT = pending;
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); // warm the software renderer
+      })();
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+    })();
+  </script>
+</template>
