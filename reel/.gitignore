@@ -5,3 +5,4 @@ node_modules/
 renders/bgtest.mp4
 gbc/renders/work-*/
 gbc/renders/.*hf-transaction*/
+gbc/tools/__pycache__/

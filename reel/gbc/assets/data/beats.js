@@ -8,11 +8,11 @@ window.BEATS = {
    "sheet": "plum"
   },
   {
-   "t": 7.866666666666667,
+   "t": 7.8667,
    "sheet": "oat"
   },
   {
-   "t": 27.746666666666666,
+   "t": 27.7467,
    "sheet": "plum"
   }
  ],
@@ -20,12 +20,16 @@ window.BEATS = {
   {
    "t": 7.4,
    "frames": 14,
-   "to": "oat"
+   "to": "oat",
+   "out": "brand",
+   "in": "stamps"
   },
   {
    "t": 27.28,
    "frames": 14,
-   "to": "plum"
+   "to": "plum",
+   "out": "board",
+   "in": "best"
   }
  ],
  "presses": [
@@ -44,12 +48,15 @@ window.BEATS = {
    "baseline": 1236,
    "rtl": false,
    "depth": 0.18,
-   "color": "#EE842A"
+   "color": "#EE842A",
+   "tex": "ink-orange",
+   "out": 4
   },
   {
    "id": "soch",
    "t": 6.53,
-   "until": 7.42,
+   "until": 7.8667,
+   "cut": true,
    "text": "سوچ",
    "font": "Noto Nastaliq Urdu",
    "weight": 700,
@@ -67,58 +74,8 @@ window.BEATS = {
    "baseline": 1200,
    "rtl": true,
    "depth": 0.12,
-   "color": "#F6F1E9"
-  },
-  {
-   "id": "masla",
-   "t": 7.95,
-   "until": 11.42,
-   "text": "مسئلہ",
-   "font": "Noto Nastaliq Urdu",
-   "weight": 700,
-   "stretch": "normal",
-   "size": 120,
-   "x": 744,
-   "centre": true,
-   "align": "right",
-   "baseline": 455,
-   "rtl": true,
-   "depth": 0.06,
-   "color": "#A7248D"
-  },
-  {
-   "id": "hal",
-   "t": 8.91,
-   "until": 11.42,
-   "text": "حل",
-   "font": "Noto Nastaliq Urdu",
-   "weight": 700,
-   "stretch": "normal",
-   "size": 120,
-   "x": 520,
-   "centre": true,
-   "align": "right",
-   "baseline": 775,
-   "rtl": true,
-   "depth": 0.06,
-   "color": "#A7248D"
-  },
-  {
-   "id": "bizness",
-   "t": 10.69,
-   "until": 11.42,
-   "text": "بزنس",
-   "font": "Noto Nastaliq Urdu",
-   "weight": 700,
-   "stretch": "normal",
-   "size": 120,
-   "x": 296,
-   "centre": true,
-   "align": "right",
-   "baseline": 1095,
-   "rtl": true,
-   "depth": 0.06,
-   "color": "#A7248D"
+   "color": "#F6F1E9",
+   "tex": "ink-cream"
   },
   {
    "id": "problem",
@@ -135,7 +92,9 @@ window.BEATS = {
    "baseline": 700,
    "rtl": false,
    "depth": 0.07,
-   "color": "#5D164D"
+   "color": "#5D164D",
+   "tex": "ink-plum",
+   "out": 4
   },
   {
    "id": "solution",
@@ -152,7 +111,9 @@ window.BEATS = {
    "baseline": 700,
    "rtl": false,
    "depth": 0.07,
-   "color": "#5D164D"
+   "color": "#5D164D",
+   "tex": "ink-plum",
+   "out": 4
   },
   {
    "id": "business",
@@ -169,12 +130,14 @@ window.BEATS = {
    "baseline": 700,
    "rtl": false,
    "depth": 0.07,
-   "color": "#5D164D"
+   "color": "#5D164D",
+   "tex": "ink-plum",
+   "out": 4
   },
   {
    "id": "free",
    "t": 31.41,
-   "until": 31.88,
+   "until": 32.46,
    "text": "FREE",
    "font": "Archivo GBC",
    "weight": 900,
@@ -186,7 +149,9 @@ window.BEATS = {
    "baseline": 1110,
    "rtl": false,
    "depth": 0.18,
-   "color": "#EE842A"
+   "color": "#EE842A",
+   "tex": "ink-orange",
+   "out": 1
   },
   {
    "id": "signup",
@@ -203,7 +168,9 @@ window.BEATS = {
    "baseline": 560,
    "rtl": false,
    "depth": 0.14,
-   "color": "#EE842A"
+   "color": "#EE842A",
+   "tex": "ink-orange",
+   "out": 8
   }
  ]
 };

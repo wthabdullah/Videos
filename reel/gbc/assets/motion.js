@@ -38,6 +38,7 @@
     // Print downwards: for photos and illustrations, like paper leaving a printer.
     printDown(tl, el, t, frames = 14) {
       tl.fromTo(el, { clipPath: "inset(-4% -4% 104% -4%)", opacity: 1 }, { clipPath: "inset(-4% -4% -4% -4%)", duration: frames * F, ease: M.entrance }, t);
+      tl.set(el, { clipPath: "none" }, t + frames * F);   // so a print's shadow is not cut off once it has landed
     },
     measure(text, font, size, weight, stretch, rtl) {
       const c = document.createElement("canvas").getContext("2d");
@@ -70,6 +71,10 @@
         fontFamily: `"${p.font}"`, fontWeight: p.weight, fontStretch: p.stretch === "condensed" ? "75%" : "normal",
         fontSize: p.size + "px", lineHeight: (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) + "px",
         color: p.color, letterSpacing: "0px", whiteSpace: "nowrap", transformOrigin: "50% 60%" });
+      // Ink, not flat colour: a tile with slight density changes and tiny voids, clipped to the letters.
+      if (p.tex) Object.assign(el.style, { color: "transparent", backgroundImage: `url(assets/tex/${p.tex}.png)`,
+        backgroundSize: "1024px 1024px", backgroundPosition: `${-Math.round(left)}px 0px`,
+        webkitBackgroundClip: "text", backgroundClip: "text" });
       return m;
     },
     fontsFor(list) {

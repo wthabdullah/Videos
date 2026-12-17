@@ -40,7 +40,7 @@ def use(px, sym, x, y, w, rot=0, cls="", id_=""):
             f'<use href="#{px}-{sym}" width="{w}" height="{h:.0f}"/></g></g>')
 
 
-def person(px, pose="stand", arm_id="", head_id=""):
+def person(px, pose="stand", arm_id="", head_id="", arm_rot=0, head_rot=0):
     """A young woman in an everyday kameez, shalwar and dupatta. viewBox 0 0 320 760.
     pose: 'stand' (full figure) or 'table' (from the waist up, for scenes behind a table)."""
     arm_attr = f' id="{arm_id}"' if arm_id else ""
@@ -62,7 +62,7 @@ def person(px, pose="stand", arm_id="", head_id=""):
     <path d="M100 216 Q160 262 220 216 L232 250 Q160 300 90 252 Z" fill="{P}" stroke="{P}" stroke-width="{SW}" stroke-linejoin="round"/>
     <path d="M220 218 Q246 330 230 470 L210 466 Q222 340 206 236 Z" fill="{P}"/>
     <!-- neck and head -->
-    <g{head_attr}>
+    <g{head_attr}{f' transform="rotate({head_rot} 160 180)"' if head_rot else ""}>
       <rect x="146" y="168" width="28" height="44" rx="10" fill="{SKIN}" stroke="{P}" stroke-width="{SW}"/>
       <path d="M112 112 Q112 52 162 52 Q212 52 210 116 Q208 170 162 182 Q114 172 112 112 Z" fill="{SKIN}" stroke="{P}" stroke-width="{SW}"/>
       <path d="M108 118 Q100 40 164 38 Q224 40 214 118 Q204 76 168 70 Q130 72 108 118 Z" fill="{P}" stroke="{P}" stroke-width="{SW}" stroke-linejoin="round"/>
@@ -73,7 +73,7 @@ def person(px, pose="stand", arm_id="", head_id=""):
       <path d="M152 158 Q166 166 180 158" fill="none" stroke="{P}" stroke-width="5" stroke-linecap="round"/>
     </g>
     <!-- front arm, animatable from the shoulder -->
-    <g{arm_attr} style="transform-origin: 212px 228px">
+    <g{arm_attr}{f' transform="rotate({arm_rot} 212 228)"' if arm_rot else ""}>
       <path d="M212 228 Q246 320 236 420" fill="none" stroke="{P}" stroke-width="40" stroke-linecap="round"/>
       <path d="M212 228 Q246 320 236 420" fill="none" stroke="{M}" stroke-width="28" stroke-linecap="round"/>
       <circle cx="236" cy="438" r="17" fill="{SKIN}" stroke="{P}" stroke-width="{SW}"/>

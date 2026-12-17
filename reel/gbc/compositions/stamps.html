@@ -7,26 +7,35 @@
     #root .urp { position: absolute; font-family: "Noto Nastaliq Urdu", serif; font-weight: 700; white-space: nowrap; opacity: 0; }
     #root .pressed { opacity: 0; }
     #root .print { position: absolute; opacity: 0; }
-    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; box-shadow: 0 2px 0 rgba(40,10,30,.18); opacity: 0; }
+    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; opacity: 0;
+      box-shadow: 0 1px 0 rgba(30,5,25,.30), 0 10px 26px rgba(20,3,16,.34); }
     #root .photo video, #root .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   </style>
   <div id="root" data-composition-id="stamps" data-width="1080" data-height="1920" data-duration="3.95">
 
-    <svg width="0" height="0" style="position:absolute"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
-  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
-  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
-    <svg id="st1" class="print" style="left:544px;top:300px;overflow:visible" width="400" height="220" viewBox="0 0 400 220"><rect x="5" y="5" width="390" height="210" rx="22" fill="none" stroke="#A7248D" stroke-width="10" filter="url(#rough)"/><rect x="22" y="22" width="356" height="176" rx="12" fill="none" stroke="#A7248D" stroke-width="3" filter="url(#rough)"/></svg><svg id="st2" class="print" style="left:320px;top:620px;overflow:visible" width="400" height="220" viewBox="0 0 400 220"><rect x="5" y="5" width="390" height="210" rx="22" fill="none" stroke="#A7248D" stroke-width="10" filter="url(#rough)"/><rect x="22" y="22" width="356" height="176" rx="12" fill="none" stroke="#A7248D" stroke-width="3" filter="url(#rough)"/></svg><svg id="st3" class="print" style="left:96px;top:940px;overflow:visible" width="400" height="220" viewBox="0 0 400 220"><rect x="5" y="5" width="390" height="210" rx="22" fill="none" stroke="#A7248D" stroke-width="10" filter="url(#rough)"/><rect x="22" y="22" width="356" height="176" rx="12" fill="none" stroke="#A7248D" stroke-width="3" filter="url(#rough)"/></svg>
-    <div id="w-masla" class="pressed" lang="ur" dir="rtl" style="filter:url(#rough)"></div>
-    <div id="w-hal" class="pressed" lang="ur" dir="rtl" style="filter:url(#rough)"></div>
-    <div id="w-bizness" class="pressed" lang="ur" dir="rtl" style="filter:url(#rough)"></div>
-    <div class="cap" id="l1" style="top:538px;left:544px;font-size:52px;color:#5D164D;">a problem</div>
-    <div class="cap" id="l2" style="top:858px;left:320px;font-size:52px;color:#5D164D;">its solution</div>
-    <div class="cap" id="l3" style="top:1178px;left:96px;font-size:52px;color:#5D164D;">a whole business</div>
+    <svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="stampink" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n1"/>
+    <feDisplacementMap in="SourceGraphic" in2="n1" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.045" numOctaves="3" seed="11" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -10 7.6" result="mask"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="5" result="n3"/>
+    <feColorMatrix in="n3" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -30 19.0" result="speck"/>
+    <feComposite in="mask" in2="speck" operator="in" result="m2"/>
+    <feComposite in="rough" in2="m2" operator="in" result="ink"/>
+    <feComponentTransfer in="ink"><feFuncA type="linear" slope="0.92"/></feComponentTransfer>
+  </filter></defs></svg>
+    <svg id="st1" class="print" data-rot="-4" style="left:544px;top:322px;overflow:visible" width="400" height="220" viewBox="0 0 400 220"><g filter="url(#stampink)"><rect x="6.0" y="6.0" width="388" height="208" rx="22" fill="none" stroke="#A7248D" stroke-width="10"/><rect x="22" y="22" width="356" height="176" rx="11" fill="none" stroke="#A7248D" stroke-width="3"/><text x="200.0" y="152" text-anchor="middle" direction="rtl" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="120" fill="#A7248D">مسئلہ</text></g></svg>
+    <svg id="st2" class="print" data-rot="3" style="left:320px;top:642px;overflow:visible" width="400" height="220" viewBox="0 0 400 220"><g filter="url(#stampink)"><rect x="6.0" y="6.0" width="388" height="208" rx="22" fill="none" stroke="#A7248D" stroke-width="10"/><rect x="22" y="22" width="356" height="176" rx="11" fill="none" stroke="#A7248D" stroke-width="3"/><text x="200.0" y="152" text-anchor="middle" direction="rtl" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="132" fill="#A7248D">حل</text></g></svg>
+    <svg id="st3" class="print" data-rot="-2" style="left:96px;top:962px;overflow:visible" width="400" height="220" viewBox="0 0 400 220"><g filter="url(#stampink)"><rect x="6.0" y="6.0" width="388" height="208" rx="22" fill="none" stroke="#A7248D" stroke-width="10"/><rect x="22" y="22" width="356" height="176" rx="11" fill="none" stroke="#A7248D" stroke-width="3"/><text x="200.0" y="152" text-anchor="middle" direction="rtl" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="120" fill="#A7248D">بزنس</text></g></svg>
+    <div class="cap" id="l1" style="top:560px;left:560px;font-size:52px;color:#5D164D;">a problem</div>
+    <div class="cap" id="l2" style="top:880px;left:336px;font-size:52px;color:#5D164D;">its solution</div>
+    <div class="cap" id="l3" style="top:1196px;left:112px;font-size:52px;color:#5D164D;">a whole business</div>
     <svg id="ln1" class="print" width="1080" height="1920" style="left:0;top:0">
-      <path d="M540 430 Q430 440 470 612" fill="none" stroke="#5D164D" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round"/></svg>
+      <path d="M540 452 Q430 462 470 634" fill="none" stroke="#5D164D" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round"/></svg>
     <svg id="ln2" class="print" width="1080" height="1920" style="left:0;top:0">
-      <path d="M316 750 Q206 760 246 932" fill="none" stroke="#5D164D" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round"/></svg>
+      <path d="M316 772 Q206 782 246 954" fill="none" stroke="#5D164D" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round"/></svg>
 
   </div>
   <script>
@@ -38,14 +47,16 @@
       const byId = (id) => B.presses.find((p) => p.id === id);
       function pressWord(id, el) {
         const p = byId(id); if (!p) return;
-        M.placePress(el, p); M.press(tl, el, L(p.t)); M.leave(tl, el, L(p.until));
+        M.placePress(el, p); M.press(tl, el, L(p.t));
+        if (!p.cut) M.leave(tl, el, L(p.until), p.out || 4);
       }
       function build() {
 
-        const st = [["#st1", "masla", "#l1"], ["#st2", "hal", "#l2"], ["#st3", "bizness", "#l3"]];
-        st.forEach(([box, id, lab]) => {
-          const p = byId(id);
-          M.press(tl, $(box), L(p.t)); pressWord(id, $("#w-" + id)); M.print(tl, $(lab), L(p.t) + 4 * M.F, false, 10);
+        const st = [["#st1", 7.95, "#l1"], ["#st2", 8.91, "#l2"], ["#st3", 10.69, "#l3"]];
+        st.forEach(([box, t, lab]) => {
+          const el = $(box);
+          tl.set(el, { rotation: +el.dataset.rot, transformOrigin: "50% 50%" }, 0);
+          M.press(tl, el, L(t)); M.print(tl, $(lab), L(t) + 4 * M.F, false, 10);
         });
         M.print(tl, $("#ln1"), L(8.64), false, 10);
         M.print(tl, $("#ln2"), L(9.71), false, 10);

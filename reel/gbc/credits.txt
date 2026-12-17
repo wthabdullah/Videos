@@ -14,15 +14,15 @@ SOUND EFFECTS (all CC0 1.0, Freesound; trimmed, levelled and placed by tools/mix
 - coin_823147      https://freesound.org/people/SpinOpel/sounds/823147/  by SpinOpel  coins on the counter
 - thud_405705      https://freesound.org/people/apinasaundi/sounds/405705/  by apinasaundi  ONE, PROBLEM, SIGN UP
 - thud_879272      https://freesound.org/people/Qvantor/sounds/879272/  by Qvantor  FREE
-- stamp_683031     https://freesound.org/people/mpuffenbarger/sounds/683031/  by mpuffenbarger  the three stamps, the small stamps, FREE
-- pop_691907       https://freesound.org/people/hollandm/sounds/691907/  by hollandm  سوچ, the pin
+- stamp_683031     https://freesound.org/people/mpuffenbarger/sounds/683031/  by mpuffenbarger  the three stamps, the step seals 1-3, FREE
+- pop_691907       https://freesound.org/people/hollandm/sounds/691907/  by hollandm  سوچ, the pin (Hook B: the two words)
 - whoosh_242721    https://freesound.org/people/sergeeo/sounds/242721/  by sergeeo  the two Pulls
-- slide_470189     https://freesound.org/people/Atrius1/sounds/470189/  by Atrius1  prints landing
+- slide_470189     https://freesound.org/people/Atrius1/sounds/470189/  by Atrius1  prints landing (card, street, bundle, panels, hub, logos)
 - paperbag_446248  https://freesound.org/people/sofial1224/sounds/446248/  by sofial1224  newspaper folds into a bag
 
 TEXTURES
-- Paper 002, ambientCG (https://ambientcg.com/view?id=Paper002), CC0 1.0. Base relief and mottling of both paper sheets
-  (assets/tex/*-colour.jpg, *-height*.png, *-slope.png). Fibres, flecks and tinting added by tools/bake_paper.py (seeded).
+- All generated in this project, seeded and deterministic (tools/bake_paper2.py): the plum and oat paper stocks,
+  newsprint, and the ink tiles for pressed words (assets/tex/). No third-party textures.
 - Grain tile (assets/tex/grain-512.png): generated in this project, seeded noise.
 
 FONTS (SIL Open Font License 1.1, via Fontsource npm packages; licence files in assets/fonts/)
@@ -32,8 +32,7 @@ FONTS (SIL Open Font License 1.1, via Fontsource npm packages; licence files in 
 
 OWN MATERIAL
 - Voiceover: project recording (audio/final_combined.wav).
-- Training footage: VSO Pakistan session clips (IMG_7761, 7836, 7862), consent confirmed by the project.
-- Screen recordings of pmyp.gov.pk (Digital Youth Hub homepage; course catalogue card). Cropped so no learner name or
-  email appears.
+- Screen recordings of pmyp.gov.pk (Digital Youth Hub homepage; the course catalogue card, upscaled 2x for print).
+  Cropped so no learner name or email appears.
 - Logos: VSO, PMYP, UK International Development, Bargad, cleared by the project.
 - Illustrations: drawn in code for this reel (tools/art.py, tools/build.py).

@@ -1,11 +1,13 @@
 """Mixes the reel's soundtrack: voiceover, music bed and sound effects -> assets/audio/mix.wav.
 Deterministic. Times are reel seconds (voiceover file time minus 0.35 s).
 Targets: music about 17 dB under the voice, master -14 LUFS integrated, true peak <= -1 dBTP."""
-import os, re, subprocess, numpy as np
+import os, re, sys, subprocess, numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = f"{ROOT}/assets/audio"
 SR, DUR = 48000, 37.0
+HOOK = "B" if "--hook" in sys.argv and sys.argv[sys.argv.index("--hook") + 1] == "B" else "A"
+OUTNAME = "mix.wav" if HOOK == "A" else "mix-hookB.wav"
 N = int(SR * DUR)
 
 
@@ -74,6 +76,7 @@ EVENTS = [
     ("paperbag_51159", 0.00, 0.35, 2.31, -17),    # fold two
     ("coin_510735", 0.25, 1.50, 3.10, -15),       # coins into the lifafa
     ("thud_405705", 0.00, 0.60, 3.20, -12),       # ONE
+    ("slide_470189", 0.00, 0.35, 4.25, -19),      # the course card prints
     ("pop_691907", 0.03, 0.40, 6.53, -17),        # سوچ
     ("whoosh_242721", 3.00, 1.30, 6.95, -17),     # Pull to oat
     ("stamp_683031", 0.12, 0.50, 7.95, -13),      # مسئلہ
@@ -85,11 +88,12 @@ EVENTS = [
     ("paperbag_446248", 0.06, 0.80, 16.01, -17),  # newspaper folds into a bag
     ("slide_470189", 0.00, 0.35, 17.99, -13),     # the bundle slides on
     ("coin_823147", 0.00, 0.67, 19.15, -15),      # coins on the counter
-    ("slide_470189", 0.00, 0.35, 20.35, -16),     # photo prints
-    ("slide_470189", 0.00, 0.35, 21.90, -16),
-    ("stamp_683031", 0.12, 0.45, 23.92, -18),     # small stamps on the bag
-    ("stamp_683031", 0.12, 0.45, 24.66, -18),
-    ("stamp_683031", 0.12, 0.45, 25.31, -17),
+    ("slide_470189", 0.00, 0.35, 20.10, -17),     # the three panels print
+    ("slide_470189", 0.00, 0.35, 20.95, -17),
+    ("slide_470189", 0.00, 0.35, 21.79, -17),
+    ("stamp_683031", 0.12, 0.45, 24.75, -19),     # step seals 1, 2, 3 on the beat
+    ("stamp_683031", 0.12, 0.45, 25.17, -19),
+    ("stamp_683031", 0.12, 0.45, 25.60, -18),
     ("whoosh_242721", 3.00, 1.30, 26.83, -17),    # Pull to plum
     ("slide_470189", 0.00, 0.35, 28.75, -16),     # Hub print
     ("thud_879272", 0.00, 0.53, 31.41, -9),       # FREE
@@ -97,6 +101,9 @@ EVENTS = [
     ("thud_405705", 0.00, 0.60, 32.47, -14),      # SIGN UP
     ("slide_470189", 0.00, 0.35, 33.60, -16),     # logo card
 ]
+if HOOK == "B":
+    # Hook B has no newspaper and no coins: drop those, and give the two words their own soft pops.
+    EVENTS = [e for e in EVENTS if not (e[3] < 3.15)] + [("pop_691907", 0.03, 0.40, 0.17, -21), ("pop_691907", 0.03, 0.40, 0.89, -21)]
 fx = np.zeros((N, 2), np.float32)
 cache = {}
 for name, s0, ln, rt, g in EVENTS:
@@ -120,6 +127,6 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "/tmp/_pre.wav", "-af",
                       "aresample=192000,alimiter=limit=0.80:attack=2:release=40:level=false:latency=true,aresample=48000",
                       "-ac", "2", "-f", "f32le", "-"], capture_output=True, check=True).stdout
 mix = np.frombuffer(raw, np.float32).reshape(-1, 2)[:N].copy()
-write(f"{A}/mix.wav", mix)
+write(f"{A}/{OUTNAME}", mix)
 fi, ftp = lufs(mix)
-print(f"voice {vi:.1f} LUFS, music bed set to {vi - 17:.1f} LUFS; master {fi:.1f} LUFS, true peak {ftp:.1f} dBTP; {len(EVENTS)} sfx events")
+print(f"hook {HOOK} -> {OUTNAME}: voice {vi:.1f} LUFS, music bed set to {vi - 17:.1f} LUFS; master {fi:.1f} LUFS, true peak {ftp:.1f} dBTP; {len(EVENTS)} sfx events")

@@ -7,7 +7,8 @@
     #root .urp { position: absolute; font-family: "Noto Nastaliq Urdu", serif; font-weight: 700; white-space: nowrap; opacity: 0; }
     #root .pressed { opacity: 0; }
     #root .print { position: absolute; opacity: 0; }
-    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; box-shadow: 0 2px 0 rgba(40,10,30,.18); opacity: 0; }
+    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; opacity: 0;
+      box-shadow: 0 1px 0 rgba(30,5,25,.30), 0 10px 26px rgba(20,3,16,.34); }
     #root .photo video, #root .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   </style>
@@ -26,7 +27,8 @@
       const byId = (id) => B.presses.find((p) => p.id === id);
       function pressWord(id, el) {
         const p = byId(id); if (!p) return;
-        M.placePress(el, p); M.press(tl, el, L(p.t)); M.leave(tl, el, L(p.until));
+        M.placePress(el, p); M.press(tl, el, L(p.t));
+        if (!p.cut) M.leave(tl, el, L(p.until), p.out || 4);
       }
       function build() {
 

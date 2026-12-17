@@ -7,7 +7,8 @@
     #root .urp { position: absolute; font-family: "Noto Nastaliq Urdu", serif; font-weight: 700; white-space: nowrap; opacity: 0; }
     #root .pressed { opacity: 0; }
     #root .print { position: absolute; opacity: 0; }
-    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; box-shadow: 0 2px 0 rgba(40,10,30,.18); opacity: 0; }
+    #root .photo { position: absolute; background: #F6F1E9; padding: 14px; opacity: 0;
+      box-shadow: 0 1px 0 rgba(30,5,25,.30), 0 10px 26px rgba(20,3,16,.34); }
     #root .photo video, #root .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   </style>
@@ -78,13 +79,13 @@
       <path d="M152 158 Q166 166 180 158" fill="none" stroke="#5D164D" stroke-width="5" stroke-linecap="round"/>
     </g>
     <!-- front arm, animatable from the shoulder -->
-    <g id="pr-arm" style="transform-origin: 212px 228px">
+    <g id="pr-arm">
       <path d="M212 228 Q246 320 236 420" fill="none" stroke="#5D164D" stroke-width="40" stroke-linecap="round"/>
       <path d="M212 228 Q246 320 236 420" fill="none" stroke="#A7248D" stroke-width="28" stroke-linecap="round"/>
       <circle cx="236" cy="438" r="17" fill="#8A5A3C" stroke="#5D164D" stroke-width="6"/>
     </g>
   </g></g>
-      <g id="pinw" transform="translate(650 1000)"><g id="pin"><path d="M60 0 Q118 0 118 58 Q118 100 60 160 Q2 100 2 58 Q2 0 60 0 Z" fill="#A7248D" stroke="#5D164D" stroke-width="6"/><circle cx="60" cy="58" r="22" fill="#F6F1E9" stroke="#5D164D" stroke-width="6"/></g></g>
+      <g transform="translate(650 1000)"><g id="pr-pin"><path d="M60 0 Q118 0 118 58 Q118 100 60 160 Q2 100 2 58 Q2 0 60 0 Z" fill="#A7248D" stroke="#5D164D" stroke-width="6"/><circle cx="60" cy="58" r="22" fill="#F6F1E9" stroke="#5D164D" stroke-width="6"/></g></g>
     </svg>
 
   </div>
@@ -97,20 +98,21 @@
       const byId = (id) => B.presses.find((p) => p.id === id);
       function pressWord(id, el) {
         const p = byId(id); if (!p) return;
-        M.placePress(el, p); M.press(tl, el, L(p.t)); M.leave(tl, el, L(p.until));
+        M.placePress(el, p); M.press(tl, el, L(p.t));
+        if (!p.cut) M.leave(tl, el, L(p.until), p.out || 4);
       }
       function build() {
 
         M.printDown(tl, $("#street"), L(11.50), 16);
-        tl.set($("#pin"), { opacity: 0 }, 0);
+        tl.set($("#pr-pin"), { opacity: 0 }, 0);
         M.print(tl, $("#p1"), L(12.75));
         M.print(tl, $("#p2"), L(13.41));
         pressWord("problem", $("#w-problem"));
         tl.fromTo($("#pr-arm"), { rotation: 0, svgOrigin: "212 228" }, { rotation: -64, svgOrigin: "212 228", duration: 9 * M.F, ease: M.entrance }, L(13.69));
         tl.fromTo($("#pr-head"), { rotation: 0, svgOrigin: "160 180" }, { rotation: 7, svgOrigin: "160 180", duration: 8 * M.F, ease: M.entrance }, L(13.60));
         M.print(tl, $("#p3"), L(14.49));
-        tl.set($("#pin"), { opacity: 1 }, L(14.49));
-        tl.fromTo($("#pin"), { scale: 1.08, svgOrigin: "60 160" }, { scale: 1, svgOrigin: "60 160", duration: 3 * M.F, ease: M.entrance }, L(14.49));
+        tl.set($("#pr-pin"), { opacity: 1 }, L(14.49));
+        tl.fromTo($("#pr-pin"), { scale: 1.08, svgOrigin: "60 160" }, { scale: 1, svgOrigin: "60 160", duration: 3 * M.F, ease: M.entrance }, L(14.49));
         M.leave(tl, ["#p1", "#p2", "#p3", "#street"].map($), L(15.10));
 
       }

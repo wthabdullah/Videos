@@ -6,21 +6,46 @@
   </style>
   <div id="root" data-composition-id="bg" data-width="1080" data-height="1920">
     <canvas id="bg-canvas" width="1080" height="1920"></canvas>
-    <img id="bg-fallback" src="assets/tex/plum-colour.jpg" alt="" />
+    <img id="bg-fallback" src="assets/tex/plum-sheet.jpg" alt="" />
   </div>
   <script>
     (function () {
-      /* The recycled-paper sheet. Every frame is a pure function of t: plates, the voice envelope and the
-         presses in beats.js. No state carries between frames, no clocks, no unseeded randomness. */
+      /* The paper the reel is printed on. Every frame is a pure function of t: the two stocks, the camera drift,
+         the Pulls and the presses in beats.js. Nothing carries between frames; no clocks, no unseeded randomness.
+         - Light: one soft fall-off from the upper left, a few per cent.
+         - Presses: a letterpress impression. A crisp bevel at the ink edge and a faint wider dip, lit from the
+           upper left, so the paper reads pushed in around a pressed word. No outer glow.
+         - Pull: a new sheet slides in from the left with its own texture moving with it, a deckled edge that
+           catches the light, and a soft shadow on the sheet it covers. */
       const W = 1080, H = 1920, PW = 1296, PH = 2304;
-      const B = window.BEATS, ENV = window.VO_ENV;
-      const OFF = window.REEL_OFFSET || 0;
+      const B = window.BEATS;
+      const FLAT = !!window.BG_FLAT;                 // comparison switch: flat brand colour, no paper
       const canvas = document.getElementById("bg-canvas");
       const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false, premultipliedAlpha: false });
 
       const tl = gsap.timeline({ paused: true });
       tl.set({}, {}, 0);
       window.__timelines["bg"] = tl;
+
+      // The deckle: one deterministic profile shared by the shader (as a texture) and the DOM (to clip the
+      // outgoing scene along the same edge).
+      const DECK_N = 256;
+      const deck = new Float32Array(DECK_N);
+      (function () {
+        const h = (n) => window.MOTION.hash(n);
+        for (let i = 0; i < DECK_N; i++) {
+          const y = i / (DECK_N - 1);
+          let v = 0.55 * Math.sin(2 * Math.PI * (y * 1.7 + 0.13)) + 0.30 * Math.sin(2 * Math.PI * (y * 4.3 + 0.71))
+                + 0.15 * Math.sin(2 * Math.PI * (y * 11.0 + 0.37));
+          v = v * 6.0 + (h(i * 7 + 3) - 0.5) * 3.0;  // px: a gentle wave and torn-fibre jitter
+          deck[i] = v;
+        }
+      })();
+      window.GBC_deckle = function (y) {
+        const f = Math.max(0, Math.min(DECK_N - 1, (y / H) * (DECK_N - 1)));
+        const i = Math.floor(f), k = f - i;
+        return deck[i] * (1 - k) + deck[Math.min(DECK_N - 1, i + 1)] * k;
+      };
 
       const VS = `#version 300 es
       in vec2 a; out vec2 vp;
@@ -29,57 +54,57 @@
       const FS = `#version 300 es
       precision highp float;
       in vec2 vp; out vec4 o;
-      uniform sampler2D u_col, u_hgt, u_atlas;   // current sheet: colour, baked slope (R, G)
-      uniform sampler2D u_col2, u_hgt2;           // incoming sheet during a Pull
-      uniform vec2 u_cam; uniform float u_amp;
-      uniform vec3 u_pull;                         // x: edge position in px (left to right), y: active, z: shadow softness px
+      uniform sampler2D u_col, u_col2, u_atlas, u_deck;
+      uniform vec2 u_cam;
+      uniform vec4 u_pull;            // x: edge px, y: active, z: edge px at rest (end), w: shadow softness px
+      uniform float u_flat;
+      uniform vec3 u_flatA, u_flatB;
       uniform vec4 u_pressAtlas[4]; uniform vec4 u_pressRect[4]; uniform vec4 u_pressParam[4];
       const vec2 RES = vec2(${W}.0, ${H}.0), PLATE = vec2(${PW}.0, ${PH}.0);
       vec2 puv(vec2 p) { return (p + (PLATE - RES) * 0.5 + u_cam) / PLATE; }
+      float deckle(float y) { return (texture(u_deck, vec2(y / RES.y, 0.5)).r - 0.5) * 32.0; }
       void main() {
         vec2 p = vp;
-        vec2 uvp = puv(p);
-        // A Pull: the incoming sheet covers everything left of a deckle edge travelling left to right.
-        bool incoming = false; float shadow = 0.0;
+        bool incoming = false; float shadow = 0.0, rim = 0.0;
+        float e = 0.0;
         if (u_pull.y > 0.5) {
-          float deckle = (texture(u_hgt2, vec2(0.31, p.y / PLATE.y * 0.35)).r - 0.5) * 70.0
-                       + (texture(u_hgt2, vec2(0.67, p.y / PLATE.y * 2.1)).g - 0.5) * 18.0;
-          float edge = u_pull.x + deckle;
-          if (p.x < edge) incoming = true;
-          else shadow = exp(-(p.x - edge) / u_pull.z) * 0.38;
+          e = u_pull.x + deckle(p.y);
+          float d = p.x - e;
+          if (d < 0.0) { incoming = true; rim = smoothstep(-3.0, 0.0, d); }
+          else shadow = 0.30 * exp(-d / u_pull.w) + 0.07 * exp(-d / 70.0);
         }
-        vec2 tilt = (incoming ? texture(u_hgt2, uvp).rg : texture(u_hgt, uvp).rg) - 0.5;
-        tilt *= 4.0;
-        tilt *= 1.0 + 0.05 * u_amp;                                  // fibre relief lifts with the voice
-        float halo = 0.0;
+        vec3 base;
+        if (u_flat > 0.5) base = incoming ? u_flatB : u_flatA;
+        else base = incoming ? texture(u_col2, puv(p + vec2(u_pull.z - u_pull.x, 0.0))).rgb : texture(u_col, puv(p)).rgb;
+        // Presses: height falls inside the glyph (crisp bevel R) and dips a little around it (soft G).
+        vec2 grad = vec2(0.0);
         for (int i = 0; i < 4; i++) {
           vec4 q = u_pressParam[i];
           if (q.x <= 0.0 || incoming) continue;
           vec4 r = u_pressRect[i]; vec2 l = (p - r.xy) / r.zw;
           if (l.x < 0.0 || l.y < 0.0 || l.x > 1.0 || l.y > 1.0) continue;
-          vec2 A = u_pressAtlas[i].xy, S = u_pressAtlas[i].zw, px = S / r.zw * 2.0;
-          vec2 c = texture(u_atlas, A + l * S).rg;
-          float mx = texture(u_atlas, A + l * S + vec2(px.x, 0.0)).r - texture(u_atlas, A + l * S - vec2(px.x, 0.0)).r;
-          float my = texture(u_atlas, A + l * S + vec2(0.0, px.y)).r - texture(u_atlas, A + l * S - vec2(0.0, px.y)).r;
-          tilt -= q.z * q.x * vec2(mx, my) / 4.0 * 112.0;            // the dent: height drops inside the glyph
-          halo = max(halo, q.w * c.g * (1.0 - c.r));
+          vec2 A = u_pressAtlas[i].xy, S = u_pressAtlas[i].zw, px = S / r.zw;
+          vec2 uv = A + l * S;
+          vec2 dx = vec2(px.x * 1.5, 0.0), dy = vec2(0.0, px.y * 1.5);
+          vec2 cx = texture(u_atlas, uv + dx).rg - texture(u_atlas, uv - dx).rg;
+          vec2 cy = texture(u_atlas, uv + dy).rg - texture(u_atlas, uv - dy).rg;
+          float k = q.z * q.x;
+          grad -= k * vec2(0.80 * cx.r + 0.20 * cx.g, 0.80 * cy.r + 0.20 * cy.g);
         }
-        vec3 n = normalize(vec3(-tilt, 1.0));
-        vec3 L = normalize(vec3(-0.62, -0.62, 0.48));
-        float shade = dot(n, L) / L.z;
-        vec3 base = incoming ? texture(u_col2, uvp).rgb : texture(u_col, uvp).rgb;
-        vec3 col = base * mix(1.0, shade, 0.55);
-        col *= 1.0 - 0.22 * halo;
+        vec2 Ld = normalize(vec2(-0.66, -0.75));
+        float shade = 1.0 + dot(grad, Ld) * 2.2;        // slopes facing the light brighten, the others darken
+        vec3 col = base * clamp(shade, 0.80, 1.12);
+        col *= mix(1.0, 1.06, rim * 0.6);               // the deckle's edge fibres catch the light
         col *= 1.0 - shadow;
-        vec2 uv = p / RES;
-        col *= 1.035 - 0.11 * dot(uv, vec2(0.42, 0.58));
-        col *= 1.0 + 0.045 * u_amp;
+        vec2 uv0 = p / RES;
+        col *= 1.022 - 0.06 * dot(uv0, vec2(0.45, 0.55));
         o = vec4(clamp(col, 0.0, 1.0), 1.0);
       }`;
 
-      let prog = null, ready = false, lastT = -1, pending = 0, curSheet = null;
+      let prog = null, ready = false, lastT = -1, pending = 0;
       const tex = {};
       const atlasInfo = {};
+      const U = {};
 
       function sh(type, src) {
         const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
@@ -89,62 +114,59 @@
       function loadImg(src) {
         return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
       }
-      function upload(img, unit) {
+      function upload(img, unit, filter) {
         const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter || gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter || gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         return t;
       }
 
       // Press atlas: each pressed word drawn once with the same font settings as the DOM type.
-      // R = glyph dilated 3 px and blurred 6 px (the dent), G = a wider blur (the wet halo).
+      // R = the glyph, blurred 1.5 px (the bevel). G = the glyph grown 1 px and blurred 9 px (the wider dip).
       function fontStr(p) { return `${p.weight} ${p.size}px "${p.font}"`; }
-      window.GBC_metrics = function (p) {
-        const c = document.createElement("canvas").getContext("2d");
-        c.font = fontStr(p); c.fontStretch = p.stretch || "normal"; c.direction = p.rtl ? "rtl" : "ltr";
-        const m = c.measureText(p.text);
+      function metrics(p) {
+        const m = window.MOTION.measure(p.text, p.font, p.size, p.weight, p.stretch, p.rtl);
         return { w: m.width, asc: m.fontBoundingBoxAscent, desc: m.fontBoundingBoxDescent,
                  inkL: m.actualBoundingBoxLeft, inkR: m.actualBoundingBoxRight,
                  inkA: m.actualBoundingBoxAscent, inkD: m.actualBoundingBoxDescent };
-      };
+      }
       function buildAtlas() {
-        const PAD = 40, AW = 2048;
+        const PAD = 32, AW = 2048;
         let x = 0, y = 0, rowH = 0;
         const cells = [];
         B.presses.forEach((p) => {
           window.MOTION.fitPress(p);
-          const m = window.GBC_metrics(p);
-          // origin = the text's left edge (advance box). Ink may overhang it on either side.
-          m.ox = Math.max(0, p.rtl ? m.inkL - m.w : m.inkL); m.ox = Math.ceil(m.ox);
+          const m = metrics(p);
+          m.ox = Math.ceil(Math.max(0, p.rtl ? m.inkL - m.w : m.inkL));
           m.top = Math.ceil(Math.max(m.asc, m.inkA)); m.bot = Math.ceil(Math.max(m.desc, m.inkD));
           const inkRight = p.rtl ? m.inkR + m.w : m.inkR;
           const cw = Math.ceil(m.ox + Math.max(m.w, inkRight) + 2 * PAD), ch = Math.ceil(m.top + m.bot + 2 * PAD);
           if (x + cw > AW) { x = 0; y += rowH; rowH = 0; }
           cells.push({ p, m, x, y, cw, ch }); x += cw; rowH = Math.max(rowH, ch);
         });
-        const AH = y + rowH;
+        const AH = Math.max(1, y + rowH);
         const mk = (blur, grow) => {
           const cv = document.createElement("canvas"); cv.width = AW; cv.height = AH;
           const c = cv.getContext("2d"); c.fillStyle = "#000"; c.fillRect(0, 0, AW, AH);
           c.filter = `blur(${blur}px)`; c.fillStyle = "#fff"; c.strokeStyle = "#fff"; c.lineWidth = grow * 2; c.lineJoin = "round";
           cells.forEach(({ p, m, x, y }) => {
-            c.font = fontStr(p); c.fontStretch = p.stretch || "normal"; c.direction = p.rtl ? "rtl" : "ltr"; c.textAlign = p.rtl ? "right" : "left";
-            c.textBaseline = "alphabetic";
+            c.font = fontStr(p); c.fontStretch = p.stretch || "normal"; c.direction = p.rtl ? "rtl" : "ltr";
+            c.textAlign = p.rtl ? "right" : "left"; c.textBaseline = "alphabetic";
             const bx = x + PAD + m.ox + (p.rtl ? m.w : 0), by = y + PAD + m.top;
             c.fillText(p.text, bx, by); if (grow) c.strokeText(p.text, bx, by);
           });
           return c.getImageData(0, 0, AW, AH);
         };
-        const dent = mk(6, 3), halo = mk(16, 6);
+        const bevel = mk(1.5, 1), dip = mk(9, 1);   // the bevel sits 1 px outside the ink, so its light edge shows
         const out = new ImageData(AW, AH);
-        for (let i = 0; i < AW * AH; i++) { out.data[i * 4] = dent.data[i * 4]; out.data[i * 4 + 1] = halo.data[i * 4]; out.data[i * 4 + 3] = 255; }
+        for (let i = 0; i < AW * AH; i++) { out.data[i * 4] = bevel.data[i * 4]; out.data[i * 4 + 1] = dip.data[i * 4]; out.data[i * 4 + 3] = 255; }
         cells.forEach(({ p, m, x, y, cw, ch }) => {
           const left = p.align === "right" ? p.x - m.w : p.x;
-          atlasInfo[p.id] = { atlas: [x / AW, y / AH, cw / AW, ch / AH], rect: [left - PAD - m.ox, p.baseline - m.top - PAD, cw, ch], m };
+          atlasInfo[p.id] = { atlas: [x / AW, y / AH, cw / AW, ch / AH], rect: [left - PAD - m.ox, p.baseline - m.top - PAD, cw, ch] };
         });
         return out;
       }
@@ -152,54 +174,52 @@
       function cam(t) { return [1.6 * Math.sin(2 * Math.PI * 0.4 * t), 1.2 * Math.sin(2 * Math.PI * 0.7 * t + 1.3)]; }
       window.GBC_cam = cam;
       function sheetAt(t) { let s = B.sheets[0].sheet; B.sheets.forEach((x) => { if (t >= x.t - 1e-6) s = x.sheet; }); return s; }
-      // Pulls: { t, frames, to }. Edge eases with the "move" curve; softness widens with speed (motion blur stand-in).
-      function pullAt(t) {
+      // Pull state at t: the edge eases with the "move" curve from just off the left to just off the right.
+      const EDGE0 = -40, EDGE1 = W + 40;
+      window.GBC_pullAt = function (t) {
         for (const pl of (B.pulls || [])) {
           const d = pl.frames / 30;
           if (t >= pl.t && t < pl.t + d) {
             const k = (t - pl.t) / d, e = window.MOTION.move(k);
             const prev = window.MOTION.move(Math.max(0, k - 1 / pl.frames));
-            const speed = (e - prev) * (W + 240);
-            return { to: pl.to, edge: -120 + e * (W + 240), soft: 18 + Math.min(40, Math.max(0, speed - 60) * 0.5) };
+            const speed = (e - prev) * (EDGE1 - EDGE0);
+            return { to: pl.to, edge: EDGE0 + e * (EDGE1 - EDGE0), soft: 9 + Math.min(26, speed * 0.18) };
           }
         }
         return null;
-      }
-      function ampAt(t) { if (window.BG_FREEZE_AMP) return 0; const f = Math.round(t * ENV.fps); return ENV.rms[Math.max(0, Math.min(ENV.rms.length - 1, f))] || 0; }
+      };
       const F = 1 / 30;
+      // A press fades with its ink (p.out frames), unless it is cut: covered by a Pull, it simply ends there.
       function pressState(p, t) {
-        if (t < p.t || t >= p.until + 4 * F) return [0, 0];
+        const out = (p.out || 4) * F;
+        if (t < p.t || t >= p.until + (p.cut ? 0 : out)) return 0;
         const k = Math.min(1, (t - p.t) / (3 * F));
-        let s = 1 - Math.pow(1 - k, 3);                                    // eases in over 3 frames
-        if (t > p.until) s *= 1 - Math.min(1, (t - p.until) / (4 * F));   // eases out as the word leaves
-        const halo = Math.max(0, 1 - (t - p.t) / (12 * F));                 // the wet halo fades over 12 frames
-        return [s, halo];
+        let s = 1 - Math.pow(1 - k, 3);
+        if (t > p.until) s *= 1 - Math.min(1, (t - p.until) / out);
+        return s;
       }
+      const flatCol = { plum: [0x5d / 255, 0x16 / 255, 0x4d / 255], oat: [0xe8 / 255, 0xdf / 255, 0xd0 / 255] };
 
       function draw(t) {
-        const T = t + OFF;
-        const sheet = sheetAt(T);
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[sheet + "c"]);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[sheet + "h"]);
-        const pl = pullAt(T);
+        const sheet = sheetAt(t);
+        const pl = window.GBC_pullAt(t);
         const s2 = pl ? pl.to : sheet;
-        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tex[s2 + "c"]);
-        gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tex[s2 + "h"]);
-        gl.uniform3f(gl.getUniformLocation(prog, "u_pull"), pl ? pl.edge : 0, pl ? 1 : 0, pl ? pl.soft : 1);
-        const c = cam(T);
-        gl.uniform2f(gl.getUniformLocation(prog, "u_cam"), 0.3 * c[0], 0.3 * c[1]);
-        gl.uniform1f(gl.getUniformLocation(prog, "u_amp"), ampAt(T));
-        const live = B.presses.filter((p) => pressState(p, T)[0] > 0).slice(0, 4);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[sheet]);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[s2]);
+        gl.uniform4f(U.pull, pl ? pl.edge : 0, pl ? 1 : 0, EDGE1, pl ? pl.soft : 1);
+        gl.uniform1f(U.flat, FLAT ? 1 : 0);
+        gl.uniform3fv(U.flatA, flatCol[sheet]); gl.uniform3fv(U.flatB, flatCol[s2]);
+        const c = cam(t);
+        gl.uniform2f(U.cam, 0.3 * c[0], 0.3 * c[1]);
+        const live = B.presses.filter((p) => pressState(p, t) > 0).slice(0, 4);
         const A = new Float32Array(16), R = new Float32Array(16), P = new Float32Array(16);
         live.forEach((p, i) => {
-          const a = atlasInfo[p.id], st = pressState(p, T);
+          const a = atlasInfo[p.id];
           A.set(a.atlas, i * 4);
           R.set([a.rect[0] - 0.3 * c[0], a.rect[1] - 0.3 * c[1], a.rect[2], a.rect[3]], i * 4);
-          P.set([st[0], 0, p.depth, st[1]], i * 4);
+          P.set([pressState(p, t), 0, p.depth, 0], i * 4);
         });
-        gl.uniform4fv(gl.getUniformLocation(prog, "u_pressAtlas"), A);
-        gl.uniform4fv(gl.getUniformLocation(prog, "u_pressRect"), R);
-        gl.uniform4fv(gl.getUniformLocation(prog, "u_pressParam"), P);
+        gl.uniform4fv(U.pa, A); gl.uniform4fv(U.pr, R); gl.uniform4fv(U.pp, P);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
       function renderAt(t) {
@@ -218,19 +238,27 @@
         prog = gl.createProgram();
         gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
         gl.linkProgram(prog); gl.useProgram(prog);
+        ["cam", "pull", "flat", "flatA", "flatB"].forEach((k) => { U[k] = gl.getUniformLocation(prog, "u_" + k); });
+        U.pa = gl.getUniformLocation(prog, "u_pressAtlas"); U.pr = gl.getUniformLocation(prog, "u_pressRect"); U.pp = gl.getUniformLocation(prog, "u_pressParam");
         const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
         const loc = gl.getAttribLocation(prog, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-        const imgs = await Promise.all(["plum-colour.jpg", "plum-slope.png", "oat-colour.jpg", "oat-slope.png"].map((f) => loadImg("assets/tex/" + f)));
-        tex.plumc = upload(imgs[0], 0); tex.plumh = upload(imgs[1], 1); tex.oatc = upload(imgs[2], 0); tex.oath = upload(imgs[3], 1);
+        const imgs = await Promise.all(["plum-sheet.jpg", "oat-sheet.jpg"].map((f) => loadImg("assets/tex/" + f)));
+        tex.plum = upload(imgs[0], 0); tex.oat = upload(imgs[1], 1);
         upload(buildAtlas(), 2);
+        // deckle profile as a 256 x 1 texture, 0.5 = no offset, +-16 px full scale
+        const dk = new Uint8Array(DECK_N * 4);
+        for (let i = 0; i < DECK_N; i++) { const v = Math.round(Math.max(0, Math.min(255, (deck[i] / 32 + 0.5) * 255))); dk.set([v, v, v, 255], i * 4); }
+        const dt = gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, dt);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, DECK_N, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, dk);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         gl.uniform1i(gl.getUniformLocation(prog, "u_col"), 0);
-        gl.uniform1i(gl.getUniformLocation(prog, "u_hgt"), 1);
+        gl.uniform1i(gl.getUniformLocation(prog, "u_col2"), 1);
         gl.uniform1i(gl.getUniformLocation(prog, "u_atlas"), 2);
-        gl.uniform1i(gl.getUniformLocation(prog, "u_col2"), 3);
-        gl.uniform1i(gl.getUniformLocation(prog, "u_hgt2"), 4);
+        gl.uniform1i(gl.getUniformLocation(prog, "u_deck"), 3);
         gl.viewport(0, 0, W, H);
-        ready = true; curSheet = null;
+        ready = true;
         draw(pending); lastT = pending;
         gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); // warm the software renderer
       })();
