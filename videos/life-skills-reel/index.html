@@ -106,7 +106,7 @@
         </div>
         <div id="s4-stamp" class="print" style="left:250px;top:830px;width:600px;height:300px;border:12px solid #EE842A;border-radius:28px;
              display:flex;align-items:center;justify-content:center;transform:rotate(-9deg)">
-          <div class="ink-orange" style="font-family:'Noto Nastaliq Urdu';font-weight:700;font-size:170px;line-height:1.9;padding:0 60px;margin-top:-20px;direction:rtl">نہیں</div>
+          <div class="ink-orange" style="font-family:'Noto Nastaliq Urdu';font-weight:700;font-size:170px;line-height:1.9;padding:120px 60px;margin:-120px 0 -100px;direction:rtl">نہیں</div>
         </div>
         <div id="s4-c2" class="ur" style="top:1330px;font-size:70px;color:#5D164D">پڑھائی جاتیں</div>
       </div>
@@ -117,8 +117,8 @@
         <div id="h-c1" class="ur" style="top:210px;font-size:108px;color:#F6F1E9">کتابیں پڑھنا</div>
         <div id="h-c2" class="ur" style="top:420px;font-size:70px;color:#F6F1E9">آپ کو بہت کچھ سکھا سکتا ہے</div>
         <div id="h-l" class="ur" style="top:210px;font-size:84px;color:#F6F1E9">لیکن</div>
-        <div id="h-sab" class="ur ink-orange" style="top:350px;font-size:150px">سب کچھ</div>
-        <div id="h-nahin" class="ur ink-cream" style="top:350px;font-size:150px">نہیں</div>
+        <div id="h-sab" class="ur ink-orange" style="top:230px;padding-top:120px;padding-bottom:120px;font-size:150px">سب کچھ</div>
+        <div id="h-nahin" class="ur ink-cream" style="top:230px;padding-top:120px;padding-bottom:120px;font-size:150px">نہیں</div>
         <div id="book" data-layout-ignore>
           <div class="edge" style="top:592px"></div><div class="edge" style="top:584px"></div><div class="edge" style="top:576px"></div>
           <div class="cover"></div>
@@ -193,7 +193,7 @@
         ["PHYSICS", `<rect x="40" y="60" width="90" height="60" fill="${MG}" stroke="${P}" stroke-width="5"/><path d="M140 90 H250 M232 74 L252 90 L232 106" stroke="${P}" stroke-width="6" fill="none" stroke-linecap="round"/><text x="150" y="58" font-family="Archivo GBC" font-weight="800" font-size="34" fill="${P}">F = ma</text>`],
         ["CHEMISTRY", `<path d="M80 20 H120 V60 L160 130 H40 L80 60 Z" fill="${MG}" stroke="${P}" stroke-width="5" stroke-linejoin="round"/><text x="190" y="96" font-family="Archivo GBC" font-weight="800" font-size="44" fill="${P}">H₂O</text>`],
         ["HISTORY", `<path d="M30 90 H320" stroke="${P}" stroke-width="5"/><circle cx="70" cy="90" r="14" fill="${MG}" stroke="${P}" stroke-width="5"/><circle cx="180" cy="90" r="14" fill="${O}" stroke="${P}" stroke-width="5"/><circle cx="290" cy="90" r="14" fill="${MG}" stroke="${P}" stroke-width="5"/><text x="140" y="52" font-family="Archivo GBC" font-weight="800" font-size="34" fill="${P}">1947</text>`],
-        ["URDU", `<text x="310" y="110" text-anchor="end" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="66" fill="${P}" direction="rtl">ا ب پ ت</text>`],
+        ["URDU", `<text x="175" y="108" text-anchor="middle" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="64" fill="${P}">ا ب پ ت ٹ</text>`],
         ["ENGLISH", `<text x="40" y="70" font-family="Archivo GBC" font-weight="800" font-size="40" fill="${P}">Tenses</text><text x="40" y="122" font-family="Archivo GBC" font-weight="600" font-size="28" fill="${MG}">I go · I went · I had gone</text>`],
         ["BIOLOGY", `<ellipse cx="170" cy="80" rx="120" ry="62" fill="${C}" stroke="${P}" stroke-width="5"/><circle cx="150" cy="78" r="26" fill="${MG}" stroke="${P}" stroke-width="5"/><circle cx="222" cy="60" r="8" fill="${O}"/><circle cx="96" cy="100" r="7" fill="${O}"/>`],
         ["GEOGRAPHY", `<path d="M20 130 L110 40 L160 90 L210 30 L320 130 Z" fill="${MG}" stroke="${P}" stroke-width="5" stroke-linejoin="round"/><path d="M190 54 L210 30 L230 54" fill="${C}" stroke="${P}" stroke-width="4"/>`],
@@ -335,7 +335,7 @@
       })();
 
       /* ------------------------------------------------------------------ the timeline */
-      const print = (el, t, rtl = false, fr = 12) => M.print(tl, typeof el === "string" ? $(el) : el, t, rtl, fr);
+      const print = (el, t, rtl = false, fr = 12) => { const e = typeof el === "string" ? $(el) : el; M.print(tl, e, t, rtl, fr); tl.set(e, { clipPath: "none" }, t + fr * F); };
       const press = (el, t) => M.press(tl, typeof el === "string" ? $(el) : el, t);
       const leave = (els, t, fr = 4) => M.leave(tl, (Array.isArray(els) ? els : [els]).map((e) => (typeof e === "string" ? $(e) : e)), t, fr);
       const printDown = (el, t, fr = 14) => { tl.set($(el), { opacity: 1 }, t); M.printDown(tl, $(el), t, fr); };
