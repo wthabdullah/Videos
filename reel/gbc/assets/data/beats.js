@@ -1,7 +1,7 @@
 /* Single source of timing, written by tools/build.py. Reel seconds = voiceover file seconds - 0.35. */
 window.BEATS = {
  "fps": 30,
- "hook": "A",
+ "hook": "C",
  "sheets": [
   {
    "t": 0,
@@ -36,7 +36,7 @@ window.BEATS = {
   {
    "id": "one",
    "t": 3.2,
-   "until": 3.92,
+   "until": 4.12,
    "text": "ONE",
    "font": "Archivo GBC",
    "weight": 900,
@@ -50,7 +50,7 @@ window.BEATS = {
    "depth": 0.18,
    "color": "#EE842A",
    "tex": "ink-orange",
-   "out": 4
+   "out": 1
   },
   {
    "id": "soch",

@@ -1,4 +1,5 @@
-"""Mixes the reel's soundtrack: voiceover, music bed and sound effects -> assets/audio/mix.wav.
+"""Mixes the reel's soundtrack: voiceover, music bed and sound effects -> assets/audio/mix-hook{C,D}.wav.
+Run:  python3 tools/mix.py --hook C|D   (C: the stitched bag, D: the exam sheet; the body is the same in both)
 Deterministic. Times are reel seconds (voiceover file time minus 0.35 s).
 Targets: music about 17 dB under the voice, master -14 LUFS integrated, true peak <= -1 dBTP."""
 import os, re, sys, subprocess, numpy as np
@@ -6,8 +7,9 @@ import os, re, sys, subprocess, numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = f"{ROOT}/assets/audio"
 SR, DUR = 48000, 37.0
-HOOK = "B" if "--hook" in sys.argv and sys.argv[sys.argv.index("--hook") + 1] == "B" else "A"
-OUTNAME = "mix.wav" if HOOK == "A" else "mix-hookB.wav"
+HOOK = (sys.argv[sys.argv.index("--hook") + 1] if "--hook" in sys.argv else "C").upper()
+assert HOOK in ("C", "D"), "hooks: C (stitch) or D (exam)"
+OUTNAME = f"mix-hook{HOOK}.wav"
 N = int(SR * DUR)
 
 
@@ -70,24 +72,24 @@ music *= db(auto)[:, None].astype(np.float32)
 
 # ---------------------------------------------------------------- effects (CC0, Freesound): (file, src start, length, reel t, gain dB)
 SFX = f"{A}/sfx"
-EVENTS = [
-    ("rustle_52291", 0.40, 0.90, 0.06, -26),      # newspaper settles
-    ("paperbag_264167", 0.03, 0.50, 1.71, -17),   # fold one
-    ("paperbag_51159", 0.00, 0.35, 2.31, -17),    # fold two
-    ("coin_510735", 0.25, 1.50, 3.10, -15),       # coins into the lifafa
-    ("thud_405705", 0.00, 0.60, 3.20, -12),       # ONE
+SWISH_BIG, SWISH_SOFT = (2.62, 0.36), (0.34, 0.34)    # two passes in "Wrapping cloth"
+BODY = [
     ("slide_470189", 0.00, 0.35, 4.25, -19),      # the course card prints
     ("pop_691907", 0.03, 0.40, 6.53, -17),        # سوچ
     ("whoosh_242721", 3.00, 1.30, 6.95, -17),     # Pull to oat
     ("stamp_683031", 0.12, 0.50, 7.95, -13),      # مسئلہ
     ("stamp_683031", 0.12, 0.50, 8.91, -14),      # حل
-    ("stamp_683031", 0.12, 0.50, 10.69, -12),      # بزنس
+    ("stamp_683031", 0.12, 0.50, 10.69, -12),     # بزنس
     ("slide_470189", 0.00, 0.35, 11.50, -14),     # the street prints
     ("thud_405705", 0.00, 0.60, 13.69, -17),      # PROBLEM
     ("pop_691907", 0.03, 0.40, 14.49, -18),       # the pin
-    ("paperbag_446248", 0.06, 0.80, 16.01, -17),  # newspaper folds into a bag
-    ("slide_470189", 0.00, 0.35, 17.99, -13),     # the bundle slides on
-    ("coin_823147", 0.00, 0.67, 19.15, -15),      # coins on the counter
+    ("sewing_699198", 0.04, 0.48, 16.01, -16),    # she stitches the seams
+    ("pop_691907", 0.03, 0.40, 16.30, -20),       # the handles go on
+    ("slide_470189", 0.00, 0.35, 17.18, -18),     # the stall prints
+    ("cloth_718668", *SWISH_SOFT, 17.99, -20),    # her bags go up on the rail
+    ("coin_823147", 0.00, 0.67, 19.053, -15),     # takings land on the khata: first hit at 0.04 s meets the first coin (19.093)
+    ("pen_337087", 0.00, 0.32, 19.12, -23),       # she writes the sale in
+    ("scribble_761665", 0.05, 0.10, 19.65, -22),  # and ticks it
     ("slide_470189", 0.00, 0.35, 20.10, -17),     # the three panels print
     ("slide_470189", 0.00, 0.35, 20.95, -17),
     ("slide_470189", 0.00, 0.35, 21.79, -17),
@@ -101,9 +103,22 @@ EVENTS = [
     ("thud_405705", 0.00, 0.60, 32.47, -14),      # SIGN UP
     ("slide_470189", 0.00, 0.35, 33.60, -16),     # logo card
 ]
-if HOOK == "B":
-    # Hook B has no newspaper and no coins: drop those, and give the two words their own soft pops.
-    EVENTS = [e for e in EVENTS if not (e[3] < 3.15)] + [("pop_691907", 0.03, 0.40, 0.17, -21), ("pop_691907", 0.03, 0.40, 0.89, -21)]
+HOOKS = {
+    "C": [  # the stitched bag
+        ("cloth_718668", *SWISH_SOFT, 0.03, -26),  # the swatches hang and sway
+        ("cloth_718668", *SWISH_BIG, 1.71, -17),   # کس نے کہا: they are pulled together
+        ("sewing_699198", 0.04, 0.40, 2.31, -17),  # the seams are stitched
+        ("pop_691907", 0.03, 0.40, 2.69, -19),     # the handles go on
+        ("thud_405705", 0.00, 0.60, 3.20, -12),    # ONE
+    ],
+    "D": [  # the exam sheet
+        ("scribble_761665", 0.03, 0.22, 2.66, -17),  # pick: the first bubble
+        ("scribble_761665", 0.20, 0.24, 2.89, -20),  # only: the second (the end of "only" is soft: keep it under)
+        ("marker_850820", 0.08, 0.30, 3.20, -14),  # one: "only one" is struck out, on the downbeat
+        ("thud_405705", 0.00, 0.60, 3.20, -20),
+    ],
+}
+EVENTS = HOOKS[HOOK] + BODY
 fx = np.zeros((N, 2), np.float32)
 cache = {}
 for name, s0, ln, rt, g in EVENTS:
