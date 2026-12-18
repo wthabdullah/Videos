@@ -87,6 +87,21 @@ def tear(length=0.16):
     return np.stack([x, x], 1).astype(np.float32)
 
 
+def swoosh(length=0.55, peak=0.6, lo=120, hi=1400):
+    """A soft air movement, no hiss: low-band noise under a smooth rise-and-fall, brightening slightly to the peak."""
+    n = int(length * SR)
+    x = rng.standard_normal(n)
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / SR)
+    X *= ((f > lo) & (f < hi)) * np.exp(-f / 900)
+    x = np.fft.irfft(X, n)
+    u = np.linspace(0, 1, n)
+    env = np.where(u < peak, (u / peak) ** 2, ((1 - u) / (1 - peak)) ** 1.5)
+    x *= env; x /= np.abs(x).max() + 1e-9
+    k = int(0.004 * SR); y = x.copy()                    # a touch of width: right channel 4 ms late
+    y[k:] = x[:-k]; y[:k] = 0
+    return np.stack([x, y], 1).astype(np.float32)
+
+
 # ---------------------------------------------------------------- voice
 vo = load(f"{A}/vo.wav")[:N]
 voice = np.zeros((N, 2), np.float32); voice[: len(vo)] = vo
@@ -116,12 +131,13 @@ for i, (s, d) in enumerate(FLIPS):
     place(fx, flick() * db(g), s + d / 2 - 0.01)
 place(fx, turn() * db(-21), 2.44)                         # the last slow turn
 place(fx, tear() * db(-20), 2.99)                         # the bubble gives way
+place(fx, swoosh(0.62, 0.70) * db(-24), 3.98)             # through the hole: peaks as the hole fills the frame (4.42)
+place(fx, swoosh(0.55, 0.55) * db(-27), 23.88)            # Pull to plum: peaks as the sheet crosses the middle
 
 EVENTS = [  # (file, src start, length, reel t, gain dB)
     ("thud_405705", 0.00, 0.60, 0.00, -17),       # the book, frame one
     ("pop_691907", 0.03, 0.40, 3.00, -17),        # سب: the piece pops out
     ("thud_405705", 0.00, 0.60, 3.72, -11),       # نہیں
-    ("whoosh_242721", 3.00, 1.30, 3.92, -14),     # through the hole
     ("pop_691907", 0.03, 0.40, 6.62, -21),        # CONFIDENTLY
     ("thud_405705", 0.00, 0.60, 7.24, -21),       # PRESENT
     ("slide_470189", 0.00, 0.40, 7.64, -23),      # ...and it drains away
@@ -139,7 +155,6 @@ EVENTS = [  # (file, src start, length, reel t, gain dB)
     ("slide_470189", 0.00, 0.40, 22.62, -16),     # timetable prints
     ("stamp_683031", 0.12, 0.50, 23.32, -11),     # نہیں stamped
     ("thud_879272", 0.00, 0.53, 23.32, -15),
-    ("whoosh_242721", 3.00, 1.30, 23.86, -17),    # Pull to plum
     ("slide_470189", 0.00, 0.40, 24.80, -18),     # VSO logo
     ("thud_405705", 0.00, 0.60, 25.84, -19),      # LIFE
     ("thud_405705", 0.00, 0.60, 26.08, -18),      # SKILLS
