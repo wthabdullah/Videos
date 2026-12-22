@@ -60,15 +60,15 @@ const P=[[0,-10,-215,60,.68,-24,20,15],[1.3,0,-190,0,.545,-17,12,10],[4.25,0,-18
 [4.95,-262,215,20,.93,-7,9,-3],[8.15,-268,230,20,.96,-3,-5,-1.5],
 [8.85,0,20,40,.87,-4,186,91],[13.9,0,20,20,.9,3,174,89],
 [14.52,30,-465,0,.56,-20,360,-12],[16.45,0,-450,0,.585,-12,376,-7],
-[17.05,0,20,40,.9,-3,543,90],[18.25,0,20,20,.915,2,537,90],[18.95,0,20,30,.9,-2,543,270],[19.95,0,20,20,.915,2,537,270],
-[20.4,0,20,40,.9,-3,720,450],[21.04,0,20,40,.91,0,720,450],[22.1,0,20,20,.925,0,720,450],
+[17.05,0,20,40,.9,-3,543,90],[18.25,0,20,20,.915,2,537,90],[18.95,0,20,30,.9,-2,543,270],[19.86,0,20,20,.915,2,537,270],
+[20.58,0,20,40,.9,-3,720,450],[21.04,0,20,40,.91,0,720,450],[22.1,0,20,20,.925,0,720,450],
 [22.62,-262,60,20,.93,-6,908,360],[23.6,-268,60,20,.96,-3,896,361],[24.15,0,470,20,.55,-13,898,352],[27.7,0,470,10,.565,-8,908,354]];
 // One continuous curve through every key (monotone cubic): no stop between a drift and the move after it, no overshoot.
 const M=P.map((p,i)=>p.map((_,k)=>{const d=j=>(P[j+1][k]-P[j][k])/(P[j+1][0]-P[j][0]);if(i==0)return d(0)*1.8;if(i==P.length-1)return 0;const a=d(i-1),b=d(i);return a*b<=0?0:2*a*b/(a+b)}));
 const pose=t=>{let i=0;while(i<P.length-2&&t>=P[i+1][0])i++;const a=P[i],b=P[i+1],L=b[0]-a[0],q=cl((t-a[0])/L),q2=q*q,q3=q2*q;
  const o=a.map((v,k)=>(2*q3-3*q2+1)*v+(q3-2*q2+q)*L*M[i][k]+(3*q2-2*q3)*b[k]+(q3-q2)*L*M[i+1][k]);
  if(a[0]==18.25){const m=Math.sin(Math.PI*q)**2;o[4]-=.34*m;o[3]+=140*m;o[5]-=7*m}return o};
-const bgs=[[0,'#5D164D',0],[8.5,'#A7248D',0],[14.21,'#F6F1E9',1],[16.75,'#A7248D',0],[20.18,'#F6F1E9',1],[22.36,'#5D164D',0],[23.86,'#F6F1E9',1]];
+const bgs=[[0,'#5D164D',0],[8.5,'#A7248D',0],[14.21,'#F6F1E9',1],[16.75,'#A7248D',0],[20.22,'#F6F1E9',1],[22.36,'#5D164D',0],[23.86,'#F6F1E9',1]];
 const S=[['u1',0,4.55],['u2',4.55,8.3],['u4',14.21,16.75],['u7',23.7,99]];
 const rg=$('ros').getContext('2d');let lastBg=-1;const memo={};
 const set=(n,key,f)=>{if(memo[n]!==key){f();texes[n].needsUpdate=true;memo[n]=key}};
@@ -86,7 +86,7 @@ window.seek=t=>{
  set('front',[nameP,ac,cur]+'',()=>Cd.front(texes.front.image,{name:t<4.6?0:nm,active:ac,cur}));
  if(t<15){const p=[pr(t,9.85,.5),pr(t,10.3,.25),pr(t,11.2,.55),pr(t,11.78,.28),pr(t,12.5,.42),pr(t,12.95,.6),pr(t,8.72,.75)];set('back',p+'',()=>Cd.back(texes.back.image,p))}
  set('split','1',()=>Cd.split(texes.split.image));
- if(t>17.5){const tp=pr(t,20.36,.6),q=cl((t-20.98)/.13),st=t<20.98?0:1+.7*(1-q*q);set('plum',[tp,st]+'',()=>Cd.plum(texes.plum.image,{top:tp,stamp:st}))}
+ if(t>17.5){const tp=pr(t,20.42,.55),q=cl((t-20.98)/.13),st=t<20.98?0:1+.7*(1-q*q);set('plum',[tp,st]+'',()=>Cd.plum(texes.plum.image,{top:tp,stamp:st}))}
  for(const[m,n]of[[A,a],[B,bb]])if(m.material.map!==texes[n]){m.material.map=texes[n];m.material.needsUpdate=true}
  fA.visible=a=='front';fB.visible=bb=='front';
  const p=pose(t);rb.rotation=(p[6]*9+p[5]*7)*D;const hit=(h,k,am)=>t>h?am*Math.exp(-(t-h)*k):0;
