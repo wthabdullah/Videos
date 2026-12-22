@@ -26,10 +26,10 @@ SOUND EFFECTS
 - Page flicks, the last page turn and the paper tear are synthesised in tools/mix.py (seeded noise). No third-party audio.
 
 LOGOS
-- VSO, PMYP, UK International Development, Bargad, as on v1.
+- VSO, PMYP, UK International Development, Bargad. UK International Development and Bargad confirmed as partners on
+  this course by the project lead, 22 December 2026.
 
 TO CONFIRM BEFORE POSTING
-- [verify] Logo set: the voiceover only names VSO and the PMYP Hub. Remove any partner not on this course.
 - "Free certificate" was supplied by the project lead; the voiceover does not say it. The LMS shows a Certificate link
   on the passed Life Skill Training course.
 - Urdu written for the screen, not spoken: "اس کتاب میں کچھ غائب ہے". Needs an Urdu reader.
