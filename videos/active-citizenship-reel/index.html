@@ -39,11 +39,11 @@ const{cl,io}=Cd,$=i=>document.getElementById(i),D=Math.PI/180;
 await Promise.all(['700 99px N','900 99px A','400 99px Mo'].map(f=>document.fonts.load(f,f.includes('N')?'شہری':'ABC')));
 document.querySelectorAll('[data-fit]').forEach(e=>{e.style.fontSize='100px';e.style.fontSize=100*e.dataset.fit/e.offsetWidth+'px'});
 {const g=$('gr').getContext('2d'),d=g.createImageData(1080,1920);let s=5;for(let i=0;i<d.data.length;i+=4){s=s*16807%2147483647;const v=128+(s%90-45);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0)}
-const R=new T.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.NoToneMapping;
+const R=new T.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);R.shadowMap.enabled=true;R.shadowMap.type=T.VSMShadowMap;R.toneMapping=T.NoToneMapping;
 const sc=new T.Scene(),FOV=26,dist=960/Math.tan(FOV/2*D),cam=new T.PerspectiveCamera(FOV,1080/1920,500,9000);cam.position.z=dist;
 const pm=new T.PMREMGenerator(R);sc.environment=pm.fromScene(new RoomEnvironment(),.02).texture;sc.environmentIntensity=.3;
 // one soft key made of six jittered lights, so shadows blur as the card lifts
-for(let i=0;i<6;i++){const a=i*Math.PI/3,l=new T.DirectionalLight(0xfff6ee,.4);l.position.set(-1100+230*Math.cos(a),1500+230*Math.sin(a),2600);l.castShadow=true;l.shadow.mapSize.set(1024,1024);Object.assign(l.shadow.camera,{left:-1500,right:1500,top:1700,bottom:-1700,near:300,far:5500});l.shadow.radius=8;l.shadow.bias=-.002;sc.add(l)}
+for(let i=0;i<6;i++){const a=i*Math.PI/3,l=new T.DirectionalLight(0xfff6ee,.4);l.position.set(-1100+230*Math.cos(a),1500+230*Math.sin(a),2600);l.castShadow=true;l.shadow.mapSize.set(1024,1024);Object.assign(l.shadow.camera,{left:-1500,right:1500,top:1700,bottom:-1700,near:300,far:5500});l.shadow.radius=9;l.shadow.blurSamples=16;l.shadow.bias=-.0005;sc.add(l)}
 const fl=new T.Mesh(new T.PlaneGeometry(6000,6000),new T.ShadowMaterial({color:0x1a0416,opacity:.5}));fl.receiveShadow=true;fl.position.z=-60;sc.add(fl);
 const rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
 const{W,H}=Cd,TH=17,card=new T.Group(),inner=new T.Group();card.add(inner);sc.add(card);
@@ -63,7 +63,11 @@ const P=[[0,-10,-215,60,.68,-24,20,15],[1.3,0,-190,0,.545,-17,12,10],[4.25,0,-18
 [17.05,0,20,40,.9,-3,543,90],[18.25,0,20,20,.915,2,537,90],[18.95,0,20,30,.9,-2,543,270],[19.95,0,20,20,.915,2,537,270],
 [20.4,0,20,40,.9,-3,720,450],[21.04,0,20,40,.91,0,720,450],[22.1,0,20,20,.925,0,720,450],
 [22.62,-262,60,20,.93,-6,908,360],[23.6,-268,60,20,.96,-3,896,361],[24.15,0,470,20,.55,-13,898,352],[27.7,0,470,10,.565,-8,908,354]];
-const pose=t=>{let i=0;while(i<P.length-2&&t>=P[i+1][0])i++;const a=P[i],b=P[i+1],L=b[0]-a[0];let q=cl((t-a[0])/L);q=i==0?1-Math.pow(1-q,3):L<1?io(q):q*q*(3-2*q)*.35+q*.65;const o=a.map((v,k)=>v+(b[k]-v)*q);if(a[0]==18.25){const m=Math.sin(Math.PI*q);o[4]-=.33*m;o[3]+=140*m;o[5]-=7*m}return o};
+// One continuous curve through every key (monotone cubic): no stop between a drift and the move after it, no overshoot.
+const M=P.map((p,i)=>p.map((_,k)=>{const d=j=>(P[j+1][k]-P[j][k])/(P[j+1][0]-P[j][0]);if(i==0)return d(0)*1.8;if(i==P.length-1)return 0;const a=d(i-1),b=d(i);return a*b<=0?0:2*a*b/(a+b)}));
+const pose=t=>{let i=0;while(i<P.length-2&&t>=P[i+1][0])i++;const a=P[i],b=P[i+1],L=b[0]-a[0],q=cl((t-a[0])/L),q2=q*q,q3=q2*q;
+ const o=a.map((v,k)=>(2*q3-3*q2+1)*v+(q3-2*q2+q)*L*M[i][k]+(3*q2-2*q3)*b[k]+(q3-q2)*L*M[i+1][k]);
+ if(a[0]==18.25){const m=Math.sin(Math.PI*q)**2;o[4]-=.34*m;o[3]+=140*m;o[5]-=7*m}return o};
 const bgs=[[0,'#5D164D',0],[8.5,'#A7248D',0],[14.21,'#F6F1E9',1],[16.75,'#A7248D',0],[20.18,'#F6F1E9',1],[22.36,'#5D164D',0],[23.86,'#F6F1E9',1]];
 const S=[['u1',0,4.55],['u2',4.55,8.3],['u4',14.21,16.75],['u7',23.7,99]];
 const rg=$('ros').getContext('2d');let lastBg=-1;const memo={};
@@ -87,11 +91,11 @@ window.seek=t=>{
  fA.visible=a=='front';fB.visible=bb=='front';
  const p=pose(t);rb.rotation=(p[6]*9+p[5]*7)*D;const hit=(h,k,am)=>t>h?am*Math.exp(-(t-h)*k):0;
  const s1=hit(21.11,9,1),kn=hit(3.42,8,1);
- card.position.set(p[1]+s1*16*Math.sin(t*95),p[2]+s1*13*Math.cos(t*80),p[3]);
- card.rotation.z=(p[7]+s1*1.6*Math.sin(t*60))*D;card.rotation.x=p[5]*D;inner.rotation.y=p[6]*D;card.scale.setScalar(p[4]*(1-.05*s1+.035*kn));
+ card.position.set(p[1]+s1*7*Math.sin((t-21.11)*42),p[2]-s1*9*Math.sin((t-21.11)*34),p[3]);
+ card.rotation.z=(p[7]+s1*.8*Math.sin((t-21.11)*38))*D;card.rotation.x=p[5]*D;inner.rotation.y=p[6]*D;card.scale.setScalar(p[4]*(1-.05*s1*Math.sin(cl((t-21.11)/.05)*Math.PI/2)+.03*kn*Math.sin(cl((t-3.42)/.07)*Math.PI/2)));
  // keep the lowest corner off the ground during turns
- const ry=p[6]*D,rx=p[5]*D;card.position.z+=p[4]*(Math.abs(Math.sin(ry))*(Math.abs(Math.cos(0))*W/2)*.55+Math.abs(Math.sin(rx))*H/2);
- cam.position.x=s1*9*Math.sin(t*70);R.render(sc,cam);R.getContext().finish()};
+ const ry=p[6]*D,rx=p[5]*D;card.position.z+=p[4]*(Math.sin(ry)**2*W/2*.55+Math.sin(rx)**2*H);
+ R.render(sc,cam);R.getContext().finish()};
 window.seek(+(location.hash.slice(1)||0));window.ready=1;
 if(location.search=='?play'){const a=new Audio('renders/active-citizenship-reel.mp4');document.onclick=()=>a.play();const f=()=>{seek(a.currentTime);requestAnimationFrame(f)};f()}
 </script>

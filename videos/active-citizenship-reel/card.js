@@ -11,7 +11,6 @@ function la(g,s,x,y,px,col,wt=700,al='left',sp=0,f='A'){g.font=`${wt} ${px}px ${
 // writes right to left, nib-angled edge
 export function write(g,s,x,y,px,col,p,al='right'){if(p<=0)return;g.save();if(p<1){g.font=`700 ${px}px N`;g.direction='rtl';const w=g.measureText(s).width+px*.7,r=(al=='center'?x+w/2:x+px*.3),e=r-w*p;g.beginPath();g.moveTo(r+60,y-px*2);g.lineTo(e+px*.35,y-px*2);g.lineTo(e-px*.2,y+px*1.4);g.lineTo(r+60,y+px*1.4);g.clip()}ur(g,s,x,y,px,col,al);g.restore()}
 function paper(g,w,h,c1,c2,c3){const l=g.createLinearGradient(0,0,w,h);l.addColorStop(0,c1);l.addColorStop(.55,c2);l.addColorStop(1,c3);g.fillStyle=l;g.fillRect(0,0,w,h)}
-function micro(g,x,y,w,col){g.save();g.beginPath();g.rect(x,y-14,w,20);g.clip();la(g,'ACTIVE CITIZENSHIP · '.repeat(20),x,y,10.5,col,600,'left',.6);g.restore()}
 function engraved(g,x,y,w,h){ // banknote-style portrait: line weight follows light on a simple bust. Nobody in particular.
  g.save();g.beginPath();g.roundRect(x,y,w,h,10);g.clip();const l=g.createLinearGradient(x,y,x,y+h);l.addColorStop(0,'#d5e2d3');l.addColorStop(1,'#eef0e2');g.fillStyle=l;g.fillRect(x,y,w,h);
  const ell=(u,v,cx,cy,rx,ry,rz)=>{const a=(u-cx)/rx,b=(v-cy)/ry,q=1-a*a-b*b;if(q<=0)return null;const z=Math.sqrt(q);let n=[a/rx,b/ry,z/rz],m=Math.hypot(...n);return[n[0]/m,n[1]/m,n[2]/m]};
@@ -32,15 +31,15 @@ const start=(c,b)=>{const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.glo
 export function front(c,{name=1,active=0,cur=0}){const b=base('front',g=>{
   paper(g,W,H,'#cfe0cc','#ecefdd','#e4d6d6');waves(g,W,H,G,.3);waves(g,W,H,M,.12,17,2);rosette(g,1080,610,520,G,.17,14);
   const l=g.createLinearGradient(0,0,W,0);l.addColorStop(0,G);l.addColorStop(1,'#2c7358');g.fillStyle=l;g.fillRect(0,0,W,206);g.save();g.beginPath();g.rect(0,0,W,206);g.clip();rosette(g,820,100,330,'#cfe0cc',.25,16);g.restore();
-  ur(g,'شناختی کارڈ',1622,122,82,'#f4f3e6');la(g,'IDENTITY CARD',90,126,50,'#f4f3e6',750,'left',3);micro(g,0,232,W,GD);
+  ur(g,'شناختی کارڈ',1622,122,82,'#f4f3e6');la(g,'IDENTITY CARD',90,126,50,'#f4f3e6',750,'left',3);
   engraved(g,90,290,400,500);chip(g,90,838);
   ur(g,'نام',1622,335,46,G);ur(g,'شخصیت',1622,668,46,G);
   g.strokeStyle=GD;g.lineWidth=2.5;[552,880].forEach(y=>{g.beginPath();g.moveTo(570,y);g.lineTo(1622,y);g.stroke()});
-  la(g,'XXXXX-XXXXXXX-X',570,985,66,GD,400,'left',0,'Mo');micro(g,570,1044,1052,GD)});
+  la(g,'XXXXX-XXXXXXX-X',570,994,66,GD,400,'left',0,'Mo');});
  const g=start(c,b);write(g,'آپ کا نام',1520,480,142,INK,name);write(g,'فعال شہری',1440,812,142,M,active);if(cur){g.fillStyle=INK;g.fillRect(1420,742,7,118)}return c}
 const portrait=g=>{g.translate(W,0);g.rotate(Math.PI/2)}; // art below is 1080 wide, 1712 tall
 export function back(c,p){const b=base('back',g=>{portrait(g);paper(g,H,W,'#e9eedd','#f3f0e2','#d9e5d3');waves(g,H,W,G,.26);rosette(g,250,1240,620,G,.15,14);g.fillStyle='#26201f';g.fillRect(0,0,H,0);
-  g.strokeStyle=GD;g.lineWidth=3;[640,1120,1600].forEach(y=>{g.beginPath();g.moveTo(90,y);g.lineTo(990,y);g.stroke()});micro(g,90,1660,900,GD)});
+  g.strokeStyle=GD;g.lineWidth=3;[640,1120,1600].forEach(y=>{g.beginPath();g.moveTo(90,y);g.lineTo(990,y);g.stroke()});});
  const g=start(c,b);portrait(g);
  write(g,'اصل شہری وہ ہے جو',990,150,64,G,p[6]);
  write(g,'حقوق',960,470,196,P,p[0]);write(g,'جانے',240,585,74,G,p[1]);
@@ -50,9 +49,14 @@ export function split(c){const b=base('split',g=>{portrait(g);const half=(bg,fg,
   half(P,C,'ملک','آپ کے لیے کیا کرتا ہے',C,C);g.translate(H,W);g.rotate(Math.PI);half('#eef0e0',P,'آپ','ملک کے لیے کیا کر سکتے ہیں',M,G)});start(c,b);return c}
 export function plum(c,{top=0,stamp=0}){const b=base('plum',g=>{portrait(g);g.fillStyle=P;g.fillRect(0,0,H,W);waves(g,H,W,C,.13,13);rosette(g,540,1010,640,C,.09,16)});
  const g=start(c,b);portrait(g);write(g,'وہ بھی بالکل',990,330,138,C,top);
- if(stamp){g.save();g.translate(540,1010);g.rotate(-.13);g.scale(stamp,stamp);g.globalAlpha=stamp>1.02?.75:1;g.drawImage(stampArt(),-470,-430,940,860);g.restore()}return c}
-function stampArt(){if(memo.st)return memo.st;const c=document.createElement('canvas');c.width=1880;c.height=1720;const g=c.getContext('2d');g.scale(2,2);g.strokeStyle=O;g.lineWidth=26;g.strokeRect(40,40,860,780);g.lineWidth=6;g.strokeRect(70,70,800,720);ur(g,'مفت',470,530,430,O,'center');
- g.globalCompositeOperation='destination-out';const r=rnd(7);for(let i=0;i<5200;i++){g.globalAlpha=.25+.75*r();g.beginPath();g.ellipse(r()*940,r()*860,.5+r()*r()*4,.5+r()*2.2,r()*3,0,7);g.fill()}for(let i=0;i<9;i++){const x=r()*940,y=r()*860,R=70+r()*110,q=g.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,'rgba(0,0,0,.42)');q.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=1;g.fillStyle=q;g.fillRect(0,0,940,860)}return memo.st=c}
+ if(stamp){g.save();g.translate(540,1010);g.rotate(-.1);g.scale(stamp,stamp);g.globalAlpha=cl(1-(stamp-1)*.9);g.drawImage(stampArt(),-470,-430,940,860);g.restore()}return c}
+function stampArt(){if(memo.st)return memo.st; // solid block, word cut out of it, centred on the word's real ink edges
+ const c=document.createElement('canvas');c.width=1880;c.height=1720;const g=c.getContext('2d');g.scale(2,2);
+ const bw=850,bh=600,x=45,y=130,px0=300;g.font=`700 ${px0}px N`;g.direction='rtl';g.textAlign='right';const m=g.measureText('مفت'),iw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,ih=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+ const k=Math.min((bw-140)/iw,(bh-130)/ih),px=px0*k;g.fillStyle=O;g.beginPath();g.roundRect(x,y,bw,bh,16);g.fill();
+ g.globalCompositeOperation='destination-out';g.lineWidth=7;g.strokeStyle='#000';g.beginPath();g.roundRect(x+24,y+24,bw-48,bh-48,6);g.stroke();
+ ur(g,'مفت',x+bw/2+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2*k,y+bh/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2*k,px,'#000');
+ const r=rnd(7);for(let i=0;i<900;i++){g.globalAlpha=.2+.6*r();g.beginPath();g.ellipse(r()*940,r()*860,.5+r()*r()*2.6,.5+r()*1.4,r()*3,0,7);g.fill()}return memo.st=c}
 export function rough(){const c=document.createElement('canvas');c.width=2048;c.height=1292;const g=c.getContext('2d'),r=rnd(3);g.fillStyle='rgb(105,105,105)';g.fillRect(0,0,2048,1292);
  for(let i=0;i<26;i++){const x=r()*2048,y=r()*1292,R=90+r()*260,q=g.createRadialGradient(x,y,0,x,y,R),v=r()>.5?170:60;q.addColorStop(0,`rgba(${v},${v},${v},.3)`);q.addColorStop(1,`rgba(${v},${v},${v},0)`);g.fillStyle=q;g.fillRect(0,0,2048,1292)}
  for(let i=0;i<420;i++){const x=r()*2048,y=r()*1292,a=r()*6.3,l=20+r()*r()*420,b=(r()-.5)*40;g.strokeStyle=`rgba(230,230,230,${.12+r()*.5})`;g.lineWidth=.5+r();g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+Math.cos(a)*l/2+b,y+Math.sin(a)*l/2+b,x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}return c}
