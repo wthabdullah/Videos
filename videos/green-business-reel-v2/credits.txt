@@ -1,0 +1,44 @@
+Green Business Course reel v2: credits and licences
+
+MUSIC
+- "Sounds of the Middle East" by Julius Nox (Jamendo artist "Giulio's Page"), https://www.jamendo.com/track/2179913
+  Licence: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Used from 2:06.95 to the track's end, level and
+  dips changed in the mix. Attribution line for the post caption:
+  Music: "Sounds of the Middle East" by Julius Nox (Jamendo), CC BY 3.0
+
+SOUND EFFECTS (all CC0 1.0, Freesound; trimmed, levelled and placed by tools/mix.py)
+- sewing_699198    https://freesound.org/people/Rudmer_Rotteveel/sounds/699198/  by Rudmer_Rotteveel  the seams are stitched (Hook C, and her bag at 0:16)
+- cloth_718668     https://freesound.org/people/ChuckleNutsDev/sounds/718668/  by ChuckleNutsDev  the swatches sway and are pulled together (Hook C); her bags go up on the rail
+- scribble_761665  https://freesound.org/people/JellyDaisies/sounds/761665/  by JellyDaisies  the two bubbles are filled (Hook D); the tick in her khata
+- marker_850820    https://freesound.org/people/Sadiquecat/sounds/850820/  by Sadiquecat  "only one" is struck out (Hook D)
+- pen_337087       https://freesound.org/people/Anthousai/sounds/337087/  by Anthousai  she writes the sale into her khata
+- coin_823147      https://freesound.org/people/SpinOpel/sounds/823147/  by SpinOpel  takings land on the khata
+- thud_405705      https://freesound.org/people/apinasaundi/sounds/405705/  by apinasaundi  ONE (Hook C), the strike (Hook D, soft), PROBLEM, SIGN UP
+- thud_879272      https://freesound.org/people/Qvantor/sounds/879272/  by Qvantor  FREE
+- stamp_683031     https://freesound.org/people/mpuffenbarger/sounds/683031/  by mpuffenbarger  the three stamps, the step seals 1-3, FREE
+- pop_691907       https://freesound.org/people/hollandm/sounds/691907/  by hollandm  the handles go on (Hook C, 0:16), سوچ, the pin
+- whoosh_242721    https://freesound.org/people/sergeeo/sounds/242721/  by sergeeo  the two Pulls
+- slide_470189     https://freesound.org/people/Atrius1/sounds/470189/  by Atrius1  prints landing (card, street, stall, panels, hub, logos)
+
+TEXTURES
+- All generated in this project, seeded and deterministic (tools/bake_paper2.py): the plum and oat paper stocks
+  and the grain (assets/tex/). No third-party textures.
+- Grain tile (assets/tex/grain-512.png): generated in this project, seeded noise.
+
+FONTS (SIL Open Font License 1.1, via Fontsource npm packages; licence files in assets/fonts/)
+- Archivo (variable, width and weight axes)
+- Noto Nastaliq Urdu (Regular, Bold)
+
+OWN MATERIAL
+- Voiceover: project recording (audio/final_combined.wav).
+- Screen recordings of pmyp.gov.pk (Digital Youth Hub homepage; the course catalogue card, upscaled 2x for print).
+  Cropped so no learner name or email appears.
+- Logos: VSO, PMYP, UK International Development, Bargad, cleared by the project.
+- Illustrations: drawn in code for this reel (tools/art.py, tools/cloth.py, tools/build.py). The khata's writing is unreadable
+  scribble on purpose: no figures are shown, so none are claimed.
+
+CHECK BEFORE POSTING
+- [verify] An Urdu reader has read every Urdu line, above all the end-card question, which is new and not in the voiceover.
+- [verify] "Certified": said in the voiceover; confirm the course gives a certificate.
+- [verify] 55 minutes: from the course card on the Hub; confirm it is still listed that way.
+- [verify] The course can be found from pmyp.gov.pk.
