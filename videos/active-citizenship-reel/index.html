@@ -17,6 +17,8 @@ body>*{position:absolute;left:0;top:0}#gl{width:1080px;height:1920px}
  <div class=u data-r="1.6,.5" style="right:84px;top:440px;font-size:122px">کا مطلب صرف</div>
  <div class=u data-r="3.3,.4" style="right:84px;top:1405px;font-size:118px"><span class=l style="font-size:104px;letter-spacing:0;font-stretch:112%;vertical-align:.08em;margin-left:.22em">CNIC</span>ہونا ہے؟</div></div>
 <div class=s id=u2 style="z-index:2;color:var(--c)">
+ <div id=c1><div class=u data-r="5.45,.5" style="position:absolute;right:84px;top:1300px;font-size:104px">آپ کا نام ضرور</div>
+ <div class=u data-r="6.0,.4" style="position:absolute;right:84px;top:1475px;font-size:104px">لکھا ہوتا ہے</div></div>
  <div class=u data-r="7.2,.55" style="right:84px;top:1300px;font-size:104px">لیکن آپ کی شخصیت</div>
  <div class=u data-r="8.0,.18" style="right:84px;top:1475px;font-size:128px">نہیں</div></div>
 <div class=s id=u4>
@@ -52,23 +54,23 @@ const rough=new T.CanvasTexture(Cd.rough());
 const tex=()=>{const t=new T.CanvasTexture(Cd.canvas());t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t};
 const texes={front:tex(),back:tex(),split:tex(),plum:tex()};
 const fg=new T.ShapeGeometry(rr(W-3,H-3,62),24);{const p=fg.attributes.position,u=fg.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/W+.5,p.getY(i)/H+.5)}
-const mat=()=>new T.MeshPhysicalMaterial({roughness:.95,roughnessMap:rough,bumpMap:rough,bumpScale:.6,specularIntensity:.45,clearcoat:.16,clearcoatRoughness:.3,clearcoatRoughnessMap:rough});
+const mat=()=>new T.MeshPhysicalMaterial({color:0xf1f1f1,roughness:.95,roughnessMap:rough,bumpMap:rough,bumpScale:.6,specularIntensity:.45,clearcoat:.16,clearcoatRoughness:.3,clearcoatRoughnessMap:rough});
 const A=new T.Mesh(fg,mat()),B=new T.Mesh(fg,mat());A.position.z=TH/2+.6;B.position.z=-TH/2-.6;B.rotation.y=Math.PI;inner.add(A,B);
-const rb=new T.CanvasTexture(Cd.rainbow());rb.colorSpace=T.SRGBColorSpace;rb.center.set(.5,.5);const ft=new T.CanvasTexture(Cd.foil()),foil=side=>{const m=new T.Mesh(new T.PlaneGeometry(250,250),new T.MeshPhysicalMaterial({color:0xffffff,map:rb,metalness:.25,roughness:.3,alphaMap:ft,transparent:true,opacity:.95,envMapIntensity:2,polygonOffset:true,polygonOffsetFactor:-2}));m.position.set(490-W/2,H/2-720,.8);side.add(m);return m},fA=foil(A),fB=foil(B);
+const rb=new T.CanvasTexture(Cd.rainbow());rb.colorSpace=T.SRGBColorSpace;rb.center.set(.5,.5);const ft=new T.CanvasTexture(Cd.foil()),foil=side=>{const m=new T.Mesh(new T.PlaneGeometry(210,210),new T.MeshPhysicalMaterial({color:0xffffff,map:rb,metalness:.25,roughness:.3,alphaMap:ft,transparent:true,opacity:.95,envMapIntensity:2,polygonOffset:true,polygonOffsetFactor:-2}));m.position.set(436-W/2,H/2-690,.8);side.add(m);return m},fA=foil(A),fB=foil(B);
 // t, x, y, z, scale, tiltX, turnY, spinZ
 const P=[[0,-10,-215,60,.68,-24,20,15],[1.3,0,-190,0,.545,-17,12,10],[4.25,0,-180,0,.565,-10,-10,7],
-[4.95,-262,215,20,.93,-7,9,-3],[8.15,-268,230,20,.96,-3,-5,-1.5],
+[4.95,-200,200,20,.92,-7,9,-3],[8.15,-204,216,20,.95,-3,-5,-1.5],
 [8.85,0,20,40,.87,-4,186,91],[13.9,0,20,20,.9,3,174,89],
 [14.52,30,-465,0,.56,-20,360,-12],[16.45,0,-450,0,.585,-12,376,-7],
 [17.05,0,20,40,.9,-3,543,90],[18.25,0,20,20,.915,2,537,90],[18.95,0,20,30,.9,-2,543,270],[19.86,0,20,20,.915,2,537,270],
-[20.58,0,20,40,.9,-3,720,450],[21.04,0,20,40,.91,0,720,450],[22.1,0,20,20,.925,0,720,450],
-[22.62,-262,60,20,.93,-6,908,360],[23.6,-268,60,20,.96,-3,896,361],[24.15,0,470,20,.55,-13,898,352],[27.7,0,470,10,.565,-8,908,354]];
+[20.58,0,20,40,.9,-3,720,450],[21.04,0,20,40,.91,0,720,450],[21.86,0,20,20,.92,0,720,450],
+[22.4,-200,20,20,.92,-6,908,360],[23.6,-204,20,20,.95,-3,896,361],[24.15,0,470,20,.55,-13,898,352],[27.7,0,470,10,.565,-8,908,354]];
 // One continuous curve through every key (monotone cubic): no stop between a drift and the move after it, no overshoot.
 const M=P.map((p,i)=>p.map((_,k)=>{const d=j=>(P[j+1][k]-P[j][k])/(P[j+1][0]-P[j][0]);if(i==0)return d(0)*1.8;if(i==P.length-1)return 0;const a=d(i-1),b=d(i);return a*b<=0?0:2*a*b/(a+b)}));
 const pose=t=>{let i=0;while(i<P.length-2&&t>=P[i+1][0])i++;const a=P[i],b=P[i+1],L=b[0]-a[0],q=cl((t-a[0])/L),q2=q*q,q3=q2*q;
  const o=a.map((v,k)=>(2*q3-3*q2+1)*v+(q3-2*q2+q)*L*M[i][k]+(3*q2-2*q3)*b[k]+(q3-q2)*L*M[i+1][k]);
  if(a[0]==18.25){const m=Math.sin(Math.PI*q)**2;o[4]-=.34*m;o[3]+=140*m;o[5]-=7*m}return o};
-const bgs=[[0,'#5D164D',0],[8.5,'#A7248D',0],[14.21,'#F6F1E9',1],[16.75,'#A7248D',0],[20.22,'#F6F1E9',1],[22.36,'#5D164D',0],[23.86,'#F6F1E9',1]];
+const bgs=[[0,'#5D164D',0],[8.5,'#A7248D',0],[14.21,'#F6F1E9',1],[16.75,'#A7248D',0],[20.22,'#F6F1E9',1],[22.13,'#5D164D',0],[23.86,'#F6F1E9',1]];
 const S=[['u1',0,4.55],['u2',4.55,8.3],['u4',14.21,16.75],['u7',23.7,99]];
 const rg=$('ros').getContext('2d');let lastBg=-1;const memo={};
 const set=(n,key,f)=>{if(memo[n]!==key){f();texes[n].needsUpdate=true;memo[n]=key}};
@@ -78,21 +80,21 @@ window.seek=t=>{
  $('ros').style.transform=`rotate(${t*4}deg)`;
  S.forEach(([n,a,z])=>$(n).style.visibility=t>=a&&t<z?'visible':'hidden');
  document.querySelectorAll('[data-r]').forEach(e=>{const[a,d,m]=e.dataset.r.split(','),p=100*(1-io((t-a)/d));e.style.clipPath=p>=100?'inset(0 0 0 100%)':m?`inset(-60% ${p}% -60% -5%)`:`inset(-60% -10% -60% ${p>0?p:-10}%)`});
+ $('c1').style.cssText=`position:absolute;inset:0;visibility:${t<7.1?'inherit':'hidden'}`;
  $('logos').style.transform=`translateY(${(1-io((t-23.95)/.45))*700}px)`;
  // which art is on which face; only ever changed while that face is turned away
  const a=t<8.6?'front':t<14?'front':t<18?'front':'plum',bb=t<14.8?'back':t<20.5?'split':'front';
- const cur=t>7.1&&t<8.4&&Math.floor((t-7.1)/.26)%2==0?1:0,nm=t<4.6?1:pr(t,5.3,.65),ac=pr(t,22.75,.75);
- const nameP=t<4.2?0:nm; // the name is written in when the voice says it
- set('front',[nameP,ac,cur]+'',()=>Cd.front(texes.front.image,{name:t<4.6?0:nm,active:ac,cur}));
+ const cur=(t>6.7&&t<8.4&&Math.floor((t-6.7)/.26)%2==0)||(t>21.9&&t<22.42)?1:0,nm=Math.ceil(pr(t,5.3,.62)*Cd.NAME.length),ac=Math.ceil(pr(t,22.42,.84)*Cd.ACT.length);
+ set('front',[nm,ac,cur]+'',()=>Cd.front(texes.front.image,{name:nm,active:ac,cur}));
  if(t<15){const p=[pr(t,9.85,.5),pr(t,10.3,.25),pr(t,11.2,.55),pr(t,11.78,.28),pr(t,12.5,.42),pr(t,12.95,.6),pr(t,8.72,.75)];set('back',p+'',()=>Cd.back(texes.back.image,p))}
  set('split','1',()=>Cd.split(texes.split.image));
  if(t>17.5){const tp=pr(t,20.42,.55),q=cl((t-20.98)/.13),st=t<20.98?0:1+.7*(1-q*q);set('plum',[tp,st]+'',()=>Cd.plum(texes.plum.image,{top:tp,stamp:st}))}
  for(const[m,n]of[[A,a],[B,bb]])if(m.material.map!==texes[n]){m.material.map=texes[n];m.material.needsUpdate=true}
  fA.visible=a=='front';fB.visible=bb=='front';
  const p=pose(t);rb.rotation=(p[6]*9+p[5]*7)*D;const hit=(h,k,am)=>t>h?am*Math.exp(-(t-h)*k):0;
- const s1=hit(21.11,9,1),kn=hit(3.42,8,1);
+ const s1=hit(21.11,9,1),kn=hit(3.42,8,1),ok=hit(23.27,7,1);
  card.position.set(p[1]+s1*7*Math.sin((t-21.11)*42),p[2]-s1*9*Math.sin((t-21.11)*34),p[3]);
- card.rotation.z=(p[7]+s1*.8*Math.sin((t-21.11)*38))*D;card.rotation.x=p[5]*D;inner.rotation.y=p[6]*D;card.scale.setScalar(p[4]*(1-.05*s1*Math.sin(cl((t-21.11)/.05)*Math.PI/2)+.03*kn*Math.sin(cl((t-3.42)/.07)*Math.PI/2)));
+ card.rotation.z=(p[7]+s1*.8*Math.sin((t-21.11)*38))*D;card.rotation.x=p[5]*D;inner.rotation.y=p[6]*D;card.scale.setScalar(p[4]*(1-.05*s1*Math.sin(cl((t-21.11)/.05)*Math.PI/2)+.03*kn*Math.sin(cl((t-3.42)/.07)*Math.PI/2)+.035*ok*Math.sin(cl((t-23.27)/.07)*Math.PI/2)));
  // keep the lowest corner off the ground during turns
  const ry=p[6]*D,rx=p[5]*D;card.position.z+=p[4]*(Math.sin(ry)**2*W/2*.55+Math.sin(rx)**2*H);
  R.render(sc,cam);R.getContext().finish()};

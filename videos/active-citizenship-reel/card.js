@@ -11,32 +11,52 @@ function la(g,s,x,y,px,col,wt=700,al='left',sp=0,f='A'){g.font=`${wt} ${px}px ${
 // writes right to left, nib-angled edge
 export function write(g,s,x,y,px,col,p,al='right'){if(p<=0)return;g.save();if(p<1){g.font=`700 ${px}px N`;g.direction='rtl';const w=g.measureText(s).width+px*.7,r=(al=='center'?x+w/2:x+px*.3),e=r-w*p;g.beginPath();g.moveTo(r+60,y-px*2);g.lineTo(e+px*.35,y-px*2);g.lineTo(e-px*.2,y+px*1.4);g.lineTo(r+60,y+px*1.4);g.clip()}ur(g,s,x,y,px,col,al);g.restore()}
 function paper(g,w,h,c1,c2,c3){const l=g.createLinearGradient(0,0,w,h);l.addColorStop(0,c1);l.addColorStop(.55,c2);l.addColorStop(1,c3);g.fillStyle=l;g.fillRect(0,0,w,h)}
-function engraved(g,x,y,w,h){ // banknote-style portrait: line weight follows light on a simple bust. Nobody in particular.
- g.save();g.beginPath();g.roundRect(x,y,w,h,10);g.clip();const l=g.createLinearGradient(x,y,x,y+h);l.addColorStop(0,'#d5e2d3');l.addColorStop(1,'#eef0e2');g.fillStyle=l;g.fillRect(x,y,w,h);
- const ell=(u,v,cx,cy,rx,ry,rz)=>{const a=(u-cx)/rx,b=(v-cy)/ry,q=1-a*a-b*b;if(q<=0)return null;const z=Math.sqrt(q);let n=[a/rx,b/ry,z/rz],m=Math.hypot(...n);return[n[0]/m,n[1]/m,n[2]/m]};
- const L=[-.52,-.5,.69];g.fillStyle=G;
- for(let j=0;j<h/6.2;j++){const pts=[];for(let i=0;i<=w;i+=3){const u=i/w,yy=j*6.2,v=yy/h;let d=.13,off=0;
-  const hair=ell(u,v,.5,.335,.232,.235,.2),face=ell(u,v,.5,.39,.178,.222,.2),neck=v>.5&&v<.74&&Math.abs(u-.5)<.088,body=ell(u,v,.5,1.1,.47,.43,.32);
-  if(body){const t=body[0]*L[0]+body[1]*L[1]+body[2]*L[2];d=.86-.5*cl(t);off=-9*body[2]; const vv=Math.abs(u-.5)*1.5+.64; if(v<vv+.02&&v>vv-.012)d=.12}
-  if(neck&&!(body&&v>.68+0*u)){d=.5+.32*cl((u-.44)*7);off=-3}
-  if(hair){d=.9-.22*cl(hair[0]*L[0]+hair[1]*L[1]+hair[2]*L[2]);off=-7*hair[2]}
-  if(face&&v>.30-.05*Math.cos((u-.47)*9)){const t=face[0]*L[0]+face[1]*L[1]+face[2]*L[2];d=.62-.5*cl(t);off=-12*face[2]}
-  pts.push([x+i,y+yy+off+1.6*Math.sin(i/15+j*.5),d*5.2])}
-  g.beginPath();pts.forEach(p=>g.lineTo(p[0],p[1]-p[2]/2));pts.reverse().forEach(p=>g.lineTo(p[0],p[1]+p[2]/2));g.fill()}
- g.restore();g.strokeStyle=G;g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,10);g.stroke()}
+// A security-print portrait of nobody: an invented face modelled as light on a height field, printed as fine green lines.
+function lum(u,v){const G2=(x,y,sx,sy)=>Math.exp(-((u-x)**2)/(2*sx*sx)-((v-y)**2)/(2*sy*sy)),S=(e0,e1,x)=>{x=cl((x-e0)/(e1-e0));return x*x*(3-2*x)};
+ const bg=.93-.12*S(.2,1,v)-.05*Math.abs(u-.5);let L=bg;
+ const sh=.7+.95*Math.pow(Math.abs(u-.5),1.75)+.03*S(.1,.02,Math.abs(u-.5)),body=S(sh-.006,sh+.006,v);
+ const neckw=.092+.05*S(.63,.72,v),neck=S(neckw+.006,neckw-.006,Math.abs(u-.5))*S(.5,.53,v);
+ L=L*(1-neck)+neck*(.56-.2*S(.42,.6,u)-.26*G2(.5,.615,.12,.035));
+ L=L*(1-body)+body*(.3+.13*S(.75,.2,u)-.1*G2(.5,.73,.12,.04)); 
+ const col=Math.abs(Math.abs(u-.5)-(.095-.5*(v-.67)));if(v>.67&&v<.86)L-=.18*S(.014,.003,col)*body;if(v>.74&&Math.abs(u-.5)<.012+.0*v)L+=.12*body;
+ const ear=Math.max(G2(.322,.425,.014,.032),G2(.678,.425,.014,.032));if(ear>.4)L=.5;
+ const jaw=.17-.03*S(.44,.6,v),fy=(v-.4)/(v<.4?.2:.228),inF=S(1.03,.985,Math.pow(Math.pow(Math.abs(u-.5)/jaw,2.25)+Math.pow(Math.abs(fy),2.25),1/2.25));
+ let F=.76-.34*S(.5,.67,u)-.1*S(.42,.33,u)+.07*G2(.46,.29,.07,.04);
+ F-=.27*(G2(.432,.383,.028,.0075)+G2(.568,.383,.028,.0075));            // brows
+ F-=.17*(G2(.432,.413,.036,.017)+G2(.568,.413,.036,.017));F-=.3*(G2(.432,.418,.019,.0065)+G2(.568,.418,.019,.0065)); // eyes
+ F+=.1*G2(.488,.46,.01,.045);F-=.12*G2(.522,.46,.012,.045);F-=.2*G2(.5,.502,.026,.008);  // nose
+ F-=.24*G2(.5,.549,.036,.0055);F-=.09*G2(.5,.562,.03,.01);F-=.08*G2(.5,.587,.03,.008);   // mouth, chin
+ F-=.1*(G2(.35,.52,.03,.06)+G2(.65,.52,.03,.06));F+=.06*(G2(.43,.475,.03,.025)+G2(.56,.475,.03,.025));
+ L=L*(1-inF)+inF*F;
+ const hy=.262+.05*Math.pow(Math.abs(u-.47)/.17,2.4),hair=S(1.02,.98,Math.hypot((u-.5)/.19,(v-.335)/.178))*Math.max(S(hy+.008,hy-.008,v),S(.146,.158,Math.abs(u-.5))*S(.43,.4,v));
+ L=L*(1-hair)+hair*(.15+.2*G2(.42,.2,.06,.025)+.05*Math.sin(u*150+v*40));return cl(L)}
+function engraved(g,x,y,w,h){g.save();g.beginPath();g.roundRect(x,y,w,h,8);g.clip();const l=g.createLinearGradient(x,y,x,y+h);l.addColorStop(0,'#dbe7e6');l.addColorStop(1,'#eef0e6');g.fillStyle=l;g.fillRect(x,y,w,h);
+ // soft photographic tone under the line work
+ const c=document.createElement('canvas');c.width=200;c.height=250;const q=c.getContext('2d'),d=q.createImageData(200,250);for(let j=0;j<250;j++)for(let i=0;i<200;i++){const L=lum(i/200,j/250),k=(j*200+i)*4;d.data[k]=34;d.data[k+1]=62;d.data[k+2]=56;d.data[k+3]=255*cl(1.02-L)*.72}q.putImageData(d,0,0);g.imageSmoothingQuality='high';g.drawImage(c,x,y,w,h);
+ g.fillStyle='#173f33';const st=3.7;for(let j=0;j<h/st+2;j++){const top=[],bot=[];for(let i=0;i<=w;i+=2){const Y=j*st+1.2*Math.sin(i/24+j*.22),D=Math.pow(1-lum(i/w,cl(Y/h)),1.15)*st*.92;top.push([x+i,y+Y-D/2]);bot.push([x+i,y+Y+D/2])}g.beginPath();top.forEach(p=>g.lineTo(...p));bot.reverse().forEach(p=>g.lineTo(...p));g.fill()}
+ g.restore();g.strokeStyle='rgba(23,63,51,.55)';g.lineWidth=1.6;g.beginPath();g.roundRect(x,y,w,h,8);g.stroke()}
 function chip(g,x,y){const w=196,h=158;g.save();const l=g.createLinearGradient(x,y,x+w,y+h);[[0,'#f0dba0'],[.35,'#cfa956'],[.6,'#ecd694'],[1,'#a98238']].forEach(a=>l.addColorStop(...a));g.fillStyle=l;g.beginPath();g.roundRect(x,y,w,h,24);g.fill();g.strokeStyle='#6f5420';g.lineWidth=2.6;g.stroke();
  g.beginPath();const a=x+62,b=x+134,m=y+h/2;g.roundRect(a,y+38,72,82,16);[y+53,y+105].forEach(q=>{g.moveTo(x,q);g.lineTo(a,q);g.moveTo(b,q);g.lineTo(x+w,q)});g.moveTo(x+98,y);g.lineTo(x+98,y+38);g.moveTo(x+98,y+120);g.lineTo(x+98,y+h);g.moveTo(x,m);g.lineTo(a,m);g.moveTo(b,m);g.lineTo(x+w,m);g.stroke();g.restore()}
 const memo={};const base=(n,f)=>{if(!memo[n]){const c=canvas(),g=c.getContext('2d');g.scale(K,K);f(g);memo[n]=c}return memo[n]};
 const start=(c,b)=>{const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(b,0,0);g.scale(K,K);return g};
-export function front(c,{name=1,active=0,cur=0}){const b=base('front',g=>{
-  paper(g,W,H,'#cfe0cc','#ecefdd','#e4d6d6');waves(g,W,H,G,.3);waves(g,W,H,M,.12,17,2);rosette(g,1080,610,520,G,.17,14);
-  const l=g.createLinearGradient(0,0,W,0);l.addColorStop(0,G);l.addColorStop(1,'#2c7358');g.fillStyle=l;g.fillRect(0,0,W,206);g.save();g.beginPath();g.rect(0,0,W,206);g.clip();rosette(g,820,100,330,'#cfe0cc',.25,16);g.restore();
-  ur(g,'شناختی کارڈ',1622,122,82,'#f4f3e6');la(g,'IDENTITY CARD',90,126,50,'#f4f3e6',750,'left',3);
-  engraved(g,90,290,400,500);chip(g,90,838);
-  ur(g,'نام',1622,335,46,G);ur(g,'شخصیت',1622,668,46,G);
-  g.strokeStyle=GD;g.lineWidth=2.5;[552,880].forEach(y=>{g.beginPath();g.moveTo(570,y);g.lineTo(1622,y);g.stroke()});
-  la(g,'XXXXX-XXXXXXX-X',570,994,66,GD,400,'left',0,'Mo');});
- const g=start(c,b);write(g,'آپ کا نام',1520,480,142,INK,name);write(g,'فعال شہری',1440,812,142,M,active);if(cur){g.fillStyle=INK;g.fillRect(1420,742,7,118)}return c}
+// English front. Values that matter are typed on; every other value is X'd out.
+export const NAME='Your Name',ACT='Active Citizen';
+export function front(c,{name=0,active=0,cur=0}){const b=base('front',g=>{
+  paper(g,W,H,'#cbdfd0','#eaeede','#e6d3d6');waves(g,W,H,G,.34,9);waves(g,W,H,M,.15,14,2);waves(g,W,H,'#2b6f8a',.12,21,4);rosette(g,1150,600,470,G,.2,18);rosette(g,1150,600,250,M,.16,10);
+  const l=g.createLinearGradient(0,0,0,235);l.addColorStop(0,'rgba(24,82,62,.62)');l.addColorStop(.75,'rgba(24,82,62,.2)');l.addColorStop(1,'rgba(24,82,62,0)');g.fillStyle=l;g.fillRect(0,0,W,235);
+  la(g,'IDENTITY CARD',84,132,82,GD,800,'left',3);g.fillStyle=GD;g.fillRect(84,168,W-168,3.5);
+  engraved(g,84,214,384,480);chip(g,84,752);
+  // small second portrait, printed faint, as on most issued cards
+  g.save();g.globalAlpha=.34;const c2=document.createElement('canvas');c2.width=W;c2.height=H;engraved(c2.getContext('2d'),0,0,384,480);g.beginPath();g.ellipse(1520,350,92,118,0,0,7);g.clip();g.drawImage(c2,0,0,384,480,1420,226,200,250);g.restore();
+  const F=(s,x,y)=>la(g,s,x,y,30,'#2c6a53',600,'left',.4),V=(s,x,y,p=44)=>la(g,s,x,y,p,'#23272b',600,'left',.5);
+  F('Name',540,250);F('Identity',540,452);g.strokeStyle='rgba(20,59,46,.55)';g.lineWidth=2;[388,590].forEach(y=>{g.beginPath();g.moveTo(540,y);g.lineTo(y==388?1380:1628,y);g.stroke()});
+  F('Identity Number',540,672);V('XXXXX-XXXXXXX-X',540,728,50);F('Date of Birth',1190,672);V('XX.XX.XXXX',1190,728,50);
+  F('Date of Issue',540,812);V('XX.XX.XXXX',540,868,50);F('Date of Expiry',1190,812);V('XX.XX.XXXX',1190,868,50);
+  g.strokeStyle='#232a55';g.lineCap='round';g.lineJoin='round';g.lineWidth=5;g.beginPath();g.moveTo(1190,985);g.bezierCurveTo(1225,900,1262,905,1236,975);g.bezierCurveTo(1222,1015,1262,985,1283,952);g.bezierCurveTo(1290,1000,1312,985,1326,955);g.bezierCurveTo(1330,1002,1360,975,1372,950);g.bezierCurveTo(1395,1000,1420,930,1500,938);g.stroke();g.lineWidth=3;g.beginPath();g.moveTo(1205,1006);g.quadraticCurveTo(1340,985,1470,992);g.stroke();
+  F("Holder's Signature",1190,1040);
+ });
+ const g=start(c,b),n=NAME.slice(0,name),k=ACT.slice(0,active);la(g,n,540,366,112,'#1c2024',700,'left',0);la(g,k,540,568,112,M,800,'left',-1);
+ if(cur){g.fillStyle='#1c2024';g.fillRect(544,474,8,100)}return c}
 const portrait=g=>{g.translate(W,0);g.rotate(Math.PI/2)}; // art below is 1080 wide, 1712 tall
 export function back(c,p){const b=base('back',g=>{portrait(g);paper(g,H,W,'#e9eedd','#f3f0e2','#d9e5d3');waves(g,H,W,G,.26);rosette(g,250,1240,620,G,.15,14);g.fillStyle='#26201f';g.fillRect(0,0,H,0);
   g.strokeStyle=GD;g.lineWidth=3;[640,1120,1600].forEach(y=>{g.beginPath();g.moveTo(90,y);g.lineTo(990,y);g.stroke()});});

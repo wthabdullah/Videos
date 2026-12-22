@@ -2,7 +2,7 @@
 // SHARD=0/4 node render.js one quarter of the frames (run four at once; resumes if stopped). Without SHARD: every frame to $OUT (default /tmp/reel-frames), five sub-frames where the card moves fast
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const FPS=60,DUR=27.7,[SH,NW]=(process.env.SHARD||'0/1').split('/').map(Number),times=process.argv.slice(2).map(Number),OUT=process.env.OUT||'/tmp/reel-frames';
-const FAST=[[0,.7],[4.25,4.95],[8.1,8.9],[13.85,14.6],[16.4,17.1],[18.2,19],[19.8,20.65],[20.95,21.3],[22.05,22.65],[23.55,24.2]];
+const FAST=[[0,.7],[4.25,4.95],[8.1,8.9],[13.85,14.6],[16.4,17.1],[18.2,19],[19.8,20.65],[20.95,21.3],[21.8,22.45],[23.55,24.2]];
 const mime={'.js':'text/javascript','.html':'text/html','.png':'image/png','.woff2':'font/woff2'};
 const srv=http.createServer((q,r)=>{const f=path.join(__dirname,path.normalize(decodeURI(q.url.split('?')[0])));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});r.end(d)})});
 srv.listen(0,'127.0.0.1',async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
