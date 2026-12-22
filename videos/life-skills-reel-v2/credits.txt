@@ -1,17 +1,16 @@
 Life Skills Training reel: credits, sources and things to confirm
 
-BUILD
-- HyperFrames project (index.html), 1080x1920, 30 fps, 35.5 s. Same look and kit as the Green Business Course reel
-  (reel/gbc on branch claude/jolly-knuth-jbl3ws): paper stocks, Archivo + Noto Nastaliq Urdu, Press / Print / Pull motion.
-- Render:  npx --yes hyperframes@0.10.46 render -q delivery -o renders/life-skills-reel.mp4
-- Mix:     python3 tools/mix.py   (writes assets/audio/mix.wav; -14 LUFS, true peak under -2.5 dBTP)
+BUILD (v2)
+- HyperFrames project (index.html), 1080x1920, 30 fps, 34.8 s. Rebuilt from videos/life-skills-reel, same voice and music.
+- Render:  npx --yes hyperframes@0.10.46 render -q delivery -o renders/raw.mp4, then mux assets/audio/mix.wav over it.
+- Mix:     python3 tools/mix.py   (adds 0.9 s of silence to the voice at 27.40 for the certificate beat)
 
-HOOK (0:00-4:30): "the missing page"
-- A schoolbook riffles through its subjects on "kitaabein parhna aap ko bohat kuch sikha sakta hai", slows on "lekin",
-  and lands on a blank last page. On "sab" a speech-bubble shape drops out of it, leaving a hole; "sab kuch nahin" presses in.
-  Through the hole the graduate from the next scene is already visible, and the camera flies through it.
-- The idea: what books leave out is the speaking part. The next scene picks it up ("confidently present" drains away,
-  the speech bubble fills with a tangle).
+THREAD: the speech bubble that falls out of the book (3.0) shows the graduate through its hole, holds a tangle (9.4),
+straightens into clear lines (15.1), and drops back in carrying "Life Skills Training" (25.0). Last frames return to frame 0.
+
+SCREENS
+- assets/hub/lms.png and course.png: stills cropped from project screen recordings, 11 December 2026. The account name and
+  email are outside the crop. The category and course length lines are painted out at the project's request.
 
 VOICEOVER
 - Project recording (iPhone video, audio only used). Cut 0.80 s of silence from the head; high-pass and light compression.
@@ -26,12 +25,12 @@ SOUND EFFECTS
   stamp_683031, pop_691907, whoosh_242721, slide_470189, scribble_761665.
 - Page flicks, the last page turn and the paper tear are synthesised in tools/mix.py (seeded noise). No third-party audio.
 
-FOOTAGE / LOGOS
-- Digital Youth Hub homepage capture (assets/footage/hub.mp4), reused from the GBC reel.
-- Logos: VSO, PMYP, UK International Development, Bargad, as on the GBC end card.
+LOGOS
+- VSO, PMYP, UK International Development, Bargad, as on v1.
 
 TO CONFIRM BEFORE POSTING
-- [verify] Logo set: the voiceover only says "VSO ne develop kiya hai". The end card carries the same four partners as the
-  GBC reel. If UK International Development or Bargad are not partners on this course, remove them.
-- [verify] URL: pmyp.gov.pk, as in the GBC reel. If the course has a direct link, swap it in.
-- The reel does not say the course is free, because the voiceover does not.
+- [verify] Logo set: the voiceover only names VSO and the PMYP Hub. Remove any partner not on this course.
+- "Free certificate" was supplied by the project lead; the voiceover does not say it. The LMS shows a Certificate link
+  on the passed Life Skill Training course.
+- Urdu written for the screen, not spoken: "اس کتاب میں کچھ غائب ہے". Needs an Urdu reader.
+- Course name: the LMS says "Life Skill Training"; the reel's titles say "Life Skills Training".

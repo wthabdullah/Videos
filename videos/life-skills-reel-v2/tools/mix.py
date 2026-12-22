@@ -6,7 +6,7 @@ import os, re, subprocess, numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = f"{ROOT}/assets/audio"
-SR, DUR = 48000, 35.5
+SR, DUR = 48000, 34.8
 N = int(SR * DUR)
 TMP = os.environ.get("TMPDIR", "/tmp")
 
@@ -104,6 +104,8 @@ def swoosh(length=0.55, peak=0.6, lo=120, hi=1400):
 
 # ---------------------------------------------------------------- voice
 vo = load(f"{A}/vo.wav")[:N]
+# 0.9 s of breath after "course ka", so FREE CERTIFICATE has its own beat (27.40 is silence in the recording)
+c = int(27.40 * SR); vo = np.concatenate([vo[:c], np.zeros((int(0.9 * SR), 2), np.float32), vo[c:]])[:N]
 voice = np.zeros((N, 2), np.float32); voice[: len(vo)] = vo
 
 # ---------------------------------------------------------------- music: Julius Nox, Sounds of the Middle East (CC BY 3.0)
@@ -115,8 +117,9 @@ def ramp(t, a, b, g0, g1): return np.clip((t - a) / (b - a), 0, 1) * (g1 - g0) +
 auto = np.zeros(N)
 auto += ramp(t, 0.0, 0.20, -40, 0)                        # in
 auto += ramp(t, 2.30, 2.40, 0, -8) - ramp(t, 3.62, 3.72, 0, -8)   # hold the breath on "lekin ... sab", back for نہیں
-auto += ramp(t, 31.80, 32.30, 0, 5)                       # voice ends, music up for the end card
-auto += ramp(t, 35.00, 35.50, 0, -40)                     # out
+auto += ramp(t, 27.20, 27.34, 0, 4) - ramp(t, 28.40, 28.60, 0, 4)
+auto += ramp(t, 32.80, 33.20, 0, 5)                       # voice ends, music up for the end card
+auto += ramp(t, 34.50, 34.80, 0, -12)                     # out
 k = int(SR * 2 / 30); auto = np.convolve(auto, np.ones(k) / k, mode="same")
 music *= db(auto)[:, None].astype(np.float32)
 
@@ -132,41 +135,48 @@ for i, (s, d) in enumerate(FLIPS):
 place(fx, turn() * db(-21), 2.44)                         # the last slow turn
 place(fx, tear() * db(-20), 2.99)                         # the bubble gives way
 place(fx, swoosh(0.62, 0.70) * db(-24), 3.98)             # through the hole: peaks as the hole fills the frame (4.42)
-place(fx, swoosh(0.55, 0.55) * db(-27), 23.88)            # Pull to plum: peaks as the sheet crosses the middle
+place(fx, swoosh(0.55, 0.55) * db(-27), 23.84)
+place(fx, swoosh(0.60, 0.70) * db(-26), 10.86)           # into the tangle            # Pull to plum: peaks as the sheet crosses the middle
 
 EVENTS = [  # (file, src start, length, reel t, gain dB)
-    ("thud_405705", 0.00, 0.60, 0.00, -17),       # the book, frame one
-    ("pop_691907", 0.03, 0.40, 3.00, -17),        # سب: the piece pops out
-    ("thud_405705", 0.00, 0.60, 3.72, -11),       # نہیں
-    ("pop_691907", 0.03, 0.40, 6.62, -21),        # CONFIDENTLY
-    ("thud_405705", 0.00, 0.60, 7.24, -21),       # PRESENT
-    ("slide_470189", 0.00, 0.40, 7.64, -23),      # ...and it drains away
-    ("pop_691907", 0.03, 0.40, 8.92, -19),        # the bubble
-    ("scribble_761665", 0.02, 0.43, 9.42, -19),   # the tangle
-    ("scribble_761665", 0.02, 0.43, 9.86, -21),
-    ("thud_405705", 0.00, 0.60, 12.82, -18),      # PRACTICAL
-    ("thud_405705", 0.00, 0.60, 13.14, -15),      # SKILLS
-    ("slide_470189", 0.00, 0.40, 14.14, -21),     # header moves up
-    ("stamp_683031", 0.12, 0.50, 14.76, -15),     # five tiles
-    ("stamp_683031", 0.12, 0.50, 15.86, -15),
-    ("stamp_683031", 0.12, 0.50, 16.66, -15),
-    ("stamp_683031", 0.12, 0.50, 17.38, -15),
-    ("stamp_683031", 0.12, 0.50, 19.72, -14),
-    ("slide_470189", 0.00, 0.40, 22.62, -16),     # timetable prints
-    ("stamp_683031", 0.12, 0.50, 23.32, -11),     # نہیں stamped
-    ("thud_879272", 0.00, 0.53, 23.32, -15),
-    ("slide_470189", 0.00, 0.40, 24.80, -18),     # VSO logo
-    ("thud_405705", 0.00, 0.60, 25.84, -19),      # LIFE
-    ("thud_405705", 0.00, 0.60, 26.08, -18),      # SKILLS
-    ("thud_405705", 0.00, 0.60, 26.26, -15),      # TRAINING
-    ("thud_405705", 0.00, 0.60, 27.64, -12),      # SIGN UP
-    ("slide_470189", 0.00, 0.40, 28.62, -16),     # Hub print
-    ("pop_691907", 0.03, 0.40, 30.22, -24),       # five icons
-    ("pop_691907", 0.03, 0.40, 30.35, -24),
-    ("pop_691907", 0.03, 0.40, 30.48, -24),
-    ("pop_691907", 0.03, 0.40, 30.61, -24),
-    ("pop_691907", 0.03, 0.40, 30.74, -23),
-    ("slide_470189", 0.00, 0.40, 32.00, -16),     # logo card
+    ('thud_405705', 0, 0.6, 0, -17),
+    ('pop_691907', 0.03, 0.4, 3, -17),
+    ('thud_405705', 0, 0.6, 3.72, -11),
+    ('pop_691907', 0.03, 0.4, 6.62, -21),
+    ('thud_405705', 0, 0.6, 7.24, -21),
+    ('slide_470189', 0, 0.4, 7.72, -23),
+    ('pop_691907', 0.03, 0.4, 8.92, -19),
+    ('scribble_761665', 0.02, 0.43, 9.42, -19),
+    ('scribble_761665', 0.02, 0.43, 9.86, -21),
+    ('thud_405705', 0, 0.6, 12.82, -18),
+    ('thud_405705', 0, 0.6, 13.22, -15),
+    ('stamp_683031', 0.12, 0.5, 14.72, -17),
+    ('slide_470189', 0, 0.4, 15.14, -20),
+    ('stamp_683031', 0.12, 0.5, 16.12, -17),
+    ('stamp_683031', 0.12, 0.5, 16.98, -17),
+    ('slide_470189', 0, 0.4, 17.38, -21),
+    ('stamp_683031', 0.12, 0.5, 18.02, -18),
+    ('thud_879272', 0, 0.53, 18.28, -15),
+    ('pop_691907', 0.03, 0.4, 19.0, -18),
+    ('stamp_683031', 0.12, 0.5, 19.52, -17),
+    ('slide_470189', 0, 0.4, 21.78, -17),
+    ('stamp_683031', 0.12, 0.5, 23.32, -11),
+    ('thud_879272', 0, 0.53, 23.32, -15),
+    ('slide_470189', 0, 0.4, 24.86, -19),
+    ('thud_879272', 0, 0.53, 25.52, -13),
+    ('thud_405705', 0, 0.6, 25.98, -19),
+    ('thud_405705', 0, 0.6, 26.56, -17),
+    ('stamp_683031', 0.12, 0.5, 27.34, -9),
+    ('thud_879272', 0, 0.53, 27.34, -12),
+    ('thud_405705', 0, 0.6, 28.54, -12),
+    ('slide_470189', 0, 0.4, 29.1, -18),
+    ('pop_691907', 0.03, 0.4, 29.52, -22),
+    ('slide_470189', 0, 0.4, 29.78, -18),
+    ('pop_691907', 0.03, 0.4, 30.12, -22),
+    ('thud_405705', 0, 0.6, 30.64, -18),
+    ('stamp_683031', 0.12, 0.5, 31.02, -13),
+    ('pop_691907', 0.03, 0.4, 31.5, -16),
+    ('slide_470189', 0, 0.4, 32.1, -19),
 ]
 cache = {}
 for name, s0, ln, rt, g in EVENTS:
