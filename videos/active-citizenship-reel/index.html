@@ -1,0 +1,97 @@
+<!doctype html><meta charset=utf8><title>Active Citizenship reel</title><style>
+@font-face{font-family:N;font-weight:700;src:url(fonts/nastaliq-700.woff2)}
+@font-face{font-family:A;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo.woff2)}
+@font-face{font-family:Mo;src:url(fonts/space-mono.woff2)}
+:root{--p:#5D164D;--m:#A7248D;--o:#EE842A;--c:#F6F1E9}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:var(--p)}
+body>*{position:absolute;left:0;top:0}#gl{width:1080px;height:1920px}
+.s{width:1080px;height:1920px;visibility:hidden}.s>*{position:absolute}
+.u{font-family:N;font-weight:700;direction:rtl;white-space:nowrap;line-height:2}
+.l{font-family:A;font-weight:900;white-space:nowrap;line-height:.86;letter-spacing:-.025em}
+#bg,#vg,#gr{width:1080px;height:1920px}#gr{pointer-events:none;mix-blend-mode:soft-light;opacity:.55}
+#vg{background:radial-gradient(120% 85% at 30% 22%,rgba(255,255,255,.13),rgba(255,255,255,0) 45%,rgba(20,0,20,.26) 100%)}
+</style>
+<div id=bg></div><canvas id=ros width=1500 height=1500 style="left:-210px;top:210px"></canvas><div id=vg></div><canvas id=gr width=1080 height=1920></canvas>
+<div class=s id=u1 style="z-index:2;color:var(--c)">
+ <div class=u style="right:84px;top:205px;font-size:122px">کیا شہری ہونے</div>
+ <div class=u data-r="1.6,.5" style="right:84px;top:440px;font-size:122px">کا مطلب صرف</div>
+ <div class=u data-r="3.3,.4" style="right:84px;top:1405px;font-size:118px"><span class=l style="font-size:104px;letter-spacing:0;font-stretch:112%;vertical-align:.08em;margin-left:.22em">CNIC</span>ہونا ہے؟</div></div>
+<div class=s id=u2 style="z-index:2;color:var(--c)">
+ <div class=u data-r="7.2,.55" style="right:84px;top:1300px;font-size:104px">لیکن آپ کی شخصیت</div>
+ <div class=u data-r="8.0,.18" style="right:84px;top:1475px;font-size:128px">نہیں</div></div>
+<div class=s id=u4>
+ <div class=u data-r="14.2,.25" style="right:84px;top:170px;font-size:92px;color:var(--p)">ہمارا</div>
+ <div class=l data-r="14.33,.22,l" data-fit=912 style="left:84px;top:400px;font-stretch:112%;color:var(--p)">ACTIVE</div>
+ <div class=l data-r="14.73,.32,l" data-fit=912 style="left:84px;top:622px;font-stretch:62%;color:var(--m)">CITIZENSHIP</div>
+ <div class=u data-r="15.2,.3" style="right:84px;top:810px;font-size:92px;color:var(--p)">کورس</div></div>
+<div class=s id=u7 style="color:var(--p)">
+ <div class=u data-r="24.0,.3" style="right:84px;top:835px;font-size:104px">آج ہی</div>
+ <div class=u data-r="25.4,.5" style="left:84px;top:835px;font-size:104px">سائن اپ کریں</div>
+ <div data-r="24.1,.3,l" style="left:0;width:1080px;top:1100px;height:236px;background:var(--o)"><div class=l data-fit=912 style="position:absolute;left:84px;top:56px;font-stretch:96%">pmyp.gov.pk</div></div>
+ <div class=l data-r="24.5,.35,l" style="left:84px;top:1368px;font-size:54px;font-weight:700;letter-spacing:0;line-height:1.1">Digital Youth Hub</div>
+ <div id=logos style="left:0;width:1080px;top:1470px;height:190px;background:#fdfffd">
+ <img src=assets/l_vso.png style="position:absolute;left:70px;top:40px;height:98px"><img src=assets/l_uk.png style="position:absolute;left:318px;top:50px;height:80px"><img src=assets/l_pmyp.png style="position:absolute;left:592px;top:30px;height:122px"><img src=assets/l_bargad.png style="position:absolute;left:812px;top:34px;height:110px"></div></div>
+<canvas id=gl width=1080 height=1920></canvas>
+<script type=importmap>{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';import{RoomEnvironment}from'./vendor/RoomEnvironment.js';import*as Cd from'./card.js';
+const{cl,io}=Cd,$=i=>document.getElementById(i),D=Math.PI/180;
+await Promise.all(['700 99px N','900 99px A','400 99px Mo'].map(f=>document.fonts.load(f,f.includes('N')?'شہری':'ABC')));
+document.querySelectorAll('[data-fit]').forEach(e=>{e.style.fontSize='100px';e.style.fontSize=100*e.dataset.fit/e.offsetWidth+'px'});
+{const g=$('gr').getContext('2d'),d=g.createImageData(1080,1920);let s=5;for(let i=0;i<d.data.length;i+=4){s=s*16807%2147483647;const v=128+(s%90-45);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0)}
+const R=new T.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.NoToneMapping;
+const sc=new T.Scene(),FOV=26,dist=960/Math.tan(FOV/2*D),cam=new T.PerspectiveCamera(FOV,1080/1920,500,9000);cam.position.z=dist;
+const pm=new T.PMREMGenerator(R);sc.environment=pm.fromScene(new RoomEnvironment(),.02).texture;sc.environmentIntensity=.3;
+// one soft key made of six jittered lights, so shadows blur as the card lifts
+for(let i=0;i<6;i++){const a=i*Math.PI/3,l=new T.DirectionalLight(0xfff6ee,.4);l.position.set(-1100+230*Math.cos(a),1500+230*Math.sin(a),2600);l.castShadow=true;l.shadow.mapSize.set(1024,1024);Object.assign(l.shadow.camera,{left:-1500,right:1500,top:1700,bottom:-1700,near:300,far:5500});l.shadow.radius=8;l.shadow.bias=-.002;sc.add(l)}
+const fl=new T.Mesh(new T.PlaneGeometry(6000,6000),new T.ShadowMaterial({color:0x1a0416,opacity:.5}));fl.receiveShadow=true;fl.position.z=-60;sc.add(fl);
+const rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
+const{W,H}=Cd,TH=17,card=new T.Group(),inner=new T.Group();card.add(inner);sc.add(card);
+const body=new T.Mesh(new T.ExtrudeGeometry(rr(W-4,H-4,62),{depth:TH-4,bevelThickness:2,bevelSize:2,bevelSegments:3,curveSegments:24}),new T.MeshPhysicalMaterial({color:0xeef0e6,roughness:.5}));body.position.z=-TH/2+2;body.castShadow=true;inner.add(body);
+const rough=new T.CanvasTexture(Cd.rough());
+const tex=()=>{const t=new T.CanvasTexture(Cd.canvas());t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t};
+const texes={front:tex(),back:tex(),split:tex(),plum:tex()};
+const fg=new T.ShapeGeometry(rr(W-3,H-3,62),24);{const p=fg.attributes.position,u=fg.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/W+.5,p.getY(i)/H+.5)}
+const mat=()=>new T.MeshPhysicalMaterial({roughness:.95,roughnessMap:rough,bumpMap:rough,bumpScale:.6,specularIntensity:.45,clearcoat:.16,clearcoatRoughness:.3,clearcoatRoughnessMap:rough});
+const A=new T.Mesh(fg,mat()),B=new T.Mesh(fg,mat());A.position.z=TH/2+.6;B.position.z=-TH/2-.6;B.rotation.y=Math.PI;inner.add(A,B);
+const rb=new T.CanvasTexture(Cd.rainbow());rb.colorSpace=T.SRGBColorSpace;rb.center.set(.5,.5);const ft=new T.CanvasTexture(Cd.foil()),foil=side=>{const m=new T.Mesh(new T.PlaneGeometry(250,250),new T.MeshPhysicalMaterial({color:0xffffff,map:rb,metalness:.25,roughness:.3,alphaMap:ft,transparent:true,opacity:.95,envMapIntensity:2,polygonOffset:true,polygonOffsetFactor:-2}));m.position.set(490-W/2,H/2-720,.8);side.add(m);return m},fA=foil(A),fB=foil(B);
+// t, x, y, z, scale, tiltX, turnY, spinZ
+const P=[[0,-10,-215,60,.68,-24,20,15],[1.3,0,-190,0,.545,-17,12,10],[4.25,0,-180,0,.565,-10,-10,7],
+[4.95,-262,215,20,.93,-7,9,-3],[8.15,-268,230,20,.96,-3,-5,-1.5],
+[8.85,0,20,40,.87,-4,186,91],[13.9,0,20,20,.9,3,174,89],
+[14.52,30,-465,0,.56,-20,360,-12],[16.45,0,-450,0,.585,-12,376,-7],
+[17.05,0,20,40,.9,-3,543,90],[18.25,0,20,20,.915,2,537,90],[18.95,0,20,30,.9,-2,543,270],[19.95,0,20,20,.915,2,537,270],
+[20.4,0,20,40,.9,-3,720,450],[21.04,0,20,40,.91,0,720,450],[22.1,0,20,20,.925,0,720,450],
+[22.62,-262,60,20,.93,-6,908,360],[23.6,-268,60,20,.96,-3,896,361],[24.15,0,470,20,.55,-13,898,352],[27.7,0,470,10,.565,-8,908,354]];
+const pose=t=>{let i=0;while(i<P.length-2&&t>=P[i+1][0])i++;const a=P[i],b=P[i+1],L=b[0]-a[0];let q=cl((t-a[0])/L);q=i==0?1-Math.pow(1-q,3):L<1?io(q):q*q*(3-2*q)*.35+q*.65;const o=a.map((v,k)=>v+(b[k]-v)*q);if(a[0]==18.25){const m=Math.sin(Math.PI*q);o[4]-=.33*m;o[3]+=140*m;o[5]-=7*m}return o};
+const bgs=[[0,'#5D164D',0],[8.5,'#A7248D',0],[14.21,'#F6F1E9',1],[16.75,'#A7248D',0],[20.18,'#F6F1E9',1],[22.36,'#5D164D',0],[23.86,'#F6F1E9',1]];
+const S=[['u1',0,4.55],['u2',4.55,8.3],['u4',14.21,16.75],['u7',23.7,99]];
+const rg=$('ros').getContext('2d');let lastBg=-1;const memo={};
+const set=(n,key,f)=>{if(memo[n]!==key){f();texes[n].needsUpdate=true;memo[n]=key}};
+const pr=(t,a,d)=>cl((t-a)/d);
+window.seek=t=>{
+ const b=bgs.findLast(b=>t>=b[0]);if(lastBg!==b[0]){lastBg=b[0];$('bg').style.background=b[1];$('vg').style.opacity=b[2]?.45:1;rg.clearRect(0,0,1500,1500);Cd.rosette(rg,750,750,735,b[2]?'#A7248D':'#F6F1E9',b[2]?.13:.13,16,1.4);fl.material.opacity=b[2]?.36:.5}
+ $('ros').style.transform=`rotate(${t*4}deg)`;
+ S.forEach(([n,a,z])=>$(n).style.visibility=t>=a&&t<z?'visible':'hidden');
+ document.querySelectorAll('[data-r]').forEach(e=>{const[a,d,m]=e.dataset.r.split(','),p=100*(1-io((t-a)/d));e.style.clipPath=p>=100?'inset(0 0 0 100%)':m?`inset(-60% ${p}% -60% -5%)`:`inset(-60% -10% -60% ${p>0?p:-10}%)`});
+ $('logos').style.transform=`translateY(${(1-io((t-23.95)/.45))*700}px)`;
+ // which art is on which face; only ever changed while that face is turned away
+ const a=t<8.6?'front':t<14?'front':t<18?'front':'plum',bb=t<14.8?'back':t<20.5?'split':'front';
+ const cur=t>7.1&&t<8.4&&Math.floor((t-7.1)/.26)%2==0?1:0,nm=t<4.6?1:pr(t,5.3,.65),ac=pr(t,22.75,.75);
+ const nameP=t<4.2?0:nm; // the name is written in when the voice says it
+ set('front',[nameP,ac,cur]+'',()=>Cd.front(texes.front.image,{name:t<4.6?0:nm,active:ac,cur}));
+ if(t<15){const p=[pr(t,9.85,.5),pr(t,10.3,.25),pr(t,11.2,.55),pr(t,11.78,.28),pr(t,12.5,.42),pr(t,12.95,.6),pr(t,8.72,.75)];set('back',p+'',()=>Cd.back(texes.back.image,p))}
+ set('split','1',()=>Cd.split(texes.split.image));
+ if(t>17.5){const tp=pr(t,20.36,.6),q=cl((t-20.98)/.13),st=t<20.98?0:1+.7*(1-q*q);set('plum',[tp,st]+'',()=>Cd.plum(texes.plum.image,{top:tp,stamp:st}))}
+ for(const[m,n]of[[A,a],[B,bb]])if(m.material.map!==texes[n]){m.material.map=texes[n];m.material.needsUpdate=true}
+ fA.visible=a=='front';fB.visible=bb=='front';
+ const p=pose(t);rb.rotation=(p[6]*9+p[5]*7)*D;const hit=(h,k,am)=>t>h?am*Math.exp(-(t-h)*k):0;
+ const s1=hit(21.11,9,1),kn=hit(3.42,8,1);
+ card.position.set(p[1]+s1*16*Math.sin(t*95),p[2]+s1*13*Math.cos(t*80),p[3]);
+ card.rotation.z=(p[7]+s1*1.6*Math.sin(t*60))*D;card.rotation.x=p[5]*D;inner.rotation.y=p[6]*D;card.scale.setScalar(p[4]*(1-.05*s1+.035*kn));
+ // keep the lowest corner off the ground during turns
+ const ry=p[6]*D,rx=p[5]*D;card.position.z+=p[4]*(Math.abs(Math.sin(ry))*(Math.abs(Math.cos(0))*W/2)*.55+Math.abs(Math.sin(rx))*H/2);
+ cam.position.x=s1*9*Math.sin(t*70);R.render(sc,cam);R.getContext().finish()};
+window.seek(+(location.hash.slice(1)||0));window.ready=1;
+if(location.search=='?play'){const a=new Audio('renders/active-citizenship-reel.mp4');document.onclick=()=>a.play();const f=()=>{seek(a.currentTime);requestAnimationFrame(f)};f()}
+</script>
