@@ -7,3 +7,5 @@ videos/*/.hyperframes/cache/
 videos/*/.hyperframes/history-id
 videos/*/.hyperframes/*.json
 videos/*/.hyperframes/*.bak
+videos/*/renders/raw.mp4
+videos/*/renders/work-*/
