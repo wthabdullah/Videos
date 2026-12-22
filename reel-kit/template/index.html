@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<!-- {{TITLE}}: a VSO reel built from reel-kit. Look: {{LOOK}} (press | notebook | poster | kraft | chalk).
+     To change the look, change data-look on #root; every colour, face, transition and signature move follows.
+     Times are reel seconds. Word timings for this voiceover are in words.txt; put beats on them.
+     This file starts as a working demo with placeholder lines marked TODO. Replace them scene by scene,
+     and give the hook its own idea (see reel-kit/README.md, "The hook"). -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <script src="vendor/gsap.min.js"></script>
+  <link rel="stylesheet" href="lib/fonts.css" />
+  <link rel="stylesheet" href="lib/reel.css" />
+  <link rel="stylesheet" href="lib/looks.css" />
+  <script src="lib/motion.js"></script>
+  <script src="lib/reel.js"></script>
+  <script src="lib/icons.js"></script>
+</head>
+<body>
+  <div id="root" data-look="{{LOOK}}" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920">
+
+    <!-- ===================== PAGE A: the hook ===================== -->
+    <div id="pA" class="page a" style="z-index:30">
+      <div class="sheet"></div>
+      <div id="a-c1" class="ur" style="top:230px;font-size:96px">TODO پہلی لائن</div>
+      <div id="a-big" class="ur tex c2" style="top:420px;font-size:150px">TODO بڑا لفظ</div>
+      <div id="a-h1" class="hero c1" style="top:840px;font-size:150px">TODO hook</div>
+      <div id="a-h2" class="hero c2" style="top:990px;font-size:150px">line two</div>
+      <div id="a-stamp" class="stamp" style="left:560px;top:1180px;width:360px;height:220px;transform:rotate(-8deg)"><div class="w" style="font-size:120px">نہیں</div></div>
+    </div>
+
+    <!-- ===================== PAGE B: the body ===================== -->
+    <div id="pB" class="page b" style="z-index:20;visibility:hidden">
+      <div class="page-shadow"></div>
+      <div class="sheet"></div>
+      <div id="b-c1" class="cap" style="top:230px;font-size:76px">TODO caption</div>
+      <div id="b-h1" class="hero c1" style="top:330px;font-size:150px">TODO</div>
+      <div id="b-h2" class="hero c2" style="top:480px;font-size:150px">heading</div>
+      <div id="tiles"></div>
+    </div>
+
+    <!-- ===================== PAGE C: course, hub, end card ===================== -->
+    <div id="pC" class="page a" style="z-index:10;visibility:hidden">
+      <div class="page-shadow"></div>
+      <div class="sheet"></div>
+      <div id="c-c1" class="cap" style="top:300px;font-size:72px">TODO the</div>
+      <div id="c-h1" class="hero c1" style="top:400px;font-size:184px">Course</div>
+      <div id="c-h2" class="hero c2" style="top:570px;font-size:184px">title</div>
+      <div id="c-ph" class="photo" style="left:96px;top:820px;width:888px;height:414px">
+        <video id="v-hub" class="clip" src="assets/footage/hub.mp4" muted playsinline data-start="{{HUB_T}}" data-duration="2.43" data-media-start="0" data-track-index="3"></video>
+      </div>
+      <div id="e-h1" class="hero c2" style="top:236px;font-size:236px">Sign up</div>
+      <div id="e-c1" class="cap" style="top:500px;font-size:110px;font-weight:800">today</div>
+      <div id="e-url" class="cap" style="top:650px;font-size:88px;font-weight:800">pmyp.gov.pk</div>
+      <div id="e-logos" class="logos" style="left:96px;top:800px;width:784px;height:368px">
+        <img src="assets/logos/vso-standard.png" alt="VSO" style="height:104px"/>
+        <img src="assets/logos/pmyp.png" alt="Prime Minister's Youth Programme" style="height:128px"/>
+        <img src="assets/logos/ukid.png" alt="UK International Development" style="height:120px"/>
+        <img src="assets/logos/bargad.png" alt="Bargad" style="height:112px"/>
+      </div>
+    </div>
+
+    <div class="wipe"></div>
+    <div id="grain" data-layout-ignore></div>
+    <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-media-start="0" data-duration="{{DUR}}" data-track-index="5" data-volume="1"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+    const R = Reel.init(tl);
+    const $ = (s) => document.querySelector(s);
+
+    // One place for the beats. TODO: set these from words.txt.
+    const T = {
+      a1: 0.20, aBig: 1.40, aH1: 2.40, aH2: 2.80, aStamp: 3.30, toB: 4.00,
+      b1: 4.70, bH1: 5.30, bH2: 5.70, tiles: [6.50, 7.30, 8.10], toC: 10.00,
+      c1: 10.70, cH1: 11.00, cH2: 11.30, hub: {{HUB_T}}, signup: 14.00, today: 14.60, url: 15.00, logos: 15.40,
+      out: {{DUR}} - 0.45,
+    };
+
+    // TODO: the items for the list scene. Icons: see lib/icons.js (REEL_ICONS.names).
+    const ITEMS = [["Item one", "communication"], ["Item two", "confidence"], ["Item three", "decision"]];
+    $("#tiles").innerHTML = ITEMS.map(([s, ic], i) =>
+      `<div class="tile" id="tile${i}" style="top:${700 + i * 196}px">${REEL_ICONS.disc(ic)}<div class="lab">${s}</div><div class="n">0${i + 1}</div></div>`).join("");
+
+    function build() {
+      tl.set({}, {}, {{DUR}});
+      R.fit();
+      ["#tile0", "#tile1", "#tile2"].forEach((s, i) => tl.set(s, { rotation: [-0.8, 0.7, -0.5][i] }, 0));
+
+      /* ---- hook (page A). TODO: give it its own idea: an object, a reveal, a twist. ---- */
+      R.cap("#a-c1", T.a1, true);
+      R.hero("#a-big", T.aBig, true);
+      R.hero("#a-h1", T.aH1); R.hero("#a-h2", T.aH2);
+      R.stamp("#a-stamp", T.aStamp);
+
+      /* ---- body (page B) ---- */
+      R.transition("#pA", "#pB", T.toB);
+      R.cap("#b-c1", T.b1);
+      R.hero("#b-h1", T.bH1); R.hero("#b-h2", T.bH2);
+      R.items(ITEMS.map((_, i) => "#tile" + i), T.tiles);
+
+      /* ---- course and close (page C) ---- */
+      R.transition("#pB", "#pC", T.toC);
+      R.cap("#c-c1", T.c1); R.hero("#c-h1", T.cH1); R.hero("#c-h2", T.cH2);
+      tl.set("#c-ph", { rotation: -1.2 }, 0); R.printDown("#c-ph", T.hub - 0.1);
+      R.leave(["#c-c1", "#c-h1", "#c-h2", "#c-ph"], T.signup - 0.2, 4);
+      R.hero("#e-h1", T.signup);
+      R.cap("#e-c1", T.today); R.cap("#e-url", T.url, false, 14);
+      R.printDown("#e-logos", T.logos);
+      R.leave(["#e-h1", "#e-c1", "#e-url", "#e-logos"], T.out, 8);
+    }
+    R.grain();
+    document.fonts.ready.then(() => document.fonts.load('700 100px "Archivo GBC"')).then(build);
+  </script>
+</body>
+</html>

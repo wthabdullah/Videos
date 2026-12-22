@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<!-- Still frames of every look with the same content, for choosing a look. Open with ?look=press&frame=1|2|3.
+     tools/sample_looks.py screenshots all of them into one sheet. -->
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="reel.css" />
+  <link rel="stylesheet" href="looks.css" />
+  <style>
+    .cap, .ur, .hero, .tile, .stamp, .photo, .card, .logos, .ico { opacity: 1 !important; }
+    #grain { z-index: 90; }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <!-- frame 1: a hook on page A -->
+    <div class="page a" id="f1">
+      <div class="sheet"></div>
+      <div class="ur" style="top:230px;font-size:84px">لیکن</div>
+      <div class="ur tex c2 hero-ur" style="top:330px;font-size:150px">سب کچھ نہیں</div>
+      <div class="hero c1" style="top:820px;font-size:150px">Books teach</div>
+      <div class="hero c2" style="top:980px;font-size:150px">a lot</div>
+      <div class="stamp" style="left:560px;top:1180px;width:360px;height:220px;transform:rotate(-8deg)"><div class="w" style="font-size:120px">نہیں</div></div>
+    </div>
+    <!-- frame 2: a list on page B -->
+    <div class="page b" id="f2">
+      <div class="sheet"></div>
+      <div class="cap" style="top:230px;font-size:76px">In real life</div>
+      <div class="hero c1" style="top:330px;font-size:150px">Practical</div>
+      <div class="hero c2" style="top:480px;font-size:150px">skills</div>
+      <div id="tiles"></div>
+    </div>
+    <!-- frame 3: end card on page A -->
+    <div class="page a" id="f3">
+      <div class="sheet"></div>
+      <div class="hero c2" style="top:236px;font-size:220px">Sign up</div>
+      <div class="cap" style="top:500px;font-size:104px;font-weight:800">today</div>
+      <div class="cap" style="top:650px;font-size:84px;font-weight:800">pmyp.gov.pk</div>
+      <div class="logos" style="left:96px;top:800px;width:784px;height:368px">
+        <img src="../assets/logos/vso-standard.png" style="height:104px" alt="VSO"/><img src="../assets/logos/pmyp.png" style="height:128px" alt="PMYP"/>
+        <img src="../assets/logos/ukid.png" style="height:120px" alt="UK International Development"/><img src="../assets/logos/bargad.png" style="height:112px" alt="Bargad"/>
+      </div>
+    </div>
+    <div id="grain"></div>
+  </div>
+  <script src="../template/vendor/gsap.min.js"></script>
+  <script src="motion.js"></script>
+  <script src="reel.js"></script>
+  <script src="icons.js"></script>
+  <script>
+    const q = new URLSearchParams(location.search);
+    document.getElementById("root").dataset.look = q.get("look") || "press";
+    const fr = q.get("frame") || "1";
+    ["f1", "f2", "f3"].forEach((id) => { document.getElementById(id).style.display = id === "f" + fr ? "block" : "none"; });
+    const items = ["Effective communication", "Confidence", "Decision making"];
+    const keys = ["communication", "confidence", "decision"];
+    document.getElementById("tiles").innerHTML = items.map((s, i) =>
+      `<div class="tile" style="top:${700 + i * 196}px;transform:rotate(${[-0.8, 0.7, -0.5][i]}deg)">${window.REEL_ICONS.disc(keys[i])}<div class="lab">${s}</div><div class="n">0${i + 1}</div></div>`).join("");
+    document.fonts.ready.then(() => { Reel.init(null).fit(); document.body.dataset.ready = 1; });
+  </script>
+</body>
+</html>

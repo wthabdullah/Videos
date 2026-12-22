@@ -1,0 +1,120 @@
+/* The looks. Set one on the root: <div id="root" data-look="press|notebook|poster|kraft|chalk">.
+   Every look keeps to the VSO palette (plum, magenta, orange, cream) so the series reads as one family,
+   but each has its own surface, faces, colour roles, tiles and stamp. Motion per look is in reel.js.
+
+   Roles used in markup:  .page.a / .page.b   .sheet   .cap   .ur   .hero.c1 / .hero.c2   .tile   .stamp   .photo   .logos
+   .c1 is the line's main colour on that page, .c2 the accent word.  Add .tex to a .ur that takes a textured fill. */
+
+/* ---------------------------------------------------------------- PRESS: letterpress on plum and oat paper */
+[data-look="press"] .page.a .sheet { background-image: url("../assets/tex/plum-sheet.jpg"); }
+[data-look="press"] .page.b .sheet { background-image: url("../assets/tex/oat-sheet.jpg"); }
+[data-look="press"] .page.a { --fg: #F6F1E9; --fg2: #F2BA89; }
+[data-look="press"] .page.b { --fg: #5D164D; --fg2: #A7248D; }
+[data-look="press"] .cap { font-family: "Archivo GBC"; font-weight: 700; letter-spacing: -0.01em; color: var(--fg); }
+[data-look="press"] .ur  { font-family: "Noto Nastaliq Urdu"; font-weight: 700; line-height: 1.75; color: var(--fg); }
+[data-look="press"] .ur.alt { color: var(--fg2); }
+[data-look="press"] .hero { font-family: "Archivo GBC"; font-weight: 900; font-stretch: 75%; text-transform: uppercase; letter-spacing: -0.02em; }
+[data-look="press"] .hero, [data-look="press"] .ur.tex { color: transparent; background-size: 1024px 1024px; -webkit-background-clip: text; background-clip: text; }
+[data-look="press"] .page.a .c1 { background-image: url("../assets/tex/ink-cream.png"); }
+[data-look="press"] .page.b .c1 { background-image: url("../assets/tex/ink-magenta.png"); }
+[data-look="press"] .c2 { background-image: url("../assets/tex/ink-orange.png"); }
+[data-look="press"] .tile { background: #F6F1E9; border: 6px solid #5D164D; border-radius: 24px; box-shadow: 0 1px 0 rgba(30,5,25,.25), 0 8px 18px rgba(20,3,16,.20); }
+[data-look="press"] .tile .lab { font-family: "Archivo GBC"; font-weight: 800; font-stretch: 88%; font-size: 60px; letter-spacing: -0.015em; color: #5D164D; }
+[data-look="press"] .tile .n { color: #A7248D; }
+[data-look="press"] .stamp { border: 12px solid #EE842A; border-radius: 28px; }
+[data-look="press"] .stamp .w { font-family: "Noto Nastaliq Urdu"; font-weight: 700; color: transparent; background: url("../assets/tex/ink-orange.png"); background-size: 1024px; -webkit-background-clip: text; background-clip: text; }
+[data-look="press"] .photo, [data-look="press"] .card { background: #F6F1E9; box-shadow: 0 1px 0 rgba(30,5,25,.30), 0 10px 26px rgba(20,3,16,.34); }
+[data-look="press"] .logos { box-shadow: 0 1px 0 rgba(30,5,25,.30), 0 10px 26px rgba(20,3,16,.34); }
+[data-look="press"] .wipe { display: none; }
+
+/* ---------------------------------------------------------------- NOTEBOOK: a school exercise book, highlighter and pen */
+[data-look="notebook"] .page.a .sheet { background-image: url("../assets/tex/notebook-sheet.jpg"); }
+[data-look="notebook"] .page.b .sheet { background: #A7248D; }
+[data-look="notebook"] .page.a { --fg: #3E0E33; --fg2: #A7248D; }
+[data-look="notebook"] .page.b { --fg: #F6F1E9; --fg2: #F2BA89; }
+[data-look="notebook"] .cap { font-family: "Fraunces"; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
+[data-look="notebook"] .ur  { font-family: "Gulzar"; font-weight: 400; line-height: 2.0; color: var(--fg); }
+[data-look="notebook"] .ur.alt { color: var(--fg2); }
+[data-look="notebook"] .hero { font-family: "Fraunces"; font-weight: 900; letter-spacing: -0.035em; line-height: 1.0; color: var(--fg); }
+[data-look="notebook"] .hero.c2 { color: #3E0E33; padding: 0 18px; margin-left: -18px;
+      background: linear-gradient(180deg, transparent 52%, rgba(238,132,42,.78) 52%, rgba(238,132,42,.78) 90%, transparent 90%) no-repeat;
+      background-size: var(--hl, 100%) 100%; }
+[data-look="notebook"] .page.b .hero.c2 { color: #3E0E33; background: linear-gradient(180deg, transparent 8%, #F2BA89 8%, #F2BA89 96%, transparent 96%) no-repeat; background-size: var(--hl, 100%) 100%; }
+[data-look="notebook"] .tile { background: #FFF8EC; border-radius: 4px; box-shadow: 0 2px 0 rgba(62,14,51,.10), 0 10px 18px rgba(62,14,51,.16); }
+[data-look="notebook"] .tile::before { content: ""; position: absolute; left: 50%; top: -16px; width: 150px; height: 34px; margin-left: -75px;
+      background: rgba(242,186,137,.75); transform: rotate(-2deg); }
+[data-look="notebook"] .tile .lab { font-family: "Fraunces"; font-weight: 700; font-size: 58px; letter-spacing: -0.02em; color: #3E0E33; }
+[data-look="notebook"] .tile .n { color: #A7248D; font-family: "Fraunces"; font-size: 28px; letter-spacing: 0; }
+[data-look="notebook"] .stamp { border: 10px solid #EE842A; border-radius: 50%; }
+[data-look="notebook"] .stamp .w { font-family: "Gulzar"; color: #EE842A; }
+[data-look="notebook"] .photo, [data-look="notebook"] .card { background: #FFFFFF; box-shadow: 0 2px 0 rgba(62,14,51,.10), 0 12px 22px rgba(62,14,51,.20); }
+[data-look="notebook"] .logos { box-shadow: 0 2px 0 rgba(62,14,51,.10), 0 12px 22px rgba(62,14,51,.20); }
+[data-look="notebook"] .wipe { display: none; }
+
+/* ---------------------------------------------------------------- POSTER: flat fields, extended caps, hard cuts */
+[data-look="poster"] .page.a .sheet { background: #EE842A; }
+[data-look="poster"] .page.b .sheet { background: #5D164D; }
+[data-look="poster"] .page.a { --fg: #3E0E33; --fg2: #F6F1E9; }
+[data-look="poster"] .page.b { --fg: #F6F1E9; --fg2: #EE842A; }
+[data-look="poster"] .cap { font-family: "Archivo GBC"; font-weight: 800; font-stretch: 112%; letter-spacing: -0.01em; color: var(--fg); }
+[data-look="poster"] .ur  { font-family: "Lalezar"; font-weight: 400; line-height: 1.6; color: var(--fg); }
+[data-look="poster"] .ur.alt { color: var(--fg2); }
+[data-look="poster"] .hero { font-family: "Archivo GBC"; font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.035em; line-height: 0.86; color: var(--fg); }
+[data-look="poster"] .hero.c2 { color: var(--fg2); }
+[data-look="poster"] .tile { background: #F6F1E9; border-radius: 0; box-shadow: 10px 10px 0 #3E0E33; }
+[data-look="poster"] .page.b .tile { box-shadow: 10px 10px 0 #EE842A; }
+[data-look="poster"] .tile .lab { font-family: "Archivo GBC"; font-weight: 900; font-stretch: 100%; font-size: 56px; text-transform: uppercase; letter-spacing: -0.02em; color: #3E0E33; }
+[data-look="poster"] .tile .n { color: #EE842A; font-size: 26px; }
+[data-look="poster"] .stamp { background: #3E0E33; border-radius: 0; }
+[data-look="poster"] .page.b .stamp { background: #EE842A; }
+[data-look="poster"] .stamp .w { font-family: "Lalezar"; color: #F6F1E9; }
+[data-look="poster"] .photo, [data-look="poster"] .card { background: #F6F1E9; box-shadow: 14px 14px 0 #3E0E33; }
+[data-look="poster"] .page.b .photo, [data-look="poster"] .page.b .card { box-shadow: 14px 14px 0 #EE842A; }
+[data-look="poster"] .logos { border-radius: 0; box-shadow: 14px 14px 0 #EE842A; }
+[data-look="poster"] .wipe { background: #3E0E33; }
+[data-look="poster"] #grain { opacity: 0.07; }
+
+/* ---------------------------------------------------------------- KRAFT: cut paper stuck on brown kraft */
+[data-look="kraft"] .page.a .sheet { background-image: url("../assets/tex/kraft-sheet.jpg"); }
+[data-look="kraft"] .page.b .sheet { background-image: url("../assets/tex/oat-sheet.jpg"); }
+[data-look="kraft"] .page.a { --fg: #3E0E33; --fg2: #F6F1E9; }
+[data-look="kraft"] .page.b { --fg: #5D164D; --fg2: #A7248D; }
+[data-look="kraft"] .cap { font-family: "Baloo Bhaijaan 2"; font-weight: 800; letter-spacing: -0.01em; color: var(--fg); }
+[data-look="kraft"] .ur  { font-family: "Baloo Bhaijaan 2"; font-weight: 800; line-height: 1.55; color: var(--fg); }
+[data-look="kraft"] .ur.alt { color: var(--fg2); }
+[data-look="kraft"] .hero { font-family: "Baloo Bhaijaan 2"; font-weight: 800; letter-spacing: -0.02em; line-height: 1.0;
+      padding: 14px 34px 0; margin-left: -34px; color: #3E0E33; background: #F6F1E9;
+      clip-path: polygon(0% 6%, 3% 0%, 31% 4%, 58% 0%, 86% 5%, 100% 1%, 99% 52%, 100% 96%, 72% 100%, 44% 95%, 17% 100%, 1% 94%);
+      filter: drop-shadow(0 8px 8px rgba(40,20,10,.35)); }
+[data-look="kraft"] .hero.c2 { color: #F6F1E9; background: #A7248D; }
+[data-look="kraft"] .page.b .hero.c1 { background: #5D164D; color: #F6F1E9; }
+[data-look="kraft"] .tile { background: #F6F1E9; border-radius: 6px; box-shadow: 0 10px 14px rgba(40,20,10,.35);
+      clip-path: polygon(0% 4%, 6% 0%, 50% 3%, 94% 0%, 100% 5%, 99% 50%, 100% 95%, 93% 100%, 50% 97%, 6% 100%, 0% 96%, 1% 50%); }
+[data-look="kraft"] .tile .lab { font-family: "Baloo Bhaijaan 2"; font-weight: 800; font-size: 60px; color: #3E0E33; }
+[data-look="kraft"] .tile .n { color: #A7248D; }
+[data-look="kraft"] .stamp { background: #A7248D; border-radius: 50%; box-shadow: 0 10px 14px rgba(40,20,10,.35); }
+[data-look="kraft"] .stamp .w { font-family: "Baloo Bhaijaan 2"; font-weight: 800; color: #F6F1E9; }
+[data-look="kraft"] .photo, [data-look="kraft"] .card { background: #F6F1E9; box-shadow: 0 12px 18px rgba(40,20,10,.38); }
+[data-look="kraft"] .logos { box-shadow: 0 12px 18px rgba(40,20,10,.38); }
+[data-look="kraft"] .wipe { display: none; }
+
+/* ---------------------------------------------------------------- CHALK: written up on a plum board */
+[data-look="chalk"] .page .sheet { background-image: url("../assets/tex/chalk-sheet.jpg"); }
+[data-look="chalk"] .page.b .sheet { filter: hue-rotate(-12deg) brightness(1.12); }
+[data-look="chalk"] .page { --fg: #F3EEE6; --fg2: #F2A35B; }
+[data-look="chalk"] .cap { font-family: "Archivo GBC"; font-weight: 500; font-stretch: 105%; letter-spacing: 0.01em; color: var(--fg); opacity: 0; }
+[data-look="chalk"] .ur  { font-family: "Noto Naskh Arabic"; font-weight: 700; line-height: 1.7; color: var(--fg); }
+[data-look="chalk"] .ur.alt { color: var(--fg2); }
+[data-look="chalk"] .hero { font-family: "Archivo GBC"; font-weight: 700; font-stretch: 100%; text-transform: uppercase; letter-spacing: 0.01em;
+      color: transparent; background-size: 1024px 1024px; -webkit-background-clip: text; background-clip: text; }
+[data-look="chalk"] .hero.c1, [data-look="chalk"] .ur.tex { background-image: url("../assets/tex/ink-cream.png"); color: transparent; background-size: 1024px; -webkit-background-clip: text; background-clip: text; }
+[data-look="chalk"] .hero.c2 { background-image: url("../assets/tex/ink-orange.png"); }
+[data-look="chalk"] .tile { background: rgba(243,238,230,.04); border: 4px dashed rgba(243,238,230,.65); border-radius: 18px; }
+[data-look="chalk"] .tile .lab { font-family: "Archivo GBC"; font-weight: 600; font-stretch: 100%; font-size: 56px; color: #F3EEE6; }
+[data-look="chalk"] .tile .n { color: #F2A35B; }
+[data-look="chalk"] .stamp { border: 8px solid #F2A35B; border-radius: 50%; }
+[data-look="chalk"] .stamp .w { font-family: "Noto Naskh Arabic"; font-weight: 700; color: #F2A35B; }
+[data-look="chalk"] .photo, [data-look="chalk"] .card { background: #F3EEE6; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+[data-look="chalk"] .logos { box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+[data-look="chalk"] .wipe { background: linear-gradient(90deg, rgba(40,17,36,0) 0%, rgba(58,32,52,.96) 18%, rgba(58,32,52,.96) 82%, rgba(40,17,36,0) 100%); }
+[data-look="chalk"] #grain { opacity: 0.18; }
