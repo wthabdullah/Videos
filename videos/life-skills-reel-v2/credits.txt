@@ -32,5 +32,3 @@ LOGOS
 TO CONFIRM BEFORE POSTING
 - "Free certificate" was supplied by the project lead; the voiceover does not say it. The LMS shows a Certificate link
   on the passed Life Skill Training course.
-- Urdu written for the screen, not spoken: "اس کتاب میں کچھ غائب ہے". Needs an Urdu reader.
-- Course name: the LMS says "Life Skill Training"; the reel's titles say "Life Skills Training".

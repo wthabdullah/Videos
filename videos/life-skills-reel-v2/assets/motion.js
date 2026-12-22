@@ -32,8 +32,8 @@
     },
     // Print: a mask travels in reading direction over 12 frames; the text itself never moves.
     print(tl, el, t, rtl = false, frames = 12) {
-      const from = rtl ? "inset(-20% -2% -20% 102%)" : "inset(-20% 102% -20% -2%)";
-      tl.fromTo(el, { clipPath: from, opacity: 1 }, { clipPath: "inset(-20% -2% -20% -2%)", duration: frames * F, ease: M.entrance }, t);
+      const from = rtl ? "inset(-60% -20% -60% 102%)" : "inset(-20% 102% -20% -2%)";
+      tl.fromTo(el, { clipPath: from, opacity: 1 }, { clipPath: rtl ? "inset(-60% -20% -60% -20%)" : "inset(-20% -2% -20% -2%)", duration: frames * F, ease: M.entrance }, t);
     },
     // Print downwards: for photos and illustrations, like paper leaving a printer.
     printDown(tl, el, t, frames = 14) {
