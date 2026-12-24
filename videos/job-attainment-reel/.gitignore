@@ -1,0 +1,4 @@
+out/
+__pycache__/
+# rebuilt by tools/mix.py
+assets/audio/mix*.wav

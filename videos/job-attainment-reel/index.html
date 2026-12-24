@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Job Attainment reel</title>
+<style>html,body{margin:0;background:#1A1418}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+import {boot} from './src/main.js';
+boot(document.getElementById('c')).then(a=>{Object.assign(window,a);window.ready=1}).catch(e=>{window.fail=String(e.stack||e);console.error(window.fail)});
+</script></html>
