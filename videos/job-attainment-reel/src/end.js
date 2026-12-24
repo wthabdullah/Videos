@@ -38,7 +38,7 @@ export function ending(T,B,q,X){
   setLine(B,q.e3,T,w);setLine(B,q.e4,T,w);
   const j=T-33.27;for(const o of q.e5){const h=o.t-.07>T?null:96*land(T,o.t-.07);if(h===null)continue;const up=o.opt.grp=='JOB'&&j>0?-20*Math.abs(Math.sin(j*11))*Math.exp(-4.2*j):0;setWord(B,o.g,o.x,o.y+up,{...o.opt,z:GZ+9-up*.4,col:LIN.mag,hinge:h})}
   setLine(B,q.e6,T,w);
-  if(T>31.2){const i=tw(T,31.2,31.6,'out3');q.card.emit(B,q.cardM,{M:M4.chain(M4.T(0,(960-1288)*MM-190*(1-i),GZ+9),M4.rz(.8*(1-i))),d2:p=>[p[0],p[1],p[2]+.00016*p[0]*p[0]]})}
+  if(T>31.2){const i=tw(T,31.2,31.6,'out3');q.card.emit(B,q.cardM,{M:M4.chain(M4.T(0,(960-1288)*MM-275*(1-i),GZ+9),M4.rz(.8*(1-i))),d2:p=>[p[0],p[1],p[2]+.00016*p[0]*p[0]]})}
   if(T>32.0){const i=tw(T,32.05,33.05,'out3'),b=Math.sin(T*3.1),X0=lerp(-330,97,i)+2.4*Math.sin(T*1.9),Y=(960-1450)*MM+3.4*b,Z=-12;const wave=(x,y)=>[X0-22+x*.985,Y-2*Math.sin(x*.03+T*3)+y,Z+7*Math.sin(x*.052+T*6.4)*(.35+.65*Math.min(1,-x/120))+2];
    q.ban.emit(B,q.banM,{d2:p=>wave(p[0],p[1])});for(const s of[1,-1]){const a=[X0+8,Y+1.2*s,Z+4],c=wave(0,s*14.4);const n=.42;B.quad(q.line,[[a[0],a[1]-n,a[2]],[a[0],a[1]+n,a[2]],[c[0],c[1]+n,c[2]],[c[0],c[1]-n,c[2]]],undefined,[1,...LIN.plum])}
    q.S.emit(B,q.mat,{ang:dartAng(q.S,{body:84,wing:76+3*b}),M:M4.chain(M4.T(X0+30,Y+1,Z+6),M4.rz(-90+3*Math.cos(T*3.1)),M4.ry(-24+7*b),M4.S(.29),M4.T(0,-8,0))})}}

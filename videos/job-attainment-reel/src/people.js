@@ -38,12 +38,13 @@ export function makePeople(R,X){const q={},doll=(ls,pad=0)=>({pad,base:layerTex(
 const FEET=(960-1424)*MM;
 export const SHEET={x:0,y:(960-1122)*MM,s:.84};                          // where the finished CV sits; the punchline takes it over from here
 const quad=(B,m,M,z,c,h=PW/2)=>B.quad(m,[[-h,0,z],[h,0,z],[h,PH,z],[-h,PH,z]].map(v=>M4.pt(M,v)),undefined,[1,...c]);
-const person=(B,p,M)=>{const h=PW/2+p.pad;quad(B,p.base,M,0,LIN.white.map(v=>v*.95),h);p.l.forEach((l,i)=>quad(B,l.m,M,.55*(i+1),l.c,h))};
+// shut: 1 presses the layers flat, so two people folded face to face do not poke through each other
+const person=(B,p,M,shut=0)=>{const h=PW/2+p.pad;quad(B,p.base,M,0,LIN.white.map(v=>v*.95),h);p.l.forEach((l,i)=>quad(B,l.m,M,.55*lerp(1,.1,shut)*(i+1),l.c,h))};
 const settle=(T,t,d,w)=>{const x=T-t;return x<=0?0:1-Math.exp(-d*x)*Math.cos(w*x)};
 export function people(T,B,q,X){if(T<21.44)slideGround(B,X,T,21.1,21.44,'plum','mag',180,6);else if(T<23.6)ground(B,X,'mag');else if(T<25.5)slideGround(B,X,T,23.62,23.98,'mag','oat',-90,-6);else slideGround(B,X,T,25.5,25.86,'oat','plum',0,6);
  const turn=tw(T,21.34,21.56,'out3'),close=t=>tw(T,t,t+.26,'io3'),a1=lerp(lerp(178,22,settle(T,22.2,9,15))+7*ring(T,22.86,2.9,4.4),178,close(23.58)),r2=lerp(lerp(176,40,settle(T,22.3,8,13.5))+11*ring(T,22.9,2.9,4.2),176,close(23.52)),down=tw(T,23.76,24.12,'in3'),grow=lerp(lerp(.62,1.46,tw(T,21.34,21.68,'out3')),1,tw(T,22.1,22.62,'io3'));
  const hop=T>22.8?3.2*Math.abs(Math.sin((T-22.8)*9))*Math.exp(-3.4*(T-22.8)):0,cy=lerp(-27-96*.62,FEET,tw(T,21.34,21.6,'out3')),W=M4.chain(M4.T(0,cy+hop-430*down,8),M4.ry(90*(1-turn)),M4.S(grow));
- if(down<1){person(B,T<=22.2||a1>=172?q.solo:q.team[2],W);if(T>22.2){const h=PW/2,r1=M4.chain(W,M4.T(h,0,0),M4.ry(a1),M4.T(h,0,0)),l1=M4.chain(W,M4.T(-h,0,0),M4.ry(-a1),M4.T(-h,0,0));if(a1<172){person(B,q.team[3],r1);person(B,q.team[1],l1)}if(r2<168){person(B,q.team[4],M4.chain(r1,M4.T(h,0,0),M4.ry(-r2),M4.T(h,0,0)));person(B,q.team[0],M4.chain(l1,M4.T(-h,0,0),M4.ry(r2),M4.T(-h,0,0)))}}}
+ if(down<1){person(B,T<=22.2||a1>=172?q.solo:q.team[2],W);if(T>22.2){const h=PW/2,r1=M4.chain(W,M4.T(h,0,0),M4.ry(a1),M4.T(h,0,0)),l1=M4.chain(W,M4.T(-h,0,0),M4.ry(-a1),M4.T(-h,0,0));const f=cl((r2-60)/60),g=M4.T(0,0,-1.5*f);if(a1<172){person(B,q.team[3],r1,f);person(B,q.team[1],l1,f);person(B,q.team[4],M4.chain(r1,M4.T(h,0,0),M4.ry(-r2),M4.T(h,0,0),g),f);person(B,q.team[0],M4.chain(l1,M4.T(-h,0,0),M4.ry(r2),M4.T(-h,0,0),g),f)}}}
  // the tag: a CV folded in three, pinned on the chest, then lifted off and opened
  const up=tw(T,23.6,24.04,'io3'),s0=.098*grow,s=lerp(s0,SHEET.s,E.in2(up)*.35+up*.65),chest=M4.pt(W,[0,111,8.4]),top=[SHEET.x,SHEET.y+99*SHEET.s,26],pos=[lerp(chest[0],top[0],up),lerp(chest[1]+430*down,top[1],up),lerp(chest[2],top[2],up)+70*Math.sin(Math.PI*up)];
  const o1=settle(T,24.4,8.5,14),o2=settle(T,24.84,8.5,14),A={c1:-178*(1-o1),c2:177*(1-o2)},sway=ring(T,24.0,2.2,6);

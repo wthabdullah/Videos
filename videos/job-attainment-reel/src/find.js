@@ -26,13 +26,13 @@ export function makeFind(R,X){const q={};
  q.wax={type:'PLAIN',spec:.16,gloss:30,trans:0,rough:0,tone:0};
  q.s1=mixLine(R,[{u:'آپ پہلے اپنی',px:132,t:[12.38,12.52,12.76]}],985,620);q.s2=mixLine(R,[{u:'پہچا|نتے ہیں',px:132,t:[13.38,13.8]}],985,1372);return q}
 const RY=(960-930)*MM;                                                 // centre of the rubbing on the page
-export function title(T,B,q,X){poster(B,X,'mag');const w={z:GZ+13,col:LIN.cream};setLine(B,q.t0,T,{...w,z:GZ+10});setLine(B,q.j,T,{...w,lead:.05});setLine(B,q.a,T,{...w,lead:.05});setLine(B,q.t1,T,{...w,z:GZ+10});
+export function title(T,B,q,X){poster(B,X,'mag');const w={z:GZ+13,col:LIN.cream};setLine(B,q.t0,T,{...w,z:GZ+10,clr:.1});setLine(B,q.j,T,{...w,lead:.05});setLine(B,q.a,T,{...w,lead:.05});setLine(B,q.t1,T,{...w,z:GZ+10,clr:.1});
  return{cam:mainCam({d:CD*(1.03-.05*tw(T,10.7,12.3,'out2'))}),light:mainLight(),grade:{vig:.2,exp:1.05}}}
 export function strengths(T,B,q,X){ground(B,X,'cream');const p=tw(T,12.78,13.4,'sm'),z=GZ+.4;
  q.rub.ov=[p*.985,2.1,0,0];B.quad(q.rub,[[-RW/2,RY-RH/2,z],[RW/2,RY-RH/2,z],[RW/2,RY+RH/2,z],[-RW/2,RY+RH/2,z]]);
  // wax crayon on its side, following the strokes
  if(T>12.44&&T<13.8){const f=cl(p*PASS,0,PASS-.001),n=Math.floor(f),a=f-n,v=n%2?1-a:a,x=(n+.5)*((RW-16)/PASS)+8+SL*(v-.5)*RH-RW/2,y=(v-.5)*RH+RY,i=tw(T,12.44,12.78,'out3'),o=tw(T,13.42,13.76,'in2');
-  const M=M4.chain(M4.T(x+190*(1-i)+230*o,y-190*(1-i)-160*o,z+9.2+70*(1-i)+60*o),M4.rz(-22+8*Math.sin(f*Math.PI)),M4.ry(90),M4.T(0,0,-6)),m=LIN.mag,pl=LIN.plum,cr=hex('#F6F1E9');
+  const M=M4.chain(M4.T(x+225*(1-i)+230*o,y-330*(1-i)-160*o,z+9.2+70*(1-i)+60*o),M4.rz(-22+8*Math.sin(f*Math.PI)),M4.ry(90),M4.T(0,0,-6)),m=LIN.mag,pl=LIN.plum,cr=hex('#F6F1E9');
   lathe(B,q.wax,M,[[-34,0,m],[-34,2.6,m],[-15,7.6,m],[-15,9,pl],[-10,9,pl],[-10,9,cr],[-7,9,cr],[-7,9,pl],[58,9,pl],[58,9,cr],[61,9,cr],[61,9,pl],[66,9,pl],[66,7.6,m],[82,7.6,m],[82,0,m]],20)}
  setLine(B,q.s1,T,{z:GZ+8,col:LIN.plum});setLine(B,q.s2,T,{z:GZ+8,col:LIN.plum});
  const sh=T>12.78&&T<13.4?1:0;return{cam:mainCam({d:CD*(1-.035*tw(T,12.5,13.9,'sm')),x:sh*.25*Math.sin(p*PASS*Math.PI)}),light:mainLight({key:[-.62,.5,.62]}),grade:{vig:.1,exp:1.12}}}

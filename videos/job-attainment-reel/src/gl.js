@@ -43,6 +43,7 @@ void main(){
  float hl=ov.a*step(ov.b,uOv.w);alb*=mix(vec3(1.),uTB,hl);
  #endif
 #elif defined(MASK)
+ if(texture(uF,vU,-.6).r<.5)discard;                              // the empty part of a word may lie exactly in the ground: without this it adds a pale hairline there
  alb=vA.yzw;vec3 pt=texture(uPap,vP.xy*.0052).rgb;float e=texture(uF,vU+uOv.xy,-.6).r-texture(uF,vU-uOv.xy,-.6).r;alb*=1.-e*uOv.z;
 #elif defined(PLAIN)
  alb=vA.yzw;vec3 pt=vec3(.5);

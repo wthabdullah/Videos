@@ -16,3 +16,17 @@ export function spacing(scene,t,{gap=18}={}){LOG.on=true;LOG.w=[];const S=scene(
 
 // words printed on paper: every pair on the same sheet, and words against buttons and pictures
 export function printed(){const out=[];for(const L of PRINTS.values())for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.own==b.s||b.own==a.s||(a.own&&b.own))continue;const x=Math.min(a.box[2],b.box[2])-Math.max(a.box[0],b.box[0]),y=Math.min(a.box[3],b.box[3])-Math.max(a.box[1],b.box[1]);if(x>-.4*a.k&&y>-.4*a.k)out.push({a:a.s,b:b.s,mm:[x/a.k,y/a.k].map(v=>+v.toFixed(1))})}return{sheets:PRINTS.size,words:[...PRINTS.values()].reduce((n,l)=>n+l.length,0),out}}
+
+// Entrances and exits: follows the visible area and centre of every object at 120 steps a second and lists the moments when
+// something appears, vanishes or leaps in a single step while it is inside the frame. Paper has to come from somewhere.
+const clip=(P,ax,lim,s)=>{const o=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],u=(a[ax]-lim)*s,v=(b[ax]-lim)*s;if(u>=0)o.push(a);if(u>=0!=v>=0){const k=u/(u-v);o.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k])}}return o};
+export function pops(scene,a,z,{step=1/120,min=700}={}){const B=new Batch(),ids=new Map(),ser=[],T=[];
+ for(let t=a;t<=z+1e-9;t+=step){B.clear();const S=scene(t,B),c=S.cam,r=(c.roll||0)*Math.PI/180,VP=M4.mul(M4.persp(c.fov,1080/1920,c.near||60,9000),M4.look(c.eye,c.at,[Math.sin(r),Math.cos(r),0])),n=T.push(t)-1;
+  for(const[m,l]of B.m){if(!l.n||m.type=='GROUND')continue;if(!ids.has(m)){ids.set(m,ser.length);ser.push({m,v:[]})}let A=0,X=0,Y=0;
+   for(let i=0;i<l.n;i+=3){let P=[];for(let j=0;j<3;j++){const o=(i+j)*12,x=l.a[o],y=l.a[o+1],q=l.a[o+2],w=VP[3]*x+VP[7]*y+VP[11]*q+VP[15];if(w<40){P=null;break}P.push([((VP[0]*x+VP[4]*y+VP[8]*q+VP[12])/w*.5+.5)*1080,(.5-(VP[1]*x+VP[5]*y+VP[9]*q+VP[13])/w*.5)*1920])}
+    if(!P)continue;P=clip(clip(clip(clip(P,0,0,1),0,1080,-1),1,0,1),1,1920,-1);if(P.length<3)continue;let s=0,sx=0,sy=0;for(let k=1;k<P.length-1;k++){const e=Math.abs((P[k][0]-P[0][0])*(P[k+1][1]-P[0][1])-(P[k][1]-P[0][1])*(P[k+1][0]-P[0][0]))/2;s+=e;sx+=e*(P[0][0]+P[k][0]+P[k+1][0])/3;sy+=e*(P[0][1]+P[k][1]+P[k+1][1])/3}A+=s;X+=sx;Y+=sy}
+   ser[ids.get(m)].v[n]=A>1?[A,X/A,Y/A]:null}}
+ const out=[];for(const{m,v}of ser){const g=i=>v[i]||[0,0,0],d=i=>Math.abs(g(i)[0]-g(i-1)[0]),name=m.name||m.type;
+  for(let i=2;i<T.length-1;i++){const D=d(i),nb=Math.max(d(i-1),d(i+1),40);if(D>min&&D>3.2*nb)out.push({t:T[i],name,what:!v[i-1]?'appears':!v[i]?'vanishes':'changes size',px:Math.round(D),at:(v[i]||v[i-1]).slice(1).map(Math.round)});
+   else if(v[i-2]&&v[i-1]&&v[i]&&v[i+1]){const L=(p,q)=>Math.hypot(v[p][1]-v[q][1],v[p][2]-v[q][2]),e=L(i,i-1);if(e>7&&e>3.2*Math.max(L(i-1,i-2),L(i+1,i),1))out.push({t:T[i],name,what:'leaps',px:Math.round(e),at:v[i].slice(1).map(Math.round)})}}}
+ return out.sort((p,q)=>p.t-q.t)}

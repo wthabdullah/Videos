@@ -56,7 +56,7 @@ export function portals(T,B,q,X,tick){ground(B,X,'plum');const go=prog(T,14.17,1
  const w={z:GZ+9,col:LIN.cream};setLine(B,q.g1,T,w);setLine(B,q.g2,T,w);
  return{cam:mainCam({d:CD*(1-.03*tw(T,14.7,16,'sm'))}),light:mainLight(),grade:{vig:.2,exp:1.06}}}
 export function cvs(T,B,q,X){if(T<18.62)ground(B,X,'oat');else slideGround(B,X,T,18.62,18.94,'oat','plum',-90,5);
- const F=[16.52,16.82],y0=-62,out=tw(T,17.58,17.88,'io3'),back=tw(T,18.06,18.3,'io3'),inn=tw(T,16.16,16.44,'io3'),sc0=.86;
+ const F=[16.525,16.825],y0=-62,out=tw(T,17.58,17.88,'io3'),back=tw(T,18.06,18.3,'io3'),inn=tw(T,16.16,16.44,'io3'),sc0=.86;
  const f=(t)=>{const u=T-t;if(u<=0)return 0;const k=E.in2(cl(u/.15));return u<.15?180*k:180-11*Math.exp(-14*(u-.15))*Math.abs(Math.sin((u-.15)*34))};
  const jolt=F.reduce((s,t)=>s+(T>t+.15?Math.exp(-16*(T-t-.15))*Math.cos((T-t-.15)*40):0),0);
  const s=lerp(sc0,.68,out),s2=lerp(s,.5,back),Mcv=M4.chain(M4.T(lerp(lerp(0,-77,out),0,back),lerp(lerp(y0,-54,out),-21,back)-3*jolt,lerp(lerp(lerp(GZ+2.5,6,inn),30,out),18.5,back)-4*jolt),M4.rz(lerp(lerp(-1.2,3.6,out),0,back)),M4.S(s2));

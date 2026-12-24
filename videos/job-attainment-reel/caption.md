@@ -4,13 +4,13 @@ CV بھیج بھیج کر تھک گئے ہو، اور جواب کوئی نہیں
 
 Maybe your skills are fine and it's the method that needs work.
 
-In the Job Attainment course you start with your own strengths. Then you learn where to look for the right job, how to write a CV and cover letter for each one, and how to prepare for the interview with the STAR method.
+In the Job Attainment course you start with your own strengths. Then you learn where to look for the right job, how to shape your CV and cover letter for each one, and how to prepare for the interview with the STAR method. Workplace conduct and professional branding are in there too.
 
 It's online, and the certificate is free.
 
 Sign up: pmyp.gov.pk → Education → VSO LMS → Job Attainment
 
-#JobsInPakistan #FreeCourse #CVTips #DigitalYouthHub #VSOPakistan
+#JobsInPakistan #CVTips #InterviewTips #DigitalYouthHub #VSOPakistan
 
 ---
 
