@@ -31,7 +31,7 @@ const FS=`#version 300 es
 precision highp float;precision highp sampler2DShadow;in vec3 vP;in vec3 vN;in vec2 vU;in vec4 vA;out vec4 o;
 uniform vec3 uE,uL,uS,uKey,uSky,uFill;uniform mat4 uLM,uSM;uniform sampler2DShadow uLS,uSS;uniform sampler2D uPap,uF,uB,uO;uniform vec4 uJ,uSpot,uPar,uOv,uOw;uniform vec3 uTF,uTB,uC1,uC2,uFogC;uniform vec2 uFog;
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
-float sh(sampler2DShadow m,vec3 q,vec2 d){if(q.x<0.||q.y<0.||q.x>1.||q.y>1.||q.z>1.)return 1.;return .5*(texture(m,vec3(q.xy+d,q.z))+texture(m,vec3(q.xy-d,q.z)));}
+float sh(sampler2DShadow m,vec3 q,vec2 d){if(q.x<0.||q.y<0.||q.x>1.||q.y>1.||q.z>1.)return 1.;vec2 e=vec2(-d.y,d.x)*.55;return .25*(texture(m,vec3(q.xy+d,q.z))+texture(m,vec3(q.xy-d,q.z))+texture(m,vec3(q.xy+e,q.z))+texture(m,vec3(q.xy-e,q.z)));}
 void main(){
  bool fr=gl_FrontFacing;vec3 N=normalize(vN),V=normalize(uE-vP);if(dot(N,V)<0.)N=-N;
  vec3 alb;float spec=uPar.y,trans=uPar.x,hot=0.;
