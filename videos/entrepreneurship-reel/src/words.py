@@ -24,10 +24,10 @@ f=dict(ref=16.6,wall=w(4.0),lit='full');add(236,30,Z(e('AND MOST PEOPLE',15.48,1
 # F  the course (the VSO logo comes on above, see comp.py)
 f=dict(ref=19.6,wall=FAS);add(520,20,Z(e('WHICH IS WHERE',18.00,18.04,18.14),0,96,out=18.32,lit='dim',**f));f=dict(ref=19.8,wall=FAS,lit='sign');add(520,26,Z(e('ENTREPRENEURSHIP',18.96,k=N),0,150,maxw=890,**f),Z(e('COURSE',19.60,c=ORG,k=X),0,150,maxw=640,**f),bottom=760)
 # G  opportunities
-f=dict(ref=22.8,wall=((4.08,0,0),(-1,0,0)));add(226,18,Z(u('اس میں آپ کو',20.98,21.04,21.14,21.24),0,110,lit='full',**f),Z(e('BUSINESS',21.36,k=E),0,128,lit='full',**f),Z(e('OPPORTUNITIES',21.64,c=ORG,k=N),0,176,maxw=880,**f),Z(e('IDENTIFY',22.18,k=E)+u('کرنا سکھایا جاتا ہے',22.66,22.92,23.16,23.42),0,108,lit='full',maxw=890,**f),bottom=880)
+f=dict(ref=22.8,wall=((4.08,0,0),(-1,0,0)));add(226,18,Z(u('جس میں آپ کو',20.98,21.04,21.14,21.24),0,110,lit='full',**f),Z(e('BUSINESS',21.36,k=E),0,128,lit='full',**f),Z(e('OPPORTUNITIES',21.64,c=ORG,k=N),0,176,maxw=880,**f),Z(e('IDENTIFY',22.18,k=E)+u('کرنا سکھایا جاتا ہے',22.66,22.92,23.16,23.42),0,108,lit='full',maxw=890,**f),bottom=880)
 # H, I  research and planning
 f=dict(ref=24.8,wall=w(4.14));add(262,26,Z(u('اور',24.06)+e('MARKET',24.10,k=E),0,165,lit='full',maxw=800,**f),Z(e('RESEARCH',24.46,c=ORG,k=X),0,230,maxw=880,**f),bottom=690)
-f=dict(ref=26.0,wall=w(2.34));add(300,26,Z(u('اور',25.12)+e('FINANCIAL',25.30,k=E),0,150,lit='full',maxw=750,**f),Z(e('PLANNING',25.84,c=ORG,k=X),0,230,maxw=880,**f))
+f=dict(ref=25.80,wall=w(2.34));add(300,26,Z(u('اور',25.12)+e('FINANCIAL',25.30,k=E),0,150,lit='full',maxw=750,**f),Z(e('PLANNING',25.84,c=ORG,k=X),0,230,maxw=880,**f))
 # J  practical skills
 f=dict(ref=27.4,wall=w(1.89),out=27.84);add(226,18,Z(u('جیسی',26.44),0,112,lit='full',**f),Z(e('PRACTICAL',26.54,k=E),0,150,lit='full',**f),Z(e('SKILLS',27.00,c=ORG,k=X),0,195,maxw=720,**f),Z(e('DEVELOP',27.20,k=E)+u('کرنے میں',27.52,27.78),0,112,lit='full',**f),bottom=860)
 f=dict(ref=28.5,wall=w(1.89),lit='full');add(262,18,Z(u('آپ کی',27.88,28.04)+[('مدد',U,ORG,28.16)],0,172,**f),Z(u('کی جاتی ہے',28.42,28.52,28.82),0,146,**f),bottom=870)

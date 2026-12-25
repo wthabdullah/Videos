@@ -17,7 +17,7 @@ Times are seconds in the original recording. The film starts 0.70 s in, so **fil
 | 13.40–15.30 | how to turn that idea into something sustainable, | how to turn that idea into something sustainable, |
 | 15.46–17.70 | and most people don’t understand how to do that, | and most people don’t understand how to do that, |
 | 17.96–20.45 | which is where VSO’s Entrepreneurship course comes in. | which is where VSO’s Entrepreneurship course comes in. |
-| 20.92–23.84 | اس میں آپ کو business opportunities identify کرنا سکھایا جاتا ہے، | is mein aap ko business opportunities identify karna sikhaya jata hai, |
+| 20.92–23.84 | جس میں آپ کو business opportunities identify کرنا سکھایا جاتا ہے، | jis mein aap ko business opportunities identify karna sikhaya jata hai, |
 | 24.04–26.40 | اور market research اور financial planning | aur market research aur financial planning |
 | 26.44–28.98 | جیسی practical skills develop کرنے میں آپ کی مدد کی جاتی ہے۔ | jaisi practical skills develop karne mein aap ki madad ki jati hai. |
 | 29.36–30.75 | So if you have an idea | So if you have an idea |
