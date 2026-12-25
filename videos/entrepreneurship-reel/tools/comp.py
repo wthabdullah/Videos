@@ -24,6 +24,6 @@ if __name__=='__main__':
     if mode=='still':
         for a in sys.argv[4:]:cv2.imwrite(f'{out}/{int(a):04d}.png',frame(int(a)))
     else:
-        a,b=(int(sys.argv[4]),int(sys.argv[5])) if len(sys.argv)>4 else(0,NF);p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','medium','-crf','15','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out],stdin=subprocess.PIPE)
+        a,b=(int(sys.argv[4]),int(sys.argv[5])) if len(sys.argv)>4 else(0,NF);p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out],stdin=subprocess.PIPE)
         for i in range(a,b):p.stdin.write(frame(i).tobytes())
         p.stdin.close();p.wait()

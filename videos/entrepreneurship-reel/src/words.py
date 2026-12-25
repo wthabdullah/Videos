@@ -30,7 +30,7 @@ f=dict(ref=24.8,wall=w(4.14));add(262,26,Z(u('اور',24.06)+e('MARKET',24.10,k=
 f=dict(ref=25.80,wall=w(2.34));add(300,26,Z(u('اور',25.12)+e('FINANCIAL',25.30,k=E),0,150,lit='full',maxw=750,**f),Z(e('PLANNING',25.84,c=ORG,k=X),0,230,maxw=880,**f))
 # J  practical skills
 f=dict(ref=27.4,wall=w(1.89),out=27.84);add(226,18,Z(u('جیسی',26.44),0,112,lit='full',**f),Z(e('PRACTICAL',26.54,k=E),0,150,lit='full',**f),Z(e('SKILLS',27.00,c=ORG,k=X),0,195,maxw=720,**f),Z(e('DEVELOP',27.20,k=E)+u('کرنے میں',27.52,27.78),0,112,lit='full',**f),bottom=860)
-f=dict(ref=28.5,wall=w(1.89),lit='full');add(262,18,Z(u('آپ کی',27.88,28.04)+[('مدد',U,ORG,28.16)],0,172,**f),Z(u('کی جاتی ہے',28.42,28.52,28.82),0,146,**f),bottom=870)
+f=dict(ref=28.5,wall=w(1.89),lit='full');add(222,16,Z(u('آپ کی',27.88,28.04)+[('مدد',U,ORG,28.16)],0,140,**f),Z(u('کی جاتی ہے',28.42,28.52,28.82),0,120,**f),bottom=870)
 # K  the bulb is the word "idea" again; then the business
 f=dict(ref=30.3,wall=w(.35),lit='full',out=30.98);add(236,28,Z(e('SO IF YOU',29.40,29.44,29.98),0,128,**f),Z(e('HAVE AN',30.08,30.20),0,128,**f),bottom=600)
 f=dict(ref=32.0,wall=FAS,out=32.60);add(236,28,Z(e('AND WANT TO TURN IT INTO A',30.80,30.90,30.98,31.08,31.24,31.34,31.48),0,84,maxw=880,**f),Z(e('SUSTAINABLE',31.60,k=N),0,165,maxw=880,**f),Z(e('BUSINESS',31.92,c=ORG,k=X),0,220,maxw=880,**f),bottom=720)

@@ -248,7 +248,7 @@ class J(Shot):
     def __init__(s):
         super().__init__();sky('#7A4A70',.3);w=mat('#A2467F',.85,var=.18,scale=2.2,bump=.22);box((0,1.95,-.5),(9,.1,6),w,bev=0);box((0,1,-.1),(9,4,.1),w,bev=0);g=grp((0,.42,0));box((0,0,0),(3.1,.5,.92),mat('#7A2A62',.7,var=.2,bump=.2,scale=4),g);box((0,-.01,.92),(3.2,.6,.06),WOOD(),g)
         h=grp((0,1.74,1.28));box((0,0,-.04),(3.6,.34,.04),WOOD(),h)
-        s.f=founder((.30,.95,.08),1.45);s.cx=(-.98,-.76,-.54,-.32);s.c=[cup(loc=(x,.26,.98),fill=False,s=1.45) for x in s.cx];s.tea=[[q for q in c.children if q.name.startswith('tea')][0] for c in s.c];s.k=kettle(s=1.05,c=ORG,metal=0);s.m=mat(CHAI,.2,emit=.12);s.st=cyl((0,0,0),1,1,s.m,bev=0,n=16);tray(loc=(.80,.36,.98),kind='samosa');jar('#C98A4A',MAG,.34,.12,loc=(1.12,.5,.98))
+        s.f=founder((.12,.95,.08),1.45);s.cx=(-.98,-.76,-.54,-.32);s.c=[cup(loc=(x,.26,.98),fill=False,s=1.45) for x in s.cx];s.tea=[[q for q in c.children if q.name.startswith('tea')][0] for c in s.c];s.k=kettle(s=1.05,c=ORG,metal=0);s.m=mat(CHAI,.2,emit=.12);s.st=cyl((0,0,0),1,1,s.m,bev=0,n=16);tray(loc=(.80,.36,.98),kind='samosa');jar('#C98A4A',MAG,.34,.12,loc=(1.12,.5,.98))
         s.B=bulb(power=72,s=1.25,cord=.30);s.B['root'].location=(0,0,-9);lamp((-.5,-.2,3.3),95,'#FFC07A',.08);night(.6,40);fill(40);r=random.Random(3)
         for i in range(9):
             if abs(i-4)>1:tin([TEAL,ORG,CREAM,OCHRE][i%4],h=.22,loc=(-1.2+.3*i,1.72,1.28))
@@ -258,14 +258,14 @@ class J(Shot):
             if T<=t[2*i+1]:return X[i] if T>=t[2*i] or i==0 else X[i-1]+(X[i]-X[i-1])*ss(T,t[2*i-1],t[2*i]),(T>=t[2*i]),i,lin(T,t[2*i],t[2*i+1])
         return X[3],True,3,1.
     def pose(s,T):
-        x,p,i,q=s.x(T);up=.30*math.sin(math.pi*q) if p else 0;tz=1.46+up;tilt=.62+.10*math.sin(math.pi*q)*p-.12*(not p);s.k.rotation_euler=(0,tilt,math.pi)
+        x,p,i,q=s.x(T);up=.21*math.sin(math.pi*q) if p else 0;tz=1.46+up;tilt=.62+.10*math.sin(math.pi*q)*p-.12*(not p);s.k.rotation_euler=(0,tilt,math.pi)
         # spout tip in the kettle's own space is (.27,0,.21)*1.05
         M=s.k.rotation_euler.to_matrix();tip=M@Vector((.28,0,.21));sx=x+.0;s.k.location=Vector((sx,.26,tz))-tip
         L=max(.02,tz-1.02);s.st.location=(sx,.26,1.02) if p and q<.98 else (sx,.26,-5);w=.0085*(1+.12*math.sin(T*47));s.st.scale=(w,w,L)
         for k,t in enumerate(s.tea):v=(1. if k<i else q if k==i and p else .0);t.scale=(.86+.14*v,.86+.14*v,max(.02,v))
-        f=s.f;idle(f,T);h=M@Vector((0,0,.30));H=s.k.location+h;b=Vector((H.x-.10,H.y-.95,H.z-.08))/1.45;b=Vector((H.x-.36+.06,H.y-.95,H.z-.08-.10))/1.45;put(f['arms'][0],b,f['body']);put(f['arms'][1],(.24,-.30,.60),f['body']);f['head'].rotation_euler=(.16,0,-.35+.12*math.sin(T*2)+(x*.3));s.B['root'].rotation_euler.y=swing(T)
+        f=s.f;idle(f,T);h=M@Vector((0,0,.30));H=s.k.location+h;b=Vector((H.x-.10,H.y-.95,H.z-.08))/1.45;b=Vector((H.x-.12+.02,H.y-.95,H.z-.08-.06))/1.45;put(f['arms'][0],b,f['body']);put(f['arms'][1],(.24,-.30,.60),f['body']);f['head'].rotation_euler=(.16,0,-.35+.12*math.sin(T*2)+(x*.3));s.B['root'].rotation_euler.y=swing(T)
         for k,a in enumerate(f['arms']):a.scale=(1,1,1)
-        d=(b-f['arms'][0].location).length;f['arms'][0].scale=(1,1,max(1,min(1.9,d/.255)))
+        d=(b-f['arms'][0].location).length;f['arms'][0].scale=(1,1,max(.8,min(2.6,d/.292)))
 # ---------------------------------------------------------------- K: the idea goes up, the shop comes out, the shutter comes down
 class K(Shot):
     def __init__(s):
