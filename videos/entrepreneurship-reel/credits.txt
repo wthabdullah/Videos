@@ -1,0 +1,18 @@
+Entrepreneurship reel: credits and sources
+
+MUSIC AND SOUND EFFECTS
+- None licensed and no samples. Strings, tabla, shutter, coins, chalk, chai and the rest are synthesised in tools/mix.py.
+  Nothing to credit in the caption.
+
+PICTURE
+- Everything is modelled, lit and animated by the code in src/, rendered with Blender (Cycles). No stock footage, photographs or third-party art.
+- The people, the shop and the bazaar are invented.
+
+FONTS (SIL Open Font Licence 1.1; licence files in assets/fonts)
+- Archivo (variable), Noto Nastaliq Urdu
+
+LOGOS
+- VSO, Prime Minister's Youth Programme, UK International Development, Bargad, as used on the earlier course reels.
+
+VOICEOVER
+- Project recording. Only the sound of the clip is used and stored here.
